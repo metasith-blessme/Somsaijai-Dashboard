@@ -1,0 +1,32 @@
+{
+  "batch_id": "2026-10-13_Sep26_reclass",
+  "voids": [
+    {
+      "branch": "B3",
+      "date": "30/09/2026",
+      "month": "Sep26",
+      "cat": "Sticky Rice",
+      "amt": 13174,
+      "desc_contains": "ข้าวเหนียว",
+      "reason": "Sep sticky rice ฿13,174 re-split B3/B2 by portions sold (owner 13/10) — see replacement rows"
+    },
+    {
+      "branch": "B4",
+      "date": "05/09/2026",
+      "month": "Sep26",
+      "cat": "Investment",
+      "amt": 6000,
+      "desc_contains": "ค่าตำรวจ",
+      "reason": "Slip 21 police ฿6,000 is OPEX, not CAPEX (owner 13/10) — see replacement row"
+    },
+    {
+      "branch": "B1",
+      "date": "01/09/2026",
+      "month": "Sep26",
+      "cat": "Other",
+      "amt": 6860,
+      "desc_contains": "Slip 19",
+      "reason": "Other COGS ฿6,860 had ฿1,860 with no slip (owner cannot recall, 13/10) — rebooked as Slip 19 ฿5,000 only"
+    }
+  ]
+}

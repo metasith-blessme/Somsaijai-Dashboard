@@ -120,6 +120,8 @@ From Aug26 the ฿20,000 wage resumes and must be booked monthly as `OPEX/Salary
 **split equally across B1, B2 and B3** (฿6,666.67 / ฿6,666.67 / ฿6,666.66) — Ming manages all
 three branches, so the wage is a shared cost, not a B1 cost. Owner-confirmed 19 Sep 2026;
 earlier guidance booking the whole ฿20,000 to B1 is superseded.
+**From Sep26 it is split equally across all four branches** (B1–B4, ฿5,000 each) — owner
+decision 13 Oct 2026. Aug26 stays at the three-way split it was booked with.
 
 Ming is Burmese and is often paid in **cash**, so his wage and share frequently have no
 bank trace: Feb26's ฿19,000 and his Jan/Feb profit shares (฿50,511.60 / ฿57,035.60) appear
@@ -133,7 +135,8 @@ Completed reviews live in `3_Automation_Dashboard/audit/`. Read the relevant one
 |---|---|
 | `batch_2026-09-14_AugExpenses/` | All 113 August expense slips: manifest with SHA-256, per-slip transcription, owner decisions (10 rounds), the approved change list, and the July corrections |
 | `batch_2026-09-25_JunJulSalesAudit/FINAL_REPORT.md` | All 122 Jun/Jul sale reports checked against the books. Revenue reconciled on 121 of 122 days; the one real error (B2 18/06, ฿30) was corrected 25 Sep |
-| `batch_2026-09-25_JunJulSalesAudit/FINDING_B2_0107_0407.md` | B2 01/07 confirmed correct. B2 04/07 **unresolved** — no form supports its ฿5,200 and it looks copied from 01/07, but ฿5,200 fits the Saturday pattern. Needs the physical form's date |
+| `batch_2026-09-25_JunJulSalesAudit/FINDING_B2_0107_0407.md` | Resolved 25 Sep: B2 01/07 corrected to 2,310 (owner read the form); B2 04/07 = 5,200 / cash 3,010 / scan 2,190 per owner |
+| `batch_2026-10-12_SepGeminiReview/FINDINGS.md` | Audit of Gemini's Sep26 booking (commit 68cd0d6), the owner's decisions and the fix batch committed 14 Oct. Figures on the forms were all transcribed correctly; the structural errors are listed and fixed there |
 | `duplicate_review_2026-09-25/` | The 5 duplicate warnings `update-dashboard` prints are all genuine separate payments, verified against the bank PDFs. Do not "fix" them |
 
 **`audit/statement.csv` cannot be used to verify the books.** `build_statement.js` generates it *from* the Excel, so checking the Excel against it is circular, and its running balance is computed rather than the bank's. The real evidence is the password-protected PDFs in `Bank Statement/`.
@@ -160,7 +163,11 @@ Completed reviews live in `3_Automation_Dashboard/audit/`. Read the relevant one
   | 1–9 Jul 2027 | 4,530 | 5,634.07 |
 
   Deposit ฿48,471, due 16 Jun 2026, paid by ฐิติภูมิ on 15 Jun — an asset, not an expense, and part of the B3 investment total. The ฿19,000 previously carried here was a round-number guess; July's real figure is ฿13,146.16.
-- **Switching:** UI handles branch switching dynamically via `currentBranch` state (`all`, `B1`, `B2`, `B3`).
+- **B4:** Branch 4, soft-opened 19 Sep 2026. Staff write **"B-5"** on their forms; the owner chose to keep the name **B4** everywhere (workbook, code, dashboard). Rent ฿22,966.67/month. Sep staff pay ฿10,000.
+- **Shared costs from Sep26:** storage rent ฿12,000 (paid in cash, no slip) splits ฿3,000 × 4 branches, and Ming's wage splits ฿5,000 × 4.
+- **Sticky rice / durian:** from Sep26 these are booked in the branch that sold them (`business_rules.js` honours `e.branch` only from Sep26, so closed months keep their revenue-share split). Sep sticky rice was split B3 49 / B2 3 portions sold.
+- **One form, two albums:** staff sometimes post the same form in two branch LINE albums (B1/B2 10/09). Match staff and shift hours before booking a form to a branch.
+- **Switching:** UI handles branch switching dynamically via `currentBranch` state (`all`, `B1`, `B2`, `B3`, `B4`).
 
 ## Sales Data Verification Workflow
 

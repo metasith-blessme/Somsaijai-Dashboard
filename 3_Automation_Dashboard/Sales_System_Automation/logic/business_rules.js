@@ -320,8 +320,9 @@ function calculatePL(data) {
                         branchCalcs[b].cogs += e.amt * branchRatios[b];
                     });
                 }
-            } else if (e.branch && (cat.includes('Sticky Rice') || cat.includes('Durian'))) {
-                // Direct COGS to specific branch (e.g. B3 exclusive items)
+            } else if (e.branch && monthIndex(m) >= monthIndex('Sep26') && (cat.includes('Sticky Rice') || cat.includes('Durian'))) {
+                // From Sep26 these rows are booked in the branch that sold them. Earlier months sit
+                // in the shared B1 pool, so they keep the revenue-share split — never rewrite a closed month.
                 if (branchCalcs[e.branch]) {
                     branchCalcs[e.branch].cogs += e.amt;
                 }

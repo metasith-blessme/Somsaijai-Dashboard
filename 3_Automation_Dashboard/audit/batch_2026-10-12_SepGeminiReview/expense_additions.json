@@ -1,0 +1,45 @@
+{
+  "batch_id": "2026-10-13_Sep26_reclass",
+  "rows": [
+    {
+      "idx": "SR-B3",
+      "branch": "B3",
+      "date": "30/09/2026",
+      "month": "Sep26",
+      "bucket": "COGS",
+      "cat": "Sticky Rice",
+      "amt": 12413.96,
+      "desc": "ข้าวเหนียวมูน ก.ย. B3 share 49/52 portions sold (mango 45 + durian 4) of ฿13,174"
+    },
+    {
+      "idx": "SR-B2",
+      "branch": "B2",
+      "date": "30/09/2026",
+      "month": "Sep26",
+      "bucket": "COGS",
+      "cat": "Sticky Rice",
+      "amt": 760.04,
+      "desc": "ข้าวเหนียวมูน ก.ย. B2 share 3/52 portions sold (forms 22, 27, 30/09) of ฿13,174"
+    },
+    {
+      "idx": 21,
+      "branch": "B4",
+      "date": "21/09/2026",
+      "month": "Sep26",
+      "bucket": "OPEX",
+      "cat": "Other OPEX",
+      "amt": 6000,
+      "desc": "ค่าตำรวจ B4 2 คน คนละ 3,000 (Slip 21) — reclassified from CAPEX"
+    },
+    {
+      "idx": 19,
+      "branch": "B1",
+      "date": "22/09/2026",
+      "month": "Sep26",
+      "bucket": "COGS",
+      "cat": "Other",
+      "amt": 5000,
+      "desc": "ค่าผลไม้ (Slip 19, paid to manager for fruit bought in cash) (pool by rev share)"
+    }
+  ]
+}

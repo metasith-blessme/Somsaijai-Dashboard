@@ -1,0 +1,62 @@
+{
+  "batch_id": "2026-10-13_Sep26_fixes",
+  "reason": "Owner-approved fixes from FINDINGS.md: B1 two 23/09 rows (one is 22/09), B2 10/09 is B1's form",
+  "at": "2026-10-14T08:13:51.901Z",
+  "corrections": [
+    {
+      "branch": "B1",
+      "month": "Sep26",
+      "date": "23/09/2026",
+      "column": "Date",
+      "sheet_row": 26,
+      "before": "23/09/2026",
+      "after": "22/09/2026"
+    },
+    {
+      "branch": "B1",
+      "month": "Sep26",
+      "date": "23/09/2026",
+      "column": "Day",
+      "sheet_row": 26,
+      "before": "Wed",
+      "after": "Tue"
+    },
+    {
+      "branch": "B1",
+      "month": "Sep26",
+      "date": "23/09/2026",
+      "column": "Source Note",
+      "sheet_row": 26,
+      "before": "LINE_ALBUM_Sales for September(B1)_261001_9.jpg",
+      "after": "LINE_ALBUM_Sales for September(B1)_261001_9.jpg — form says 23.9, booked 22/09 by album order (two forms dated 23.9, none 22.9)"
+    },
+    {
+      "branch": "B2",
+      "month": "Sep26",
+      "date": "10/09/2026",
+      "column": "Source Note",
+      "sheet_row": 13,
+      "before": "SRC-B2-SEP-10",
+      "after": "[VOID] duplicate of B1 10/09 form (B1 album #21 = B2 album #18, staff Ming/Kyaw, 15:30-00:00). B2's own 10/09 form is missing — unknown, not zero"
+    },
+    {
+      "branch": "B2",
+      "month": "Sep26",
+      "date": "10/09/2026",
+      "column": "Date",
+      "sheet_row": 13,
+      "before": "10/09/2026",
+      "after": null
+    }
+  ],
+  "SomSaiJai_Dashboard_B1_2026.xlsx": {
+    "hash_before": "307ac59180c71e792f4d9343f34ab34594e9e8cc8dd3d7fe3f51b793e6c334d2",
+    "hash_after": "12051ca72617a85c818dbdd3dd57569b6484b5914bb894f8b9671c72a5ce4901",
+    "backup": "audit/backups/2026-10-14T08-13-51-898Z-sales-correction/SomSaiJai_Dashboard_B1_2026.xlsx"
+  },
+  "SomSaiJai_Dashboard_B2_2026.xlsx": {
+    "hash_before": "17512f21c1144524541c845758ee92c7c61d77b637af0f0c7bb27f6e57db977a",
+    "hash_after": "afb85bf7650b9c1633b0177e1c0912c920bc0e4f2cdaba2d015dd764215e97c5",
+    "backup": "audit/backups/2026-10-14T08-13-51-898Z-sales-correction/SomSaiJai_Dashboard_B2_2026.xlsx"
+  }
+}

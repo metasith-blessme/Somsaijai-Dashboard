@@ -1,0 +1,21 @@
+{
+  "batch_id": "2026-10-13_B2_Sep_missing_days",
+  "month": "Sep26",
+  "change_list": "/Users/metasithjumpatip/Desktop/Blessme/Somsaijai/3_Automation_Dashboard/audit/batch_2026-10-12_SepGeminiReview/b2_sales_add.json",
+  "imported_at": "2026-10-14T08:13:52.060Z",
+  "rows_written": 3,
+  "rows_skipped": 0,
+  "estimated_rows": [],
+  "branches": {
+    "B2": {
+      "file": "SomSaiJai_Dashboard_B2_2026.xlsx",
+      "rows_added": 3,
+      "revenue": 6390,
+      "estimated_count": 0,
+      "backup": "audit/backups/2026-10-14T08-13-52-060Z/SomSaiJai_Dashboard_B2_2026.xlsx",
+      "hash_before": "afb85bf7650b9c1633b0177e1c0912c920bc0e4f2cdaba2d015dd764215e97c5",
+      "hash_after": "dcc78381e6eef1ba296f04dcdcbb12fb93547ef665d747f7921a141fd54261a9",
+      "readback": "verified"
+    }
+  }
+}

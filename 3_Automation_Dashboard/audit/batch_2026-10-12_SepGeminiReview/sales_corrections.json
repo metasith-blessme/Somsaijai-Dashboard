@@ -1,0 +1,13 @@
+{
+  "batch_id": "2026-10-13_Sep26_fixes",
+  "reason": "Owner-approved fixes from FINDINGS.md: B1 two 23/09 rows (one is 22/09), B2 10/09 is B1's form",
+  "corrections": [
+    { "branch": "B1", "month": "Sep26", "date": "23/09/2026", "where": { "Revenue (฿)": 4327 }, "column": "Date", "from": "23/09/2026", "to": "22/09/2026" },
+    { "branch": "B1", "month": "Sep26", "date": "23/09/2026", "where": { "Revenue (฿)": 4327 }, "column": "Day", "from": "Wed", "to": "Tue" },
+    { "branch": "B1", "month": "Sep26", "date": "23/09/2026", "where": { "Revenue (฿)": 4327 }, "column": "Source Note",
+      "to": "LINE_ALBUM_Sales for September(B1)_261001_9.jpg — form says 23.9, booked 22/09 by album order (two forms dated 23.9, none 22.9)" },
+    { "branch": "B2", "month": "Sep26", "date": "10/09/2026", "where": { "Revenue (฿)": 1989 }, "column": "Source Note",
+      "to": "[VOID] duplicate of B1 10/09 form (B1 album #21 = B2 album #18, staff Ming/Kyaw, 15:30-00:00). B2's own 10/09 form is missing — unknown, not zero" },
+    { "branch": "B2", "month": "Sep26", "date": "10/09/2026", "where": { "Revenue (฿)": 1989 }, "column": "Date", "from": "10/09/2026", "to": null }
+  ]
+}

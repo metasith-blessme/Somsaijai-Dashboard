@@ -5026,14 +5026,14 @@
           "branch": "B1"
         }
       ],
-      "cogs": 88518.98133936724,
-      "net": 48578.41866063276,
+      "cogs": 81930.56599515479,
+      "net": 55166.83400484521,
       "loss_carry_forward": 0,
       "closing_loss": 0,
       "loss_offset": 0,
-      "adjusted_net": 48578.41866063276,
-      "share": 34004.89306244293,
-      "ming_share": 14573.52559818983,
+      "adjusted_net": 55166.83400484521,
+      "share": 38616.78380339164,
+      "ming_share": 16550.050201453563,
       "share_pct": 0.7
     },
     "b2": {
@@ -5178,11 +5178,11 @@
           "branch": "B2"
         }
       ],
-      "cogs": 48804.510226688064,
-      "net": 21795.489773311936,
+      "cogs": 51166.13265404911,
+      "net": 19433.867345950886,
       "loss_carry_forward": 29980.95824306387,
-      "closing_loss": 8185.468469751933,
-      "loss_offset": 21795.489773311936,
+      "closing_loss": 10547.090897112983,
+      "loss_offset": 19433.867345950886,
       "adjusted_net": 0,
       "share": 0,
       "ming_share": 0,
@@ -5312,14 +5312,14 @@
           "branch": "B3"
         }
       ],
-      "cogs": 87349.50843394469,
-      "net": 76126.7915660553,
+      "cogs": 91576.30135079607,
+      "net": 71899.99864920392,
       "loss_carry_forward": 0,
       "closing_loss": 0,
       "loss_offset": 0,
-      "adjusted_net": 76126.7915660553,
-      "share": 53288.75409623871,
-      "ming_share": 22838.037469816594,
+      "adjusted_net": 71899.99864920392,
+      "share": 50329.99905444274,
+      "ming_share": 21569.99959476118,
       "share_pct": 0.7
     },
     "b4": {
@@ -5340,8 +5340,8 @@
     }
   },
   "Sep26": {
-    "total_rev": 357962,
-    "total_cogs": 135251,
+    "total_rev": 362363,
+    "total_cogs": 133391,
     "fruit_summary": {
       "Watermelon": 22160,
       "Mango": 21584,
@@ -5352,9 +5352,9 @@
       "Guava": 6675,
       "Packaging": 14143,
       "Milk/Conden": 1400,
-      "Other": 6860,
-      "Durian": 9670,
-      "Sticky Rice": 13174
+      "Other": 5000,
+      "Sticky Rice": 13174,
+      "Durian": 9670
     },
     "daily_cogs": [
       {
@@ -5413,9 +5413,21 @@
       },
       {
         "date": "01/09/2026",
-        "desc": "วัตถุดิบผลไม้อื่นๆ / Slip 19 ฿5k (pool by rev share)",
+        "desc": "[VOID ฿6860] Other COGS ฿6,860 had ฿1,860 with no slip (owner cannot recall, 13/10) — rebooked as Slip 19 ฿5,000 only",
         "cat": "Other",
-        "amt": 6860
+        "amt": 0
+      },
+      {
+        "date": "22/09/2026",
+        "desc": "ค่าผลไม้ (Slip 19, paid to manager for fruit bought in cash) (pool by rev share)",
+        "cat": "Other",
+        "amt": 5000
+      },
+      {
+        "date": "30/09/2026",
+        "desc": "ข้าวเหนียวมูน ก.ย. B2 share 3/52 portions sold (forms 22, 27, 30/09) of ฿13,174",
+        "cat": "Sticky Rice",
+        "amt": 760.04
       },
       {
         "date": "30/09/2026",
@@ -5425,25 +5437,31 @@
       },
       {
         "date": "30/09/2026",
-        "desc": "ข้าวเหนียวมูน B3 ก.ย.",
+        "desc": "[VOID ฿13174] Sep sticky rice ฿13,174 re-split B3/B2 by portions sold (owner 13/10) — see replacement rows",
         "cat": "Sticky Rice",
-        "amt": 13174
+        "amt": 0
+      },
+      {
+        "date": "30/09/2026",
+        "desc": "ข้าวเหนียวมูน ก.ย. B3 share 49/52 portions sold (mango 45 + durian 4) of ฿13,174",
+        "cat": "Sticky Rice",
+        "amt": 12413.96
       }
     ],
     "fruit_performance": [
       {
         "name": "Orange",
-        "rev": 44120,
+        "rev": 43520,
         "cost": 10720,
-        "cups": 714,
-        "roi": "311.6%"
+        "cups": 704,
+        "roi": "306.0%"
       },
       {
         "name": "Watermelon",
-        "rev": 70350,
+        "rev": 69750,
         "cost": 22160,
-        "cups": 1407,
-        "roi": "217.5%"
+        "cups": 1395,
+        "roi": "214.8%"
       },
       {
         "name": "Mango",
@@ -5454,17 +5472,17 @@
       },
       {
         "name": "Apple",
-        "rev": 25080,
+        "rev": 24960,
         "cost": 8000,
-        "cups": 418,
-        "roi": "213.5%"
+        "cups": 416,
+        "roi": "212.0%"
       },
       {
         "name": "Coconut",
-        "rev": 53580,
+        "rev": 53400,
         "cost": 13075,
-        "cups": 893,
-        "roi": "309.8%"
+        "cups": 890,
+        "roi": "308.4%"
       },
       {
         "name": "Young Coco",
@@ -5475,10 +5493,10 @@
       },
       {
         "name": "Guava",
-        "rev": 24060,
+        "rev": 24000,
         "cost": 6675,
-        "cups": 401,
-        "roi": "260.4%"
+        "cups": 400,
+        "roi": "259.6%"
       },
       {
         "name": "Pineapple",
@@ -5540,21 +5558,21 @@
           "branch": "B1"
         }
       ],
-      "cogs": 41942.45856234369,
-      "net": 17221.201437656317,
+      "cogs": 41352.376176027254,
+      "net": 17811.28382397275,
       "loss_carry_forward": 0,
       "closing_loss": 0,
       "loss_offset": 0,
-      "adjusted_net": 17221.201437656317,
-      "share": 12054.84100635942,
-      "ming_share": 5166.3604312968955,
+      "adjusted_net": 17811.28382397275,
+      "share": 12467.898676780924,
+      "ming_share": 5343.385147191826,
       "share_pct": 0.7
     },
     "b2": {
-      "rev": 48860,
+      "rev": 53261,
       "rental": 28000,
       "opex": 29492.79,
-      "daily_exp": 1470,
+      "daily_exp": 1410,
       "opex_list": [
         {
           "date": "01/09/2026",
@@ -5602,10 +5620,10 @@
           "branch": "B2"
         }
       ],
-      "cogs": 16697.786344248634,
-      "net": -26800.576344248635,
-      "loss_carry_forward": 8185.468469751933,
-      "closing_loss": 34986.04481400057,
+      "cogs": 17038.645102237606,
+      "net": -22680.435102237607,
+      "loss_carry_forward": 10547.090897112983,
+      "closing_loss": 33227.52599935059,
       "loss_offset": 0,
       "adjusted_net": 0,
       "share": 0,
@@ -5673,20 +5691,20 @@
           "branch": "B3"
         }
       ],
-      "cogs": 72078.69311992305,
-      "net": 7221.276880076955,
+      "cogs": 70526.06942115145,
+      "net": 8773.900578848552,
       "loss_carry_forward": 0,
       "closing_loss": 0,
       "loss_offset": 0,
-      "adjusted_net": 7221.276880076955,
-      "share": 5054.893816053868,
-      "ming_share": 2166.383064023087,
+      "adjusted_net": 8773.900578848552,
+      "share": 6141.730405193986,
+      "ming_share": 2632.170173654566,
       "share_pct": 0.7
     },
     "b4": {
       "rev": 12435,
       "rental": 25966.67,
-      "opex": 15430.28,
+      "opex": 21430.28,
       "daily_exp": 420,
       "opex_list": [
         {
@@ -5733,12 +5751,21 @@
           "desc": "ค่าขนส่ง / logistics / supplies Sep (B4 portion 3.47%)",
           "amt": 430.28,
           "branch": "B4"
+        },
+        {
+          "date": "21/09/2026",
+          "month": "Sep26",
+          "bucket": "OPEX",
+          "cat": "Other OPEX",
+          "desc": "ค่าตำรวจ B4 2 คน คนละ 3,000 (Slip 21) — reclassified from CAPEX",
+          "amt": 6000,
+          "branch": "B4"
         }
       ],
-      "cogs": 4532.0619734846305,
-      "net": -33914.01197348463,
+      "cogs": 4473.909300583702,
+      "net": -39855.8593005837,
       "loss_carry_forward": 0,
-      "closing_loss": 33914.01197348463,
+      "closing_loss": 39855.8593005837,
       "loss_offset": 0,
       "adjusted_net": 0,
       "share": 0,
@@ -5747,14 +5774,14 @@
     }
   },
   "all": {
-    "total_rev": 3515884.92,
-    "total_cogs": 1551622,
+    "total_rev": 3520285.92,
+    "total_cogs": 1549762,
     "fruit_summary": {
       "Packaging": 234762,
       "Transportation": 66689,
       "Watermelon": 299138,
       "Orange": 461052,
-      "Other": 17578,
+      "Other": 15718,
       "Apple": 63515,
       "Mango": 120086,
       "Coconut Meat": 5150,
@@ -8742,9 +8769,21 @@
       },
       {
         "date": "01/09/2026",
-        "desc": "วัตถุดิบผลไม้อื่นๆ / Slip 19 ฿5k (pool by rev share)",
+        "desc": "[VOID ฿6860] Other COGS ฿6,860 had ฿1,860 with no slip (owner cannot recall, 13/10) — rebooked as Slip 19 ฿5,000 only",
         "cat": "Other",
-        "amt": 6860
+        "amt": 0
+      },
+      {
+        "date": "22/09/2026",
+        "desc": "ค่าผลไม้ (Slip 19, paid to manager for fruit bought in cash) (pool by rev share)",
+        "cat": "Other",
+        "amt": 5000
+      },
+      {
+        "date": "30/09/2026",
+        "desc": "ข้าวเหนียวมูน ก.ย. B2 share 3/52 portions sold (forms 22, 27, 30/09) of ฿13,174",
+        "cat": "Sticky Rice",
+        "amt": 760.04
       },
       {
         "date": "30/09/2026",
@@ -8754,25 +8793,31 @@
       },
       {
         "date": "30/09/2026",
-        "desc": "ข้าวเหนียวมูน B3 ก.ย.",
+        "desc": "[VOID ฿13174] Sep sticky rice ฿13,174 re-split B3/B2 by portions sold (owner 13/10) — see replacement rows",
         "cat": "Sticky Rice",
-        "amt": 13174
+        "amt": 0
+      },
+      {
+        "date": "30/09/2026",
+        "desc": "ข้าวเหนียวมูน ก.ย. B3 share 49/52 portions sold (mango 45 + durian 4) of ฿13,174",
+        "cat": "Sticky Rice",
+        "amt": 12413.96
       }
     ],
     "fruit_performance": [
       {
         "name": "Orange",
-        "rev": 1078280,
+        "rev": 1077680,
         "cost": 461052,
-        "cups": 17399,
-        "roi": "133.9%"
+        "cups": 17389,
+        "roi": "133.7%"
       },
       {
         "name": "Watermelon",
-        "rev": 875775,
+        "rev": 875175,
         "cost": 299138,
-        "cups": 17310,
-        "roi": "192.8%"
+        "cups": 17298,
+        "roi": "192.6%"
       },
       {
         "name": "Mango",
@@ -8783,17 +8828,17 @@
       },
       {
         "name": "Apple",
-        "rev": 151500,
+        "rev": 151380,
         "cost": 63515,
-        "cups": 2525,
-        "roi": "138.5%"
+        "cups": 2523,
+        "roi": "138.3%"
       },
       {
         "name": "Coconut",
-        "rev": 373620,
+        "rev": 373440,
         "cost": 118526,
-        "cups": 6227,
-        "roi": "215.2%"
+        "cups": 6224,
+        "roi": "215.1%"
       },
       {
         "name": "Young Coco",
@@ -8804,10 +8849,10 @@
       },
       {
         "name": "Guava",
-        "rev": 63060,
+        "rev": 63000,
         "cost": 67535,
-        "cups": 1051,
-        "roi": "-6.6%"
+        "cups": 1050,
+        "roi": "-6.7%"
       },
       {
         "name": "Pineapple",
@@ -9706,21 +9751,21 @@
           "branch": "B1"
         }
       ],
-      "cogs": 967388.4583029657,
-      "net": 460750.3816970343,
-      "share": 285641.0590062179,
-      "ming_share": 175109.3226908163,
+      "cogs": 960209.9605724368,
+      "net": 467928.8794275632,
+      "share": 290666.0074175881,
+      "ming_share": 177262.87200997496,
       "loss_carry_forward": 0,
-      "adjusted_net": 460750.38169703423,
+      "adjusted_net": 467928.8794275631,
       "closing_loss": 0,
       "loss_offset": 16230.291128732293,
-      "share_pct": 0.6199475254999155
+      "share_pct": 0.6211756106465836
     },
     "b2": {
-      "rev": 673534,
+      "rev": 677935,
       "opex": 154705.79,
       "rental": 194000,
-      "daily_exp": 10660,
+      "daily_exp": 10600,
       "opex_list": [
         {
           "date": "30/04/2026",
@@ -10056,14 +10101,14 @@
           "branch": "B2"
         }
       ],
-      "cogs": 333077.8066310608,
-      "net": -18909.596631060827,
+      "cogs": 335780.28781641077,
+      "net": -17151.07781641085,
       "share": 11253.513728057818,
       "ming_share": 4822.934454881923,
-      "loss_carry_forward": 34986.04481400057,
+      "loss_carry_forward": 33227.52599935059,
       "adjusted_net": 16076.448182939741,
-      "closing_loss": 34986.04481400057,
-      "loss_offset": 47383.9602236054,
+      "closing_loss": 33227.52599935059,
+      "loss_offset": 45022.33779624435,
       "share_pct": 0.7
     },
     "b3": {
@@ -10289,19 +10334,19 @@
           "branch": "B3"
         }
       ],
-      "cogs": 246623.67309248872,
-      "net": 98593.43690751129,
-      "share": 69015.4058352579,
-      "ming_share": 29578.031072253394,
+      "cogs": 249297.84231056846,
+      "net": 95919.26768943151,
+      "share": 67143.48738260206,
+      "ming_share": 28775.780306829456,
       "loss_carry_forward": 0,
-      "adjusted_net": 98593.43690751129,
+      "adjusted_net": 95919.26768943151,
       "closing_loss": 0,
       "loss_offset": 0,
-      "share_pct": 0.7
+      "share_pct": 0.7000000000000001
     },
     "b4": {
       "rev": 12435,
-      "opex": 15430.28,
+      "opex": 21430.28,
       "rental": 25966.67,
       "daily_exp": 420,
       "opex_list": [
@@ -10349,15 +10394,24 @@
           "desc": "ค่าขนส่ง / logistics / supplies Sep (B4 portion 3.47%)",
           "amt": 430.28,
           "branch": "B4"
+        },
+        {
+          "date": "21/09/2026",
+          "month": "Sep26",
+          "bucket": "OPEX",
+          "cat": "Other OPEX",
+          "desc": "ค่าตำรวจ B4 2 คน คนละ 3,000 (Slip 21) — reclassified from CAPEX",
+          "amt": 6000,
+          "branch": "B4"
         }
       ],
-      "cogs": 4532.0619734846305,
-      "net": -33914.01197348463,
+      "cogs": 4473.909300583702,
+      "net": -39855.8593005837,
       "share": 0,
       "ming_share": 0,
-      "loss_carry_forward": 33914.01197348463,
+      "loss_carry_forward": 39855.8593005837,
       "adjusted_net": 0,
-      "closing_loss": 33914.01197348463,
+      "closing_loss": 39855.8593005837,
       "loss_offset": 0,
       "share_pct": 0.7
     }

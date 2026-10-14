@@ -1,0 +1,9 @@
+{
+  "batch_id": "2026-10-13_B2_Sep_missing_days",
+  "month": "Sep26",
+  "rows": [
+    { "branch": "B2", "date": "20/09/2026", "day": "Sun", "revenue": 3270, "cash": 2480, "scan": 790, "note": "IMG_3106.JPG — Total sales 3,270 (cash 2,480 + scan 790), ice 60" },
+    { "branch": "B2", "date": "21/09/2026", "day": "Mon", "revenue": 815, "cash": 650, "scan": 165, "note": "IMG_3107.JPG — All 815 (cash 710 - ice 60 = 650, scan 165)" },
+    { "branch": "B2", "date": "22/09/2026", "day": "Tue", "revenue": 2305, "cash": 1685, "scan": 620, "note": "IMG_3108.JPG — All 2,305 (cash 1,745 - ice 60 = 1,685, scan 620)" }
+  ]
+}

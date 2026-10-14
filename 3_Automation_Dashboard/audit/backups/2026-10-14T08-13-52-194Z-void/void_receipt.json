@@ -1,0 +1,51 @@
+{
+  "batch_id": "2026-10-13_Sep26_reclass",
+  "at": "2026-10-14T08:13:52.194Z",
+  "voids": [
+    {
+      "branch": "B3",
+      "sheet_row": 25,
+      "date": "30/09/2026",
+      "cat": "Sticky Rice",
+      "amount_before": 13174,
+      "amount_after": 0,
+      "desc_before": "ข้าวเหนียวมูน B3 ก.ย.",
+      "reason": "Sep sticky rice ฿13,174 re-split B3/B2 by portions sold (owner 13/10) — see replacement rows"
+    },
+    {
+      "branch": "B4",
+      "sheet_row": 9,
+      "date": "05/09/2026",
+      "cat": "Investment",
+      "amount_before": 6000,
+      "amount_after": 0,
+      "desc_before": "ค่าตำรวจ B4 2 คน (Slip 21)",
+      "reason": "Slip 21 police ฿6,000 is OPEX, not CAPEX (owner 13/10) — see replacement row"
+    },
+    {
+      "branch": "B1",
+      "sheet_row": 592,
+      "date": "01/09/2026",
+      "cat": "Other",
+      "amount_before": 6860,
+      "amount_after": 0,
+      "desc_before": "วัตถุดิบผลไม้อื่นๆ / Slip 19 ฿5k (pool by rev share)",
+      "reason": "Other COGS ฿6,860 had ฿1,860 with no slip (owner cannot recall, 13/10) — rebooked as Slip 19 ฿5,000 only"
+    }
+  ],
+  "SomSaiJai_Dashboard_B3_2026.xlsx": {
+    "hash_before": "1825eec51118ea9d4b66d42ba89b58595bea066098de001879fa3ea5e464cf33",
+    "hash_after": "d9a05400b7d7ac8eb19e6ea744ce85077923b647adddba8a3159c01357f78666",
+    "backup": "audit/backups/2026-10-14T08-13-52-194Z-void/SomSaiJai_Dashboard_B3_2026.xlsx"
+  },
+  "SomSaiJai_Dashboard_B4_2026.xlsx": {
+    "hash_before": "037a88a7ce4d63520d103f329d4ff0b5bbd08f40044452fb709403aa385a290b",
+    "hash_after": "d5496ad31056f9ccb00555251de4a1876641f02985bd20c647b42825000df57b",
+    "backup": "audit/backups/2026-10-14T08-13-52-194Z-void/SomSaiJai_Dashboard_B4_2026.xlsx"
+  },
+  "SomSaiJai_Dashboard_B1_2026.xlsx": {
+    "hash_before": "12051ca72617a85c818dbdd3dd57569b6484b5914bb894f8b9671c72a5ce4901",
+    "hash_after": "85f8f4954ca4e7fb048452ebd24aa70dcb5f4e8c6f6a29f3e3856e92c1af8152",
+    "backup": "audit/backups/2026-10-14T08-13-52-194Z-void/SomSaiJai_Dashboard_B1_2026.xlsx"
+  }
+}
