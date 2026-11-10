@@ -53,12 +53,13 @@ function extractSheetData(filePath, sheetName) {
       const yco = Number(r[col['Young Coco']] || (col['Orange (100)'] ? r[13] : r[12])) || 0;
       const guava = Number(r[col['Guava']] || 0);
       const pineapple = Number(r[col['Pineapple']] || 0);
-      const tot = Number(r[col['Total Cups']] || (col['Orange (100)'] ? r[14] : r[13])) || (or + wm + mg + co + ap + yco + guava + pineapple);
+      const pomegranate = Number(r[col['Pomegranate']] || 0);
+      const tot = Number(r[col['Total Cups']] || (col['Orange (100)'] ? r[14] : r[13])) || (or + wm + mg + co + ap + yco + guava + pineapple + pomegranate);
 
       rows.push({
         d: String(r[0]), day: String(r[1] || ''),
         rev, cash, exp, net, scan,
-        or, or_100, wm, mg, co, ap, yco, guava, pineapple, tot,
+        or, or_100, wm, mg, co, ap, yco, guava, pineapple, pomegranate, tot,
         bb: Number(r[col['Bot Big']]) || 0,
         bs: Number(r[col['Bot Small']]) || 0,
         bottle_rev: Number(r[col['Bottle Revenue (฿)']]) || 0,
@@ -72,6 +73,7 @@ function extractSheetData(filePath, sheetName) {
         uap: Number(r[col['Used Apple']]) || 0,
         uguava: Number(r[col['Used Guava']]) || 0,
         upine: Number(r[col['Used Pineapple']]) || 0,
+        upome: Number(r[col['Used Pomegranate']]) || 0,
         uyco: Number(r[col['Used Young Coco']]) || 0
       });
     }

@@ -320,6 +320,13 @@
         "cost": 0,
         "cups": 0,
         "roi": "N/A"
+      },
+      {
+        "name": "Pomegranate",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
       }
     ],
     "b1": {
@@ -684,6 +691,13 @@
       },
       {
         "name": "Pineapple",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Pomegranate",
         "rev": 0,
         "cost": 0,
         "cups": 0,
@@ -1091,6 +1105,13 @@
       },
       {
         "name": "Pineapple",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Pomegranate",
         "rev": 0,
         "cost": 0,
         "cups": 0,
@@ -1728,6 +1749,13 @@
         "cost": 1500,
         "cups": 0,
         "roi": "-100.0%"
+      },
+      {
+        "name": "Pomegranate",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
       }
     ],
     "b1": {
@@ -2344,6 +2372,13 @@
         "cost": 5634,
         "cups": 222,
         "roi": "136.4%"
+      },
+      {
+        "name": "Pomegranate",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
       }
     ],
     "b1": {
@@ -3157,6 +3192,13 @@
         "cost": 6042,
         "cups": 178,
         "roi": "76.8%"
+      },
+      {
+        "name": "Pomegranate",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
       }
     ],
     "b1": {
@@ -3885,6 +3927,13 @@
         "cost": 9281,
         "cups": 251,
         "roi": "62.3%"
+      },
+      {
+        "name": "Pomegranate",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
       }
     ],
     "b1": {
@@ -4882,6 +4931,13 @@
         "cost": 11778,
         "cups": 0,
         "roi": "-100.0%"
+      },
+      {
+        "name": "Pomegranate",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
       }
     ],
     "b1": {
@@ -5504,6 +5560,13 @@
         "cost": 9190,
         "cups": 189,
         "roi": "23.4%"
+      },
+      {
+        "name": "Pomegranate",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
       }
     ],
     "b1": {
@@ -5773,28 +5836,486 @@
       "share_pct": 0.7
     }
   },
-  "all": {
-    "total_rev": 3520285.92,
-    "total_cogs": 1549762,
+  "Oct26": {
+    "total_rev": 568192,
+    "total_cogs": 187551,
     "fruit_summary": {
-      "Packaging": 234762,
-      "Transportation": 66689,
-      "Watermelon": 299138,
-      "Orange": 461052,
-      "Other": 15718,
-      "Apple": 63515,
-      "Mango": 120086,
-      "Coconut Meat": 5150,
-      "Coconut Water": 15450,
-      "Milk/Conden": 27820,
+      "Watermelon": 28520,
+      "Mango": 28250,
+      "Coconut Meat": 9500,
+      "Coconut Water": 6975,
+      "Orange": 16000,
+      "Guava": 12100,
+      "Apple": 12690,
+      "Milk/Conden": 11963,
+      "Packaging": 33816,
+      "Pomegranate": 16280,
+      "Other": 5812,
+      "Transportation": 4600,
+      "Sticky Rice": 1045
+    },
+    "daily_cogs": [
+      {
+        "date": "31/10/2026",
+        "desc": "แตงโม ต.ค. 404 ลูก (Slips 21, 40, 42, 47, 53; pool by usage)",
+        "cat": "Watermelon",
+        "amt": 28520
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "มะม่วง ต.ค. 499 โล (Slips 3, 14, 35, 49, 51, 68, 72 = 24,800 + Slip 22 69 โล = 3,450; pool by usage)",
+        "cat": "Mango",
+        "amt": 28250
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "เนื้อมะพร้าว ต.ค. 95 โล (Slip 43: 5,000 + Slip 65: 4,500; pool by usage)",
+        "cat": "Coconut Meat",
+        "amt": 9500
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "น้ำมะพร้าว ต.ค. (Slip 43: 2,375 + Slip 44: 2,375 + Slip 65: 2,225; pool by usage)",
+        "cat": "Coconut Water",
+        "amt": 6975
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ส้ม ต.ค. 1,000 โล (Slips 16, 26, 46, 57, 67; pool by usage)",
+        "cat": "Orange",
+        "amt": 16000
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ฝรั่ง ต.ค. 775 โล (Slips 2, 15, 19, 23, 31, 36, 45, 50, 66, 71; pool by usage)",
+        "cat": "Guava",
+        "amt": 12100
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "แอปเปิ้ล ต.ค. 33 ลัง (Slip 13: 1,290 + Slips 48, 52, 64, 70: 4,560 + Slips 1, 17, 22, 30, 37, 41 18 ลัง: 6,840; pool by usage)",
+        "cat": "Apple",
+        "amt": 12690
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "นมข้นหวาน ต.ค. 5 ลัง (Slip 6: 752 + Slips 7, 8: 1,792 + Slip 9: 914 + Slip 28: 736; pool by coconut usage)",
+        "cat": "Milk/Conden",
+        "amt": 4194
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "นมข้นจืด ต.ค. 11 ลัง (Slip 6: 2,130 + Slips 7, 8: 1,502 + Slip 9: 766 + Slip 10: 768 + Slip 28: 1,284 + Slip 29: 1,319; pool by coconut usage)",
+        "cat": "Milk/Conden",
+        "amt": 7769
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "แก้วสกรีน ต.ค. (Slip 58; pool by rev share)",
+        "cat": "Packaging",
+        "amt": 20144
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ฝาปิดแก้ว ต.ค. (Slip 10: 508 + Slip 58: 1,347; pool by rev share)",
+        "cat": "Packaging",
+        "amt": 1855
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "หลอด ต.ค. (Slips 7, 8: 1,042 + Slip 9: 531 + Slips 60, 62: 1,340; pool by rev share)",
+        "cat": "Packaging",
+        "amt": 2913
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ถุงเล็กเดี่ยว ต.ค. (Slip 11: 405 + Slips 61, 63: 808; pool by rev share)",
+        "cat": "Packaging",
+        "amt": 1213
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ถุงใหญ่คู่ ต.ค. (Slip 12: 477 + Slip 59: 476; pool by rev share)",
+        "cat": "Packaging",
+        "amt": 953
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ถุงมือ 40 กล่อง ต.ค. (Slip 10: 4,492 + Slip 55: 2,246; pool by rev share)",
+        "cat": "Packaging",
+        "amt": 6738
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ทับทิม ต.ค. 41 ลัง (Slips 48, 52, 64, 70 = 7,880 + Slips 1, 17, 22, 30, 37, 41 = 8,400; pool by usage)",
+        "cat": "Pomegranate",
+        "amt": 16280
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "สาลี่และองุ่น ต.ค. (Slip 38: 700 + Slips 48, 52, 64, 70: 2,390 + Slips 1, 22, 30, 37: 2,722; pool by rev share)",
+        "cat": "Other",
+        "amt": 5812
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ค่าขนส่งและยกสินค้า ต.ค. (Slips 4, 39, 54, 69; pool by rev share)",
+        "cat": "Transportation",
+        "amt": 4600
+      },
+      {
+        "date": "08/10/2026",
+        "desc": "ข้าวเหนียวมูน B3 5 โล + ค่าส่ง (Slip 27)",
+        "cat": "Sticky Rice",
+        "amt": 1045
+      }
+    ],
+    "fruit_performance": [
+      {
+        "name": "Orange",
+        "rev": 74220,
+        "cost": 16000,
+        "cups": 1219,
+        "roi": "363.9%"
+      },
+      {
+        "name": "Watermelon",
+        "rev": 97600,
+        "cost": 28520,
+        "cups": 1952,
+        "roi": "242.2%"
+      },
+      {
+        "name": "Mango",
+        "rev": 39150,
+        "cost": 28250,
+        "cups": 435,
+        "roi": "38.6%"
+      },
+      {
+        "name": "Apple",
+        "rev": 34980,
+        "cost": 12690,
+        "cups": 583,
+        "roi": "175.7%"
+      },
+      {
+        "name": "Coconut",
+        "rev": 60960,
+        "cost": 28438,
+        "cups": 1016,
+        "roi": "114.4%"
+      },
+      {
+        "name": "Young Coco",
+        "rev": 0,
+        "cost": null,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Guava",
+        "rev": 43920,
+        "cost": 12100,
+        "cups": 732,
+        "roi": "263.0%"
+      },
+      {
+        "name": "Pineapple",
+        "rev": 4260,
+        "cost": 0,
+        "cups": 71,
+        "roi": "N/A"
+      },
+      {
+        "name": "Pomegranate",
+        "rev": 70050,
+        "cost": 16280,
+        "cups": 467,
+        "roi": "330.3%"
+      }
+    ],
+    "b1": {
+      "rev": 183641,
+      "rental": 38000,
+      "opex": 32067.02,
+      "daily_exp": 3568,
+      "opex_list": [
+        {
+          "date": "07/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าที่ B1 เดือนตุลาคม (Slip 24)",
+          "amt": 35000,
+          "branch": "B1"
+        },
+        {
+          "date": "13/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าคลังสต็อก เดือนตุลาคม (1/4 split B1; Slip 33)",
+          "amt": 3000,
+          "branch": "B1"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "เงินเดือนพนักงาน B1 ต.ค. (พนักงานประจำ 2 คน; โอนผ่านสลิป 73 + เงินสด)",
+          "amt": 26100,
+          "branch": "B1"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "ค่าจ้างผู้จัดการร้าน ต.ค. (1/4 ของ ฿20,000)",
+          "amt": 5000,
+          "branch": "B1"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Other OPEX",
+          "desc": "ค่าแรงงานอีเวนต์ + ปริ้นป้าย + โถปั่น ต.ค. (Slips 5, 18, 32; B1 portion 32.32%)",
+          "amt": 967.02,
+          "branch": "B1"
+        }
+      ],
+      "cogs": 63861.90832254155,
+      "net": 46144.07167745846,
+      "loss_carry_forward": 0,
+      "closing_loss": 0,
+      "loss_offset": 0,
+      "adjusted_net": 46144.07167745846,
+      "share": 32300.85017422092,
+      "ming_share": 13843.221503237539,
+      "share_pct": 0.7
+    },
+    "b2": {
+      "rev": 110258,
+      "rental": 28000,
+      "opex": 19080.6,
+      "daily_exp": 2070,
+      "opex_list": [
+        {
+          "date": "07/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าที่ B2 เดือนตุลาคม (Slip 25)",
+          "amt": 25000,
+          "branch": "B2"
+        },
+        {
+          "date": "13/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าคลังสต็อก เดือนตุลาคม (1/4 split B2; Slip 33)",
+          "amt": 3000,
+          "branch": "B2"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "เงินเดือนพนักงาน B2 ต.ค. (พนักงานประจำ 1 คน; โอนผ่านสลิป 73 + เงินสด)",
+          "amt": 13500,
+          "branch": "B2"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "ค่าจ้างผู้จัดการร้าน ต.ค. (1/4 ของ ฿20,000)",
+          "amt": 5000,
+          "branch": "B2"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Other OPEX",
+          "desc": "ค่าแรงงานอีเวนต์ + ปริ้นป้าย + โถปั่น ต.ค. (Slips 5, 18, 32; B2 portion 19.41%)",
+          "amt": 580.6,
+          "branch": "B2"
+        }
+      ],
+      "cogs": 43133.32286500002,
+      "net": 17974.077134999978,
+      "loss_carry_forward": 33227.52599935059,
+      "closing_loss": 15253.448864350612,
+      "loss_offset": 17974.077134999978,
+      "adjusted_net": 0,
+      "share": 0,
+      "ming_share": 0,
+      "share_pct": 0.7
+    },
+    "b3": {
+      "rev": 205678,
+      "rental": 21780.22,
+      "opex": 42083.06,
+      "daily_exp": 3035,
+      "opex_list": [
+        {
+          "date": "13/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าที่ B3 เดือนตุลาคม (Slip 34)",
+          "amt": 18780.22,
+          "branch": "B3"
+        },
+        {
+          "date": "13/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าคลังสต็อก เดือนตุลาคม (1/4 split B3; Slip 33)",
+          "amt": 3000,
+          "branch": "B3"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "เงินเดือนพนักงาน B3 ต.ค. (พนักงานประจำ 3 คน; โอนผ่านสลิป 73 + เงินสด)",
+          "amt": 36000,
+          "branch": "B3"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "ค่าจ้างผู้จัดการร้าน ต.ค. (1/4 ของ ฿20,000)",
+          "amt": 5000,
+          "branch": "B3"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Other OPEX",
+          "desc": "ค่าแรงงานอีเวนต์ + ปริ้นป้าย + โถปั่น ต.ค. (Slips 5, 18, 32; B3 portion 36.20%)",
+          "amt": 1083.06,
+          "branch": "B3"
+        }
+      ],
+      "cogs": 62683.28336728683,
+      "net": 76096.43663271317,
+      "loss_carry_forward": 0,
+      "closing_loss": 0,
+      "loss_offset": 0,
+      "adjusted_net": 76096.43663271317,
+      "share": 53267.50564289922,
+      "ming_share": 22828.930989813955,
+      "share_pct": 0.7
+    },
+    "b4": {
+      "rev": 68615,
+      "rental": 33235,
+      "opex": 33360.32,
+      "daily_exp": 1020,
+      "opex_list": [
+        {
+          "date": "01/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าที่ B4 เดือนตุลาคม (IMG_3032.JPG ชำระ 30/09)",
+          "amt": 30235,
+          "branch": "B4"
+        },
+        {
+          "date": "13/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าคลังสต็อก เดือนตุลาคม (1/4 split B4; Slip 33)",
+          "amt": 3000,
+          "branch": "B4"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "เงินเดือนพนักงาน B4 ต.ค. (พนักงานประจำ 2 คน; โอนผ่านสลิป 73 + เงินสด)",
+          "amt": 26100,
+          "branch": "B4"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "ค่าจ้างผู้จัดการร้าน ต.ค. (1/4 ของ ฿20,000)",
+          "amt": 5000,
+          "branch": "B4"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Other OPEX",
+          "desc": "ค่าแรงงานอีเวนต์ + ปริ้นป้าย + โถปั่น ต.ค. (Slips 5, 18, 32; B4 portion 12.08%)",
+          "amt": 361.32,
+          "branch": "B4"
+        },
+        {
+          "date": "05/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Other OPEX",
+          "desc": "กล้องวงจรปิดร้าน B4 (Slip 20)",
+          "amt": 1899,
+          "branch": "B4"
+        }
+      ],
+      "cogs": 17872.485445171595,
+      "net": -16872.805445171594,
+      "loss_carry_forward": 39855.8593005837,
+      "closing_loss": 56728.6647457553,
+      "loss_offset": 0,
+      "adjusted_net": 0,
+      "share": 0,
+      "ming_share": 0,
+      "share_pct": 0.7
+    }
+  },
+  "all": {
+    "total_rev": 4088477.92,
+    "total_cogs": 1737313,
+    "fruit_summary": {
+      "Packaging": 268578,
+      "Transportation": 71289,
+      "Watermelon": 327658,
+      "Orange": 477052,
+      "Other": 21530,
+      "Apple": 76205,
+      "Mango": 148336,
+      "Coconut Meat": 14650,
+      "Coconut Water": 22425,
+      "Milk/Conden": 39783,
       "Water": 2800,
       "Coconut": 70106,
       "Pineapple": 43425,
       "Stock": 18472,
-      "Guava": 67535,
-      "Sticky Rice": 23544,
+      "Guava": 79635,
+      "Sticky Rice": 24589,
       "Durain": 4830,
-      "Durian": 9670
+      "Durian": 9670,
+      "Pomegranate": 16280
     },
     "daily_cogs": [
       {
@@ -8802,43 +9323,157 @@
         "desc": "ข้าวเหนียวมูน ก.ย. B3 share 49/52 portions sold (mango 45 + durian 4) of ฿13,174",
         "cat": "Sticky Rice",
         "amt": 12413.96
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "แตงโม ต.ค. 404 ลูก (Slips 21, 40, 42, 47, 53; pool by usage)",
+        "cat": "Watermelon",
+        "amt": 28520
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "มะม่วง ต.ค. 499 โล (Slips 3, 14, 35, 49, 51, 68, 72 = 24,800 + Slip 22 69 โล = 3,450; pool by usage)",
+        "cat": "Mango",
+        "amt": 28250
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "เนื้อมะพร้าว ต.ค. 95 โล (Slip 43: 5,000 + Slip 65: 4,500; pool by usage)",
+        "cat": "Coconut Meat",
+        "amt": 9500
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "น้ำมะพร้าว ต.ค. (Slip 43: 2,375 + Slip 44: 2,375 + Slip 65: 2,225; pool by usage)",
+        "cat": "Coconut Water",
+        "amt": 6975
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ส้ม ต.ค. 1,000 โล (Slips 16, 26, 46, 57, 67; pool by usage)",
+        "cat": "Orange",
+        "amt": 16000
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ฝรั่ง ต.ค. 775 โล (Slips 2, 15, 19, 23, 31, 36, 45, 50, 66, 71; pool by usage)",
+        "cat": "Guava",
+        "amt": 12100
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "แอปเปิ้ล ต.ค. 33 ลัง (Slip 13: 1,290 + Slips 48, 52, 64, 70: 4,560 + Slips 1, 17, 22, 30, 37, 41 18 ลัง: 6,840; pool by usage)",
+        "cat": "Apple",
+        "amt": 12690
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "นมข้นหวาน ต.ค. 5 ลัง (Slip 6: 752 + Slips 7, 8: 1,792 + Slip 9: 914 + Slip 28: 736; pool by coconut usage)",
+        "cat": "Milk/Conden",
+        "amt": 4194
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "นมข้นจืด ต.ค. 11 ลัง (Slip 6: 2,130 + Slips 7, 8: 1,502 + Slip 9: 766 + Slip 10: 768 + Slip 28: 1,284 + Slip 29: 1,319; pool by coconut usage)",
+        "cat": "Milk/Conden",
+        "amt": 7769
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "แก้วสกรีน ต.ค. (Slip 58; pool by rev share)",
+        "cat": "Packaging",
+        "amt": 20144
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ฝาปิดแก้ว ต.ค. (Slip 10: 508 + Slip 58: 1,347; pool by rev share)",
+        "cat": "Packaging",
+        "amt": 1855
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "หลอด ต.ค. (Slips 7, 8: 1,042 + Slip 9: 531 + Slips 60, 62: 1,340; pool by rev share)",
+        "cat": "Packaging",
+        "amt": 2913
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ถุงเล็กเดี่ยว ต.ค. (Slip 11: 405 + Slips 61, 63: 808; pool by rev share)",
+        "cat": "Packaging",
+        "amt": 1213
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ถุงใหญ่คู่ ต.ค. (Slip 12: 477 + Slip 59: 476; pool by rev share)",
+        "cat": "Packaging",
+        "amt": 953
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ถุงมือ 40 กล่อง ต.ค. (Slip 10: 4,492 + Slip 55: 2,246; pool by rev share)",
+        "cat": "Packaging",
+        "amt": 6738
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ทับทิม ต.ค. 41 ลัง (Slips 48, 52, 64, 70 = 7,880 + Slips 1, 17, 22, 30, 37, 41 = 8,400; pool by usage)",
+        "cat": "Pomegranate",
+        "amt": 16280
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "สาลี่และองุ่น ต.ค. (Slip 38: 700 + Slips 48, 52, 64, 70: 2,390 + Slips 1, 22, 30, 37: 2,722; pool by rev share)",
+        "cat": "Other",
+        "amt": 5812
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "ค่าขนส่งและยกสินค้า ต.ค. (Slips 4, 39, 54, 69; pool by rev share)",
+        "cat": "Transportation",
+        "amt": 4600
+      },
+      {
+        "date": "08/10/2026",
+        "desc": "ข้าวเหนียวมูน B3 5 โล + ค่าส่ง (Slip 27)",
+        "cat": "Sticky Rice",
+        "amt": 1045
       }
     ],
     "fruit_performance": [
       {
         "name": "Orange",
-        "rev": 1077680,
-        "cost": 461052,
-        "cups": 17389,
-        "roi": "133.7%"
+        "rev": 1151900,
+        "cost": 477052,
+        "cups": 18608,
+        "roi": "141.5%"
       },
       {
         "name": "Watermelon",
-        "rev": 875175,
-        "cost": 299138,
-        "cups": 17298,
-        "roi": "192.6%"
+        "rev": 972775,
+        "cost": 327658,
+        "cups": 19250,
+        "roi": "196.9%"
       },
       {
         "name": "Mango",
-        "rev": 167040,
-        "cost": 120086,
-        "cups": 1856,
-        "roi": "39.1%"
+        "rev": 206190,
+        "cost": 148336,
+        "cups": 2291,
+        "roi": "39.0%"
       },
       {
         "name": "Apple",
-        "rev": 151380,
-        "cost": 63515,
-        "cups": 2523,
-        "roi": "138.3%"
+        "rev": 186360,
+        "cost": 76205,
+        "cups": 3106,
+        "roi": "144.6%"
       },
       {
         "name": "Coconut",
-        "rev": 373440,
-        "cost": 118526,
-        "cups": 6224,
-        "roi": "215.1%"
+        "rev": 434400,
+        "cost": 146964,
+        "cups": 7240,
+        "roi": "195.6%"
       },
       {
         "name": "Young Coco",
@@ -8849,24 +9484,31 @@
       },
       {
         "name": "Guava",
-        "rev": 63000,
-        "cost": 67535,
-        "cups": 1050,
-        "roi": "-6.7%"
+        "rev": 106920,
+        "cost": 79635,
+        "cups": 1782,
+        "roi": "34.3%"
       },
       {
         "name": "Pineapple",
-        "rev": 50400,
+        "rev": 54660,
         "cost": 43425,
-        "cups": 840,
-        "roi": "16.1%"
+        "cups": 911,
+        "roi": "25.9%"
+      },
+      {
+        "name": "Pomegranate",
+        "rev": 70050,
+        "cost": 16280,
+        "cups": 467,
+        "roi": "330.3%"
       }
     ],
     "b1": {
-      "rev": 2254572.92,
-      "opex": 415975.07999999996,
-      "rental": 375324,
-      "daily_exp": 35135,
+      "rev": 2438213.92,
+      "opex": 448042.1,
+      "rental": 413324,
+      "daily_exp": 38703,
       "opex_list": [
         {
           "date": "08/01/2026",
@@ -9749,23 +10391,68 @@
           "desc": "ค่าขนส่ง / logistics / supplies Sep (B1 portion 37.78%)",
           "amt": 4684.34,
           "branch": "B1"
+        },
+        {
+          "date": "07/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าที่ B1 เดือนตุลาคม (Slip 24)",
+          "amt": 35000,
+          "branch": "B1"
+        },
+        {
+          "date": "13/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าคลังสต็อก เดือนตุลาคม (1/4 split B1; Slip 33)",
+          "amt": 3000,
+          "branch": "B1"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "เงินเดือนพนักงาน B1 ต.ค. (พนักงานประจำ 2 คน; โอนผ่านสลิป 73 + เงินสด)",
+          "amt": 26100,
+          "branch": "B1"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "ค่าจ้างผู้จัดการร้าน ต.ค. (1/4 ของ ฿20,000)",
+          "amt": 5000,
+          "branch": "B1"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Other OPEX",
+          "desc": "ค่าแรงงานอีเวนต์ + ปริ้นป้าย + โถปั่น ต.ค. (Slips 5, 18, 32; B1 portion 32.32%)",
+          "amt": 967.02,
+          "branch": "B1"
         }
       ],
-      "cogs": 960209.9605724368,
-      "net": 467928.8794275632,
-      "share": 290666.0074175881,
-      "ming_share": 177262.87200997496,
+      "cogs": 1024071.8688949783,
+      "net": 514072.9511050217,
+      "share": 322966.857591809,
+      "ming_share": 191106.09351321252,
       "loss_carry_forward": 0,
-      "adjusted_net": 467928.8794275631,
+      "adjusted_net": 514072.9511050216,
       "closing_loss": 0,
       "loss_offset": 16230.291128732293,
-      "share_pct": 0.6211756106465836
+      "share_pct": 0.6282510233179514
     },
     "b2": {
-      "rev": 677935,
-      "opex": 154705.79,
-      "rental": 194000,
-      "daily_exp": 10600,
+      "rev": 788193,
+      "opex": 173786.39,
+      "rental": 222000,
+      "daily_exp": 12670,
       "opex_list": [
         {
           "date": "30/04/2026",
@@ -10099,23 +10786,68 @@
           "desc": "ค่าขนส่ง / logistics / supplies Sep (B2 portion 13.65%)",
           "amt": 1692.79,
           "branch": "B2"
+        },
+        {
+          "date": "07/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าที่ B2 เดือนตุลาคม (Slip 25)",
+          "amt": 25000,
+          "branch": "B2"
+        },
+        {
+          "date": "13/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าคลังสต็อก เดือนตุลาคม (1/4 split B2; Slip 33)",
+          "amt": 3000,
+          "branch": "B2"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "เงินเดือนพนักงาน B2 ต.ค. (พนักงานประจำ 1 คน; โอนผ่านสลิป 73 + เงินสด)",
+          "amt": 13500,
+          "branch": "B2"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "ค่าจ้างผู้จัดการร้าน ต.ค. (1/4 ของ ฿20,000)",
+          "amt": 5000,
+          "branch": "B2"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Other OPEX",
+          "desc": "ค่าแรงงานอีเวนต์ + ปริ้นป้าย + โถปั่น ต.ค. (Slips 5, 18, 32; B2 portion 19.41%)",
+          "amt": 580.6,
+          "branch": "B2"
         }
       ],
-      "cogs": 335780.28781641077,
-      "net": -17151.07781641085,
+      "cogs": 378913.61068141076,
+      "net": 822.999318589129,
       "share": 11253.513728057818,
       "ming_share": 4822.934454881923,
-      "loss_carry_forward": 33227.52599935059,
+      "loss_carry_forward": 15253.448864350612,
       "adjusted_net": 16076.448182939741,
-      "closing_loss": 33227.52599935059,
-      "loss_offset": 45022.33779624435,
+      "closing_loss": 15253.448864350612,
+      "loss_offset": 62996.414931244326,
       "share_pct": 0.7
     },
     "b3": {
-      "rev": 575343,
-      "opex": 162930.29,
-      "rental": 61706.600000000006,
-      "daily_exp": 5489,
+      "rev": 781021,
+      "opex": 205013.35,
+      "rental": 83486.82,
+      "daily_exp": 8524,
       "opex_list": [
         {
           "date": "22/07/2026",
@@ -10332,23 +11064,68 @@
           "desc": "ค่าขนส่ง / logistics / supplies Sep (B3 portion 45.10%)",
           "amt": 5592.59,
           "branch": "B3"
+        },
+        {
+          "date": "13/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าที่ B3 เดือนตุลาคม (Slip 34)",
+          "amt": 18780.22,
+          "branch": "B3"
+        },
+        {
+          "date": "13/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าคลังสต็อก เดือนตุลาคม (1/4 split B3; Slip 33)",
+          "amt": 3000,
+          "branch": "B3"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "เงินเดือนพนักงาน B3 ต.ค. (พนักงานประจำ 3 คน; โอนผ่านสลิป 73 + เงินสด)",
+          "amt": 36000,
+          "branch": "B3"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "ค่าจ้างผู้จัดการร้าน ต.ค. (1/4 ของ ฿20,000)",
+          "amt": 5000,
+          "branch": "B3"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Other OPEX",
+          "desc": "ค่าแรงงานอีเวนต์ + ปริ้นป้าย + โถปั่น ต.ค. (Slips 5, 18, 32; B3 portion 36.20%)",
+          "amt": 1083.06,
+          "branch": "B3"
         }
       ],
-      "cogs": 249297.84231056846,
-      "net": 95919.26768943151,
-      "share": 67143.48738260206,
-      "ming_share": 28775.780306829456,
+      "cogs": 311981.1256778553,
+      "net": 172015.70432214468,
+      "share": 120410.99302550129,
+      "ming_share": 51604.71129664341,
       "loss_carry_forward": 0,
-      "adjusted_net": 95919.26768943151,
+      "adjusted_net": 172015.70432214468,
       "closing_loss": 0,
       "loss_offset": 0,
       "share_pct": 0.7000000000000001
     },
     "b4": {
-      "rev": 12435,
-      "opex": 21430.28,
-      "rental": 25966.67,
-      "daily_exp": 420,
+      "rev": 81050,
+      "opex": 54790.6,
+      "rental": 59201.67,
+      "daily_exp": 1440,
       "opex_list": [
         {
           "date": "01/09/2026",
@@ -10403,15 +11180,69 @@
           "desc": "ค่าตำรวจ B4 2 คน คนละ 3,000 (Slip 21) — reclassified from CAPEX",
           "amt": 6000,
           "branch": "B4"
+        },
+        {
+          "date": "01/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าที่ B4 เดือนตุลาคม (IMG_3032.JPG ชำระ 30/09)",
+          "amt": 30235,
+          "branch": "B4"
+        },
+        {
+          "date": "13/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Rental",
+          "desc": "ค่าเช่าคลังสต็อก เดือนตุลาคม (1/4 split B4; Slip 33)",
+          "amt": 3000,
+          "branch": "B4"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "เงินเดือนพนักงาน B4 ต.ค. (พนักงานประจำ 2 คน; โอนผ่านสลิป 73 + เงินสด)",
+          "amt": 26100,
+          "branch": "B4"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Salary",
+          "desc": "ค่าจ้างผู้จัดการร้าน ต.ค. (1/4 ของ ฿20,000)",
+          "amt": 5000,
+          "branch": "B4"
+        },
+        {
+          "date": "31/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Other OPEX",
+          "desc": "ค่าแรงงานอีเวนต์ + ปริ้นป้าย + โถปั่น ต.ค. (Slips 5, 18, 32; B4 portion 12.08%)",
+          "amt": 361.32,
+          "branch": "B4"
+        },
+        {
+          "date": "05/10/2026",
+          "month": "Oct26",
+          "bucket": "OPEX",
+          "cat": "Other OPEX",
+          "desc": "กล้องวงจรปิดร้าน B4 (Slip 20)",
+          "amt": 1899,
+          "branch": "B4"
         }
       ],
-      "cogs": 4473.909300583702,
-      "net": -39855.8593005837,
+      "cogs": 22346.394745755297,
+      "net": -56728.6647457553,
       "share": 0,
       "ming_share": 0,
-      "loss_carry_forward": 39855.8593005837,
+      "loss_carry_forward": 56728.6647457553,
       "adjusted_net": 0,
-      "closing_loss": 39855.8593005837,
+      "closing_loss": 56728.6647457553,
       "loss_offset": 0,
       "share_pct": 0.7
     }

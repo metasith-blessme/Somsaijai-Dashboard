@@ -1,0 +1,1792 @@
+[
+  {
+    "idx": 37,
+    "source_id": "OCT26-162",
+    "file": "LINE_ALBUM_Cost October_261109_37.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_37.jpg",
+    "sha256": "a903bd78a54c66877d39b18070586c3e22f043fd42234204660260175821a84f",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "13 ต.ค. 69, 21:05",
+    "date_norm": "13/10/2026",
+    "service_period": null,
+    "amount": 3780.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "น.ส. กสิณา เจริญสุข (พร้อมเพย์ 089-xxx-6862)",
+    "ref": "2026101321052723004036508",
+    "ref_short": "609237",
+    "memo_lines": [
+      "องุ่น 3ทับทิม5 แอปเปิ้ล 3"
+    ],
+    "items": [
+      {
+        "item_raw": "องุ่น 3",
+        "qty_raw": "3",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": null,
+        "proposed_bucket": "COGS",
+        "proposed_category": "Stock"
+      },
+      {
+        "item_raw": "ทับทิม5",
+        "qty_raw": "5",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": null,
+        "proposed_bucket": "COGS",
+        "proposed_category": "Stock"
+      },
+      {
+        "item_raw": "แอปเปิ้ล 3",
+        "qty_raw": "3",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": null,
+        "proposed_bucket": "COGS",
+        "proposed_category": "Apple"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Apple",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "unresolved_split",
+    "notes": "Mixed-fruit slip (Grape 3 + Pomegranate 5 + Apple 3 = ฿3,780.00) paid to น.ส. กสิณา เจริญสุข. No unit prices or line subtotals are written on this slip, so the exact split between Apple (usage-allocated) and Grape/Pomegranate (Stock/Other COGS) is unresolved pending owner confirmation. Across Slips 48, 52, 64, and 70 from the same supplier, Apple 3 is consistently ฿1,140 (3 × ฿380), which would leave ฿2,640 for Grape 3 + Pomegranate 5."
+  },
+  {
+    "idx": 38,
+    "source_id": "OCT26-163",
+    "file": "LINE_ALBUM_Cost October_261109_38.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_38.jpg",
+    "sha256": "656b5010679c7915bfad206144da784f5385a97d9f8c1403c395daac9cd391fb",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "13 ต.ค. 69, 21:28",
+    "date_norm": "13/10/2026",
+    "service_period": null,
+    "amount": 700.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "น.ส. กสิณา เจริญสุข (พร้อมเพย์ 089-xxx-6862)",
+    "ref": "2026101321283324009928108",
+    "ref_short": "380218",
+    "memo_lines": [
+      "สาลี่ 2 ลัง"
+    ],
+    "items": [
+      {
+        "item_raw": "สาลี่ 2 ลัง",
+        "qty_raw": "2",
+        "unit_raw": "ลัง",
+        "unit_price_raw": null,
+        "line_amount_raw": "700.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Stock"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Stock",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_rev_share",
+    "notes": "Pear (สาลี่) 2 crates = ฿700.00 (implied ฿350/crate, matching Slip 52). Pear is not one of the 7 usage-tracked fruits in business_rules.js, so proposed as COGS / Stock (allocated by revenue share)."
+  },
+  {
+    "idx": 39,
+    "source_id": "OCT26-164",
+    "file": "LINE_ALBUM_Cost October_261109_39.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_39.jpg",
+    "sha256": "783a2944bafbf4b5db747a822e8112fa0d8d0966b13d0742ad251940f07734c4",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "13 ต.ค. 69, 21:31",
+    "date_norm": "13/10/2026",
+    "service_period": null,
+    "amount": 2000.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "Lalamove (Biller ID: 0107536xxx1501 / KB000001910708)",
+    "ref": "20261013213119033179171AD",
+    "ref_short": "523163",
+    "memo_lines": [
+      "ค่าขนส่ง"
+    ],
+    "items": [
+      {
+        "item_raw": "ค่าขนส่ง",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "2000.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Transportation"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Transportation",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_rev_share",
+    "notes": "Lalamove delivery/top-up payment ฿2,000.00 (memo: ค่าขนส่ง; merchant tx APIC1791901856649X36). Proposed as COGS / Transportation (or OPEX / Other OPEX per Sep26 logistics convention), allocated across branches by revenue share."
+  },
+  {
+    "idx": 40,
+    "source_id": "OCT26-165",
+    "file": "LINE_ALBUM_Cost October_261109_40.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_40.jpg",
+    "sha256": "aa01e9c68216b85ddb2c5249db3ace23ee5cfe8269731c16c4dfd25f75b7572e",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "15 ต.ค. 69, 13:13",
+    "date_norm": "15/10/2026",
+    "service_period": null,
+    "amount": 9000.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "นาง ศิริพร สวัสดิ์กว้าน (พร้อมเพย์ 089-xxx-5654)",
+    "ref": "2026101513133123004355108",
+    "ref_short": "475077",
+    "memo_lines": [
+      "แตงโม 150 ลูก"
+    ],
+    "items": [
+      {
+        "item_raw": "แตงโม 150 ลูก",
+        "qty_raw": "150",
+        "unit_raw": "ลูก",
+        "unit_price_raw": null,
+        "line_amount_raw": "9000.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Watermelon"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Watermelon",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Watermelon 150 pieces (ลูก) = ฿9,000.00 (implied ฿60/piece). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 41,
+    "source_id": "OCT26-166",
+    "file": "LINE_ALBUM_Cost October_261109_41.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_41.jpg",
+    "sha256": "54878703c7ed6326c785a45a6b009ff890dd27880ac28e468122adf6b6685bbd",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "15 ต.ค. 69, 14:02",
+    "date_norm": "15/10/2026",
+    "service_period": null,
+    "amount": 2580.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "น.ส. กสิณา เจริญสุข (พร้อมเพย์ 089-xxx-6862)",
+    "ref": "2026101514020923003793108",
+    "ref_short": "437670",
+    "memo_lines": [
+      "แอปเปิ้ล 3 ทับทิม 3"
+    ],
+    "items": [
+      {
+        "item_raw": "แอปเปิ้ล 3",
+        "qty_raw": "3",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": null,
+        "proposed_bucket": "COGS",
+        "proposed_category": "Apple"
+      },
+      {
+        "item_raw": "ทับทิม 3",
+        "qty_raw": "3",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": null,
+        "proposed_bucket": "COGS",
+        "proposed_category": "Stock"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Apple",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "unresolved_split",
+    "notes": "Mixed-fruit slip (Apple 3 + Pomegranate 3 = ฿2,580.00) paid to น.ส. กสิณา เจริญสุข without explicit line subtotals on the slip. Across Slips 48, 52, 64, and 70 from the same supplier, Apple 3 is consistently ฿1,140 (3 × ฿380), which would imply Pomegranate 3 = ฿1,440 (3 × ฿480). Marked unresolved_split pending owner confirmation of the Apple vs Pomegranate subtotal."
+  },
+  {
+    "idx": 42,
+    "source_id": "OCT26-167",
+    "file": "LINE_ALBUM_Cost October_261109_42.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_42.jpg",
+    "sha256": "d1de16baaeadc64b6d7598568ad85b224152599a3e2e1cc3f4f5936fa1f32285",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "15 ต.ค. 69, 16:12",
+    "date_norm": "15/10/2026",
+    "service_period": null,
+    "amount": 2800.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "นาง ศิริพร สวัสดิ์กว้าน (พร้อมเพย์ 089-xxx-5654)",
+    "ref": "2026101516125623005011408",
+    "ref_short": "508858",
+    "memo_lines": [
+      "แตงโม 40 ลูก"
+    ],
+    "items": [
+      {
+        "item_raw": "แตงโม 40 ลูก",
+        "qty_raw": "40",
+        "unit_raw": "ลูก",
+        "unit_price_raw": null,
+        "line_amount_raw": "2800.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Watermelon"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Watermelon",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Watermelon 40 pieces (ลูก) = ฿2,800.00 (implied ฿70/piece). Second watermelon purchase on 15/10/2026 (at 16:12, after the 13:13 purchase on Slip 40; distinct ref 2026101516125623005011408). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 43,
+    "source_id": "OCT26-168",
+    "file": "LINE_ALBUM_Cost October_261109_43.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_43.jpg",
+    "sha256": "742cd68b5f22903928b25ff424a3c75444fb079febd5a3f8d31c30d212f7699d",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "15 ต.ค. 69, 18:10",
+    "date_norm": "15/10/2026",
+    "service_period": null,
+    "amount": 7150.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "น.ส. รวันดา จันทาพูน (K Plus Wallet / G-Wallet 00466-xxx-xxx-8319)",
+    "ref": "2026101518102723005907908",
+    "ref_short": "589491",
+    "memo_lines": [
+      "น้ำมะพร้าว 40 ลิตร เนื้อมะพร้าว 50 กิโล"
+    ],
+    "items": [
+      {
+        "item_raw": "น้ำมะพร้าว 40 ลิตร",
+        "qty_raw": "40",
+        "unit_raw": "ลิตร",
+        "unit_price_raw": null,
+        "line_amount_raw": null,
+        "proposed_bucket": "COGS",
+        "proposed_category": "Coconut"
+      },
+      {
+        "item_raw": "เนื้อมะพร้าว 50 กิโล",
+        "qty_raw": "50",
+        "unit_raw": "กิโล",
+        "unit_price_raw": null,
+        "line_amount_raw": null,
+        "proposed_bucket": "COGS",
+        "proposed_category": "Coconut"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Coconut",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Coconut water 40 L + Coconut meat 50 kg = ฿7,150.00 paid to น.ส. รวันดา จันทาพูน. Both items belong to the Coconut COGS pool (allocated by coconut usage across branches); individual line subtotals are not stated on this slip."
+  },
+  {
+    "idx": 44,
+    "source_id": "OCT26-169",
+    "file": "LINE_ALBUM_Cost October_261109_44.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_44.jpg",
+    "sha256": "bf3632dc67cedc21ac84378df0fce98e9550ba29e0ce4e31140114a2815d5f56",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "17 ต.ค. 69, 11:04",
+    "date_norm": "17/10/2026",
+    "service_period": null,
+    "amount": 1925.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "MR. AUNG MIN PHAY SON - (K Plus Wallet / G-Wallet 00499-xxx-xxx-5661)",
+    "ref": "2026101711045624004833108",
+    "ref_short": "336264",
+    "memo_lines": [
+      "เนื้อมะพร้าว 1400 น้ำมะพร้าว 525"
+    ],
+    "items": [
+      {
+        "item_raw": "เนื้อมะพร้าว 1400",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "1400",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Coconut"
+      },
+      {
+        "item_raw": "น้ำมะพร้าว 525",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "525",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Coconut"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Coconut",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Reimbursement to manager Ming (MR. AUNG MIN PHAY SON) for Coconut meat ฿1,400 + Coconut water ฿525 = ฿1,925.00 (1400 + 525 = 1925 exact match). Note: 1400 and 525 are THB subtotals; quantities are omitted on the slip. Both items belong to the Coconut COGS pool."
+  },
+  {
+    "idx": 45,
+    "source_id": "OCT26-170",
+    "file": "LINE_ALBUM_Cost October_261109_45.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_45.jpg",
+    "sha256": "95797130ee7ae01dbbc18a8822fcdf0de21fa38008fc467315c0562aeb31ade5",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "18 ต.ค. 69, 15:07",
+    "date_norm": "18/10/2026",
+    "service_period": null,
+    "amount": 750.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "MRS. KHAING KHAING THEIN - (K Plus Wallet / G-Wallet 00499-xxx-xxx-2381)",
+    "ref": "2026101815075524007869108",
+    "ref_short": "515260",
+    "memo_lines": [
+      "ฝรั่ง 50 โล"
+    ],
+    "items": [
+      {
+        "item_raw": "ฝรั่ง 50 โล",
+        "qty_raw": "50",
+        "unit_raw": "โล",
+        "unit_price_raw": null,
+        "line_amount_raw": "750.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Guava"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Guava",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Guava (ฝรั่ง) 50 kg = ฿750.00 (implied ฿15/kg). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 46,
+    "source_id": "OCT26-171",
+    "file": "LINE_ALBUM_Cost October_261109_46.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_46.jpg",
+    "sha256": "7002d02be108f4c26f14463ff6420e651baa945c177673725544e132e1caaba4",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "18 ต.ค. 69, 15:10",
+    "date_norm": "18/10/2026",
+    "service_period": null,
+    "amount": 2400.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "น.ส.เด่นเดือน ทองชมภู (พร้อมเพย์ 3-2406-0xxxx-88-5)",
+    "ref": "2026101815105224006081608",
+    "ref_short": "361555",
+    "memo_lines": [
+      "Orange 150 kg 16thb/kg"
+    ],
+    "items": [
+      {
+        "item_raw": "Orange 150 kg 16thb/kg",
+        "qty_raw": "150",
+        "unit_raw": "kg",
+        "unit_price_raw": "16thb/kg",
+        "line_amount_raw": "2400.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Orange"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Orange",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Orange 150 kg × ฿16/kg = ฿2,400.00 (exact arithmetic match). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 47,
+    "source_id": "OCT26-172",
+    "file": "LINE_ALBUM_Cost October_261109_47.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_47.jpg",
+    "sha256": "47aab5d5dd7013ab2d0435b4ccf7b97a83565a569727d04f9b8af19300fc91c9",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "18 ต.ค. 69, 15:21",
+    "date_norm": "18/10/2026",
+    "service_period": null,
+    "amount": 2800.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "นาง เพ็ญฐิภา อินทร์แก้ว แคร์รอล (ธนาคารกสิกรไทย 321-2-xxx744)",
+    "ref": "2026101815212824001620508",
+    "ref_short": "394209",
+    "memo_lines": [
+      "แตงโม 40 ลูก"
+    ],
+    "items": [
+      {
+        "item_raw": "แตงโม 40 ลูก",
+        "qty_raw": "40",
+        "unit_raw": "ลูก",
+        "unit_price_raw": null,
+        "line_amount_raw": "2800.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Watermelon"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Watermelon",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Watermelon 40 pieces (ลูก) = ฿2,800.00 (implied ฿70/piece). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 48,
+    "source_id": "OCT26-173",
+    "file": "LINE_ALBUM_Cost October_261109_48.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_48.jpg",
+    "sha256": "c5fdfa1f144b293b1b2ff0877d8f222b5f4a1e46ef295fa045f0d717eba1ed02",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "18 ต.ค. 69, 15:34",
+    "date_norm": "18/10/2026",
+    "service_period": null,
+    "amount": 2840.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "น.ส. กสิณา เจริญสุข (พร้อมเพย์ 089-xxx-6862)",
+    "ref": "2026101815344723003396008",
+    "ref_short": "422831",
+    "memo_lines": [
+      "ทับทิม 3-400 แอปเปิ้ล 3-380 องุ่น2-250"
+    ],
+    "items": [
+      {
+        "item_raw": "ทับทิม 3-400",
+        "qty_raw": "3",
+        "unit_raw": null,
+        "unit_price_raw": "400",
+        "line_amount_raw": "1200",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Stock"
+      },
+      {
+        "item_raw": "แอปเปิ้ล 3-380",
+        "qty_raw": "3",
+        "unit_raw": null,
+        "unit_price_raw": "380",
+        "line_amount_raw": "1140",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Apple"
+      },
+      {
+        "item_raw": "องุ่น2-250",
+        "qty_raw": "2",
+        "unit_raw": null,
+        "unit_price_raw": "250",
+        "line_amount_raw": "500",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Stock"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Apple",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "explicit_split",
+    "notes": "Mixed-fruit slip with explicit unit prices in memo: Pomegranate (ทับทิม) 3 × ฿400 = ฿1,200 (COGS/Stock) + Apple (แอปเปิ้ล) 3 × ฿380 = ฿1,140 (COGS/Apple) + Grape (องุ่น) 2 × ฿250 = ฿500 (COGS/Stock). Sum = 1,200 + 1,140 + 500 = ฿2,840.00 (exact match). Should be split into ฿1,140 Apple and ฿1,700 Stock/Other COGS."
+  },
+  {
+    "idx": 49,
+    "source_id": "OCT26-174",
+    "file": "LINE_ALBUM_Cost October_261109_49.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_49.jpg",
+    "sha256": "45aeb2ea9213291af65f32078e2d0d5752ea749d6880ee18bcd3ee75dc24d794",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "18 ต.ค. 69, 16:39",
+    "date_norm": "18/10/2026",
+    "service_period": null,
+    "amount": 3000.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "LINE Pay Merchant (QR by ttb / Biller ID: 0135554xxx2041 / LPM20000069743021405)",
+    "ref": "20261018163945031260380AD",
+    "ref_short": "580568",
+    "memo_lines": [
+      "มะม่วง 50 โล"
+    ],
+    "items": [
+      {
+        "item_raw": "มะม่วง 50 โล",
+        "qty_raw": "50",
+        "unit_raw": "โล",
+        "unit_price_raw": null,
+        "line_amount_raw": "3000.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Mango"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Mango",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Mango 50 kg = ฿3,000.00 (implied ฿60/kg). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 50,
+    "source_id": "OCT26-175",
+    "file": "LINE_ALBUM_Cost October_261109_50.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_50.jpg",
+    "sha256": "8fd8ea4c56c1b14bd9de4d91e637a342d3cee8a5d520752e95ee7a47d9595441",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "21 ต.ค. 69, 11:57",
+    "date_norm": "21/10/2026",
+    "service_period": null,
+    "amount": 1500.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "MRS. KHAING KHAING THEIN - (K Plus Wallet / G-Wallet 00499-xxx-xxx-2381)",
+    "ref": "2026102111573924001016808",
+    "ref_short": "435607",
+    "memo_lines": [
+      "ฝรั่ง 100 กิโล"
+    ],
+    "items": [
+      {
+        "item_raw": "ฝรั่ง 100 กิโล",
+        "qty_raw": "100",
+        "unit_raw": "กิโล",
+        "unit_price_raw": null,
+        "line_amount_raw": "1500.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Guava"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Guava",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Guava (ฝรั่ง) 100 kg = ฿1,500.00 (implied ฿15/kg). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 51,
+    "source_id": "OCT26-176",
+    "file": "LINE_ALBUM_Cost October_261109_51.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_51.jpg",
+    "sha256": "2b73b5264eeb0554a8ec4274fd7ac06cd7ceee10237fd74401e7c6368acb363e",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "21 ต.ค. 69, 12:53",
+    "date_norm": "21/10/2026",
+    "service_period": null,
+    "amount": 4800.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "LINE Pay Merchant (QR by ttb / Biller ID: 0135554xxx2041 / LPM20000069743021405)",
+    "ref": "20261021125354031435518AD",
+    "ref_short": "561198",
+    "memo_lines": [
+      "มะม่วง 80 โล"
+    ],
+    "items": [
+      {
+        "item_raw": "มะม่วง 80 โล",
+        "qty_raw": "80",
+        "unit_raw": "โล",
+        "unit_price_raw": null,
+        "line_amount_raw": "4800.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Mango"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Mango",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Mango 80 kg = ฿4,800.00 (implied ฿60/kg). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 52,
+    "source_id": "OCT26-177",
+    "file": "LINE_ALBUM_Cost October_261109_52.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_52.jpg",
+    "sha256": "6b2834f68dfb84efb77113b183866a798884aefcfd71f7ed3098571ecfeafd39",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "21 ต.ค. 69, 12:55",
+    "date_norm": "21/10/2026",
+    "service_period": null,
+    "amount": 4190.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "น.ส. กสิณา เจริญสุข (พร้อมเพย์ 089-xxx-6862)",
+    "ref": "2026102112551423007260408",
+    "ref_short": "313987",
+    "memo_lines": [
+      "แอปเปิ้ล380*3 สาลี่350*3ทับทิม400*5"
+    ],
+    "items": [
+      {
+        "item_raw": "แอปเปิ้ล380*3",
+        "qty_raw": "3",
+        "unit_raw": null,
+        "unit_price_raw": "380",
+        "line_amount_raw": "1140",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Apple"
+      },
+      {
+        "item_raw": "สาลี่350*3",
+        "qty_raw": "3",
+        "unit_raw": null,
+        "unit_price_raw": "350",
+        "line_amount_raw": "1050",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Stock"
+      },
+      {
+        "item_raw": "ทับทิม400*5",
+        "qty_raw": "5",
+        "unit_raw": null,
+        "unit_price_raw": "400",
+        "line_amount_raw": "2000",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Stock"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Apple",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "explicit_split",
+    "notes": "Mixed-fruit slip with explicit unit prices × quantities in memo: Apple (แอปเปิ้ล) 380 × 3 = ฿1,140 (COGS/Apple) + Pear (สาลี่) 350 × 3 = ฿1,050 (COGS/Stock) + Pomegranate (ทับทิม) 400 × 5 = ฿2,000 (COGS/Stock). Sum = 1,140 + 1,050 + 2,000 = ฿4,190.00 (exact match). Should be split into ฿1,140 Apple and ฿3,050 Stock/Other COGS."
+  },
+  {
+    "idx": 53,
+    "source_id": "OCT26-178",
+    "file": "LINE_ALBUM_Cost October_261109_53.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_53.jpg",
+    "sha256": "b28698c16dbaa8fd51cb6cf6412d30cda661288ce2ff079afb1606817e9e908d",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "21 ต.ค. 69, 16:33",
+    "date_norm": "21/10/2026",
+    "service_period": null,
+    "amount": 4000.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "นาง ศิริพร สวัสดิ์กว้าน (พร้อมเพย์ 089-xxx-5654)",
+    "ref": "2026102116334524003188808",
+    "ref_short": "641244",
+    "memo_lines": [
+      "แตงโม 50 ลูก"
+    ],
+    "items": [
+      {
+        "item_raw": "แตงโม 50 ลูก",
+        "qty_raw": "50",
+        "unit_raw": "ลูก",
+        "unit_price_raw": null,
+        "line_amount_raw": "4000.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Watermelon"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Watermelon",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Watermelon 50 pieces (ลูก) = ฿4,000.00 (implied ฿80/piece). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 54,
+    "source_id": "OCT26-179",
+    "file": "LINE_ALBUM_Cost October_261109_54.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_54.jpg",
+    "sha256": "08be4edca6e915fc7e48e6da6ac163bbbc46dedbcf87bd1f54eca5f0bedf1d39",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "21 ต.ค. 69, 16:34",
+    "date_norm": "21/10/2026",
+    "service_period": null,
+    "amount": 50.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "นาย จำรัส คำศรี (ธนาคารกสิกรไทย 203-3-xxx872)",
+    "ref": "2026102116344223001254408",
+    "ref_short": "644311",
+    "memo_lines": [
+      "ค่ายกสินค้า"
+    ],
+    "items": [
+      {
+        "item_raw": "ค่ายกสินค้า",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "50.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Transportation"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Transportation",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_rev_share",
+    "notes": "Porter/loading fee (ค่ายกสินค้า) ฿50.00 paid 1 minute after Slip 53 (watermelon purchase). Visual inspection of image confirms 50.00 THB (Apple Vision OCR misread '50.00 THB' as '0.00 THI'). Proposed as COGS / Transportation (allocated by revenue share)."
+  },
+  {
+    "idx": 55,
+    "source_id": "OCT26-180",
+    "file": "LINE_ALBUM_Cost October_261109_55.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_55.jpg",
+    "sha256": "97f222ea1542fa2765d23d49a6b2f73921e5d38a7c8c3b9a9a3d3077c31ef6f6",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "21 ต.ค. 69, 17:13",
+    "date_norm": "21/10/2026",
+    "service_period": null,
+    "amount": 433.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "Payment to Shopee (Biller ID: 0107536xxx1501 / KB000001989180)",
+    "ref": "20261021171345033363822AD",
+    "ref_short": "369068",
+    "memo_lines": [
+      "ถุงพลาสติก 239 สติกเกอร์ตัวเลข 194"
+    ],
+    "items": [
+      {
+        "item_raw": "ถุงพลาสติก 239",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "239",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Packaging"
+      },
+      {
+        "item_raw": "สติกเกอร์ตัวเลข 194",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "194",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Packaging"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Packaging",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_rev_share",
+    "notes": "Shopee order: Plastic bags (ถุงพลาสติก) ฿239 + Number stickers (สติกเกอร์ตัวเลข) ฿194 = ฿433.00 (239 + 194 = 433 exact match; merchant tx APIC17925767483624CP). Both items proposed as COGS / Packaging (allocated by revenue share)."
+  },
+  {
+    "idx": 56,
+    "source_id": "OCT26-181",
+    "file": "LINE_ALBUM_Cost October_261109_56.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_56.jpg",
+    "sha256": "0d4e11d869dfb1991de3834fa40270c50a8aac68c828d019c5867318f736e7ef",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "24 ต.ค. 69, 20:12",
+    "date_norm": "24/10/2026",
+    "service_period": null,
+    "amount": 1050.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "นาย สมชาย สำราญไพบูลย์ (K Plus Wallet / G-Wallet 00499-xxx-xxx-2075)",
+    "ref": "2026102420124723002626908",
+    "ref_short": "542301",
+    "memo_lines": [
+      "ฝรั่ง 70kg"
+    ],
+    "items": [
+      {
+        "item_raw": "ฝรั่ง 70kg",
+        "qty_raw": "70",
+        "unit_raw": "kg",
+        "unit_price_raw": null,
+        "line_amount_raw": "1050.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Guava"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Guava",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Guava (ฝรั่ง) 70 kg = ฿1,050.00 (implied ฿15/kg). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 57,
+    "source_id": "OCT26-182",
+    "file": "LINE_ALBUM_Cost October_261109_57.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_57.jpg",
+    "sha256": "f8c8e34d95e96c3d1b69c1a5183c1e4c2b18045eddeedb04af85b8d8e7adf711",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "24 ต.ค. 69, 20:13",
+    "date_norm": "24/10/2026",
+    "service_period": null,
+    "amount": 4000.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "น.ส.เด่นเดือน ทองชมภู (พร้อมเพย์ 3-2406-0xxxx-88-5)",
+    "ref": "2026102420134324000265908",
+    "ref_short": "545342",
+    "memo_lines": [
+      "Orange 250kg"
+    ],
+    "items": [
+      {
+        "item_raw": "Orange 250kg",
+        "qty_raw": "250",
+        "unit_raw": "kg",
+        "unit_price_raw": null,
+        "line_amount_raw": "4000.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Orange"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Orange",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Orange 250 kg = ฿4,000.00 (implied ฿16/kg). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 58,
+    "source_id": "OCT26-183",
+    "file": "LINE_ALBUM_Cost October_261109_58.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_58.jpg",
+    "sha256": "d79fd3788f0d7e9de000f526747600d14165962d8274f8b04c6cd67f1bb962d7",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "26 ต.ค. 69, 10:02",
+    "date_norm": "26/10/2026",
+    "service_period": null,
+    "amount": 5579.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "Payment to Shopee (Biller ID: 0107536xxx1501 / KB000001989182)",
+    "ref": "20261026100233033776854AD",
+    "ref_short": "386227",
+    "memo_lines": [
+      "แก้ว 3 ลัง5103 ฝา 476"
+    ],
+    "items": [
+      {
+        "item_raw": "แก้ว 3 ลัง5103",
+        "qty_raw": "3",
+        "unit_raw": "ลัง",
+        "unit_price_raw": null,
+        "line_amount_raw": "5103",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Packaging"
+      },
+      {
+        "item_raw": "ฝา 476",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "476",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Packaging"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Packaging",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_rev_share",
+    "notes": "Shopee order: Cups 3 crates (แก้ว 3 ลัง) ฿5,103 + Lids (ฝา) ฿476 = ฿5,579.00 (5103 + 476 = 5579 exact match; merchant tx APIC1792983068614U4V). Both items are COGS / Packaging, allocated by revenue share."
+  },
+  {
+    "idx": 59,
+    "source_id": "OCT26-184",
+    "file": "LINE_ALBUM_Cost October_261109_59.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_59.jpg",
+    "sha256": "e4f27bae57a9aa5aee6840be12b4471bf5d8cf57412aad39e72bc5e1244d62d3",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "26 ต.ค. 69, 10:03",
+    "date_norm": "26/10/2026",
+    "service_period": null,
+    "amount": 5975.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "Payment to Shopee (Biller ID: 0107536xxx1501 / KB000001989206)",
+    "ref": "20261026100346033789321AD",
+    "ref_short": "625704",
+    "memo_lines": [
+      "แก้ว3ลัง5446ฝา509"
+    ],
+    "items": [
+      {
+        "item_raw": "แก้ว3ลัง5446",
+        "qty_raw": "3",
+        "unit_raw": "ลัง",
+        "unit_price_raw": null,
+        "line_amount_raw": "5446",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Packaging"
+      },
+      {
+        "item_raw": "ฝา509",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "509",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Packaging"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Packaging",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_rev_share",
+    "notes": "Shopee order: Cups 3 crates (แก้ว3ลัง) ฿5,446 + Lids (ฝา) ฿509 = ฿5,955 in memo vs ฿5,975.00 actual transfer amount (+฿20.00 difference, likely Shopee shipping fee or memo typo 5446 vs 5466; merchant tx APIC1792983215903BZS). Since both items are COGS / Packaging, 100% of the ฿5,975.00 payment belongs to COGS / Packaging (allocated by revenue share)."
+  },
+  {
+    "idx": 60,
+    "source_id": "OCT26-185",
+    "file": "LINE_ALBUM_Cost October_261109_60.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_60.jpg",
+    "sha256": "457291c1c208a75c802380eece8a8e5a66744c963ad7b1da4bda238a94a2cff1",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "26 ต.ค. 69, 10:04",
+    "date_norm": "26/10/2026",
+    "service_period": null,
+    "amount": 441.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "Payment to Shopee (Biller ID: 0107536xxx1501 / KB000001989182)",
+    "ref": "20261026100430031103640AD",
+    "ref_short": "626255",
+    "memo_lines": [
+      "ฝา"
+    ],
+    "items": [
+      {
+        "item_raw": "ฝา",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "441.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Packaging"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Packaging",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_rev_share",
+    "notes": "Shopee order: Lids (ฝา) = ฿441.00 (10:04:30, merchant tx APIC1792983355849SJU). COGS / Packaging allocated by revenue share."
+  },
+  {
+    "idx": 61,
+    "source_id": "OCT26-186",
+    "file": "LINE_ALBUM_Cost October_261109_61.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_61.jpg",
+    "sha256": "7b1b53ee9ae70ebc138638a6951358e45357fa5dbe875d16bce0de9477b89d2e",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "26 ต.ค. 69, 10:04",
+    "date_norm": "26/10/2026",
+    "service_period": null,
+    "amount": 1872.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "Payment to Shopee (Biller ID: 0107536xxx1501 / KB000001989197)",
+    "ref": "20261026100414031100907AD",
+    "ref_short": "448441",
+    "memo_lines": [
+      "แก้ว1380ฝา492"
+    ],
+    "items": [
+      {
+        "item_raw": "แก้ว1380",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "1380",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Packaging"
+      },
+      {
+        "item_raw": "ฝา492",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "492",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Packaging"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Packaging",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_rev_share",
+    "notes": "Shopee order: Cups (แก้ว) ฿1,380 + Lids (ฝา) ฿492 = ฿1,872.00 (1380 + 492 = 1872 exact match; 10:04:14, merchant tx APIC17929833022791NM). Both items are COGS / Packaging, allocated by revenue share."
+  },
+  {
+    "idx": 62,
+    "source_id": "OCT26-187",
+    "file": "LINE_ALBUM_Cost October_261109_62.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_62.jpg",
+    "sha256": "06c66eb7bf0cd35fc801d9e39fb92c6e667b4b3db0ecbb98a39a577b04ef0b59",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "26 ต.ค. 69, 10:05",
+    "date_norm": "26/10/2026",
+    "service_period": null,
+    "amount": 491.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "Payment to Shopee (Biller ID: 0107536xxx1501 / KB000001989182)",
+    "ref": "20261026100510031110663AD",
+    "ref_short": "449156",
+    "memo_lines": [
+      "ฝา"
+    ],
+    "items": [
+      {
+        "item_raw": "ฝา",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "491.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Packaging"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Packaging",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_rev_share",
+    "notes": "Shopee order: Lids (ฝา) = ฿491.00 (10:05:10, merchant tx APIC1792983408894V3C). COGS / Packaging allocated by revenue share."
+  },
+  {
+    "idx": 63,
+    "source_id": "OCT26-188",
+    "file": "LINE_ALBUM_Cost October_261109_63.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_63.jpg",
+    "sha256": "cc8af97124377cb06796ffec42619a66b1f9542ba8d1a7a3708b76a9692f1e34",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "26 ต.ค. 69, 10:04",
+    "date_norm": "26/10/2026",
+    "service_period": null,
+    "amount": 472.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "Payment to Shopee (Biller ID: 0107536xxx1501 / KB000001989173)",
+    "ref": "20261026100451031107131AD",
+    "ref_short": "540943",
+    "memo_lines": [
+      "ฝา"
+    ],
+    "items": [
+      {
+        "item_raw": "ฝา",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "472.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Packaging"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Packaging",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_rev_share",
+    "notes": "Shopee order: Lids (ฝา) = ฿472.00 (10:04:51, merchant tx APIC1792983381069UCV). COGS / Packaging allocated by revenue share."
+  },
+  {
+    "idx": 64,
+    "source_id": "OCT26-189",
+    "file": "LINE_ALBUM_Cost October_261109_64.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_64.jpg",
+    "sha256": "bb0c0db2ac021737a9005676dede867965e1967e428025bda1f4fd5252e9040c",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "27 ต.ค. 69, 13:07",
+    "date_norm": "27/10/2026",
+    "service_period": null,
+    "amount": 3700.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "น.ส. กสิณา เจริญสุข (พร้อมเพย์ 089-xxx-6862)",
+    "ref": "2026102713071224004117208",
+    "ref_short": "431618",
+    "memo_lines": [
+      "ทับทิม 6 2280 แอปเปิ้ล 3 1140 สาลี่1 280"
+    ],
+    "items": [
+      {
+        "item_raw": "ทับทิม 6 2280",
+        "qty_raw": "6",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "2280",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Stock"
+      },
+      {
+        "item_raw": "แอปเปิ้ล 3 1140",
+        "qty_raw": "3",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "1140",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Apple"
+      },
+      {
+        "item_raw": "สาลี่1 280",
+        "qty_raw": "1",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "280",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Stock"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Apple",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "explicit_split",
+    "notes": "Mixed-fruit slip with explicit line subtotals in memo: Pomegranate (ทับทิม) qty 6 = ฿2,280 (COGS/Stock) + Apple (แอปเปิ้ล) qty 3 = ฿1,140 (COGS/Apple) + Pear (สาลี่) qty 1 = ฿280 (COGS/Stock). Sum = 2,280 + 1,140 + 280 = ฿3,700.00 (exact match). Should be split into ฿1,140 Apple and ฿2,560 Stock/Other COGS."
+  },
+  {
+    "idx": 65,
+    "source_id": "OCT26-190",
+    "file": "LINE_ALBUM_Cost October_261109_65.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_65.jpg",
+    "sha256": "32da546e0d3100cf2c8e2a7b29403182b28c9af2f11ab040f838d75b43fdeb51",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "27 ต.ค. 69, 13:57",
+    "date_norm": "27/10/2026",
+    "service_period": null,
+    "amount": 7400.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "MR. AUNG MIN PHAY SON - (K Plus Wallet / G-Wallet 00499-xxx-xxx-5661)",
+    "ref": "2026102713575323004593408",
+    "ref_short": "493896",
+    "memo_lines": [
+      "เนื้อมะพร้าว50-5000 น้ำมะพร้าว40-2400"
+    ],
+    "items": [
+      {
+        "item_raw": "เนื้อมะพร้าว50-5000",
+        "qty_raw": "50",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "5000",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Coconut"
+      },
+      {
+        "item_raw": "น้ำมะพร้าว40-2400",
+        "qty_raw": "40",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "2400",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Coconut"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Coconut",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Reimbursement to manager Ming (MR. AUNG MIN PHAY SON) for Coconut meat 50 (kg) = ฿5,000 + Coconut water 40 (L) = ฿2,400; total = ฿7,400.00 (5000 + 2400 = 7400 exact match). Both items belong to the Coconut COGS pool."
+  },
+  {
+    "idx": 66,
+    "source_id": "OCT26-191",
+    "file": "LINE_ALBUM_Cost October_261109_66.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_66.jpg",
+    "sha256": "f2c76d5acc09fd6d80e01fe16f77774e1192e93797d9af6bd493f6efec2fd6dc",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "27 ต.ค. 69, 13:37",
+    "date_norm": "27/10/2026",
+    "service_period": null,
+    "amount": 1500.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "MRS. KHAING KHAING THEIN - (K Plus Wallet / G-Wallet 00499-xxx-xxx-2381)",
+    "ref": "2026102713370523002519108",
+    "ref_short": "355773",
+    "memo_lines": [
+      "ฝรั่ง 75 kg"
+    ],
+    "items": [
+      {
+        "item_raw": "ฝรั่ง 75 kg",
+        "qty_raw": "75",
+        "unit_raw": "kg",
+        "unit_price_raw": null,
+        "line_amount_raw": "1500.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Guava"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Guava",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Guava (ฝรั่ง) 75 kg = ฿1,500.00 (implied ฿20/kg). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 67,
+    "source_id": "OCT26-192",
+    "file": "LINE_ALBUM_Cost October_261109_67.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_67.jpg",
+    "sha256": "342a79260905b9bc7b5fa3173c30ac61cc5c4f08e2f90e8add979459c17fdc96",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "27 ต.ค. 69, 13:36",
+    "date_norm": "27/10/2026",
+    "service_period": null,
+    "amount": 4800.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "น.ส.เด่นเดือน ทองชมภู (พร้อมเพย์ 3-2406-0xxxx-88-5)",
+    "ref": "2026102713363924009242308",
+    "ref_short": "675184",
+    "memo_lines": [
+      "Orange 300kg"
+    ],
+    "items": [
+      {
+        "item_raw": "Orange 300kg",
+        "qty_raw": "300",
+        "unit_raw": "kg",
+        "unit_price_raw": null,
+        "line_amount_raw": "4800.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Orange"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Orange",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Orange 300 kg = ฿4,800.00 (implied ฿16/kg). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 68,
+    "source_id": "OCT26-193",
+    "file": "LINE_ALBUM_Cost October_261109_68.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_68.jpg",
+    "sha256": "35d2381c218f9470a3d51e2997ba92b7604609cf30bf72fd4b5c93683d32d64c",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "27 ต.ค. 69, 14:03",
+    "date_norm": "27/10/2026",
+    "service_period": null,
+    "amount": 6000.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "น.ส. สมพิศ บุญประเสริฐ (ธนาคารกสิกรไทย 373-2-xxx971)",
+    "ref": "2026102714035524000882508",
+    "ref_short": "332696",
+    "memo_lines": [
+      "มะม่วง 100 กิโล"
+    ],
+    "items": [
+      {
+        "item_raw": "มะม่วง 100 กิโล",
+        "qty_raw": "100",
+        "unit_raw": "กิโล",
+        "unit_price_raw": null,
+        "line_amount_raw": "6000.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Mango"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Mango",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Mango 100 kg = ฿6,000.00 (implied ฿60/kg). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 69,
+    "source_id": "OCT26-194",
+    "file": "LINE_ALBUM_Cost October_261109_69.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_69.jpg",
+    "sha256": "a5f521836dda3686cf2c1a1cc46d60586c914b369879ad4ba63e2977df620724",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "27 ต.ค. 69, 14:59",
+    "date_norm": "27/10/2026",
+    "service_period": null,
+    "amount": 550.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "นาย สมพงษ์ จันลา (ธนาคารกรุงไทย 663-9-xxx248)",
+    "ref": "2026102714592923009002708",
+    "ref_short": "483348",
+    "memo_lines": [
+      "ค่าส่งผลไม้ไปบรรทัดทองจากสี่มุมเมือง"
+    ],
+    "items": [
+      {
+        "item_raw": "ค่าส่งผลไม้ไปบรรทัดทองจากสี่มุมเมือง",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "550.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Transportation"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Transportation",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_rev_share",
+    "notes": "Fruit delivery from Simummuang Market to Banthat Thong central stock/B1 (ค่าส่งผลไม้ไปบรรทัดทองจากสี่มุมเมือง) = ฿550.00. Proposed as COGS / Transportation (allocated across branches by revenue share)."
+  },
+  {
+    "idx": 70,
+    "source_id": "OCT26-195",
+    "file": "LINE_ALBUM_Cost October_261109_70.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_70.jpg",
+    "sha256": "326b9c821ccd47f7894ae9eddc0d973bceb18dc879692484d6ddc374c42d7cc5",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "31 ต.ค. 69, 14:11",
+    "date_norm": "31/10/2026",
+    "service_period": null,
+    "amount": 4100.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "น.ส. กสิณา เจริญสุข (พร้อมเพย์ 089-xxx-6862)",
+    "ref": "2026103114114423004640308",
+    "ref_short": "497951",
+    "memo_lines": [
+      "Apple3 1140 สาลี่2 560ทับทิม6 2400"
+    ],
+    "items": [
+      {
+        "item_raw": "Apple3 1140",
+        "qty_raw": "3",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "1140",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Apple"
+      },
+      {
+        "item_raw": "สาลี่2 560",
+        "qty_raw": "2",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "560",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Stock"
+      },
+      {
+        "item_raw": "ทับทิม6 2400",
+        "qty_raw": "6",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "2400",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Stock"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Apple",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "explicit_split",
+    "notes": "Mixed-fruit slip with explicit line subtotals in memo: Apple qty 3 = ฿1,140 (COGS/Apple) + Pear (สาลี่) qty 2 = ฿560 (COGS/Stock) + Pomegranate (ทับทิม) qty 6 = ฿2,400 (COGS/Stock). Sum = 1,140 + 560 + 2,400 = ฿4,100.00 (exact match). Should be split into ฿1,140 Apple and ฿2,960 Stock/Other COGS."
+  },
+  {
+    "idx": 71,
+    "source_id": "OCT26-196",
+    "file": "LINE_ALBUM_Cost October_261109_71.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_71.jpg",
+    "sha256": "cf390cceadb43fcccbf01385dcd223d3779404ffe5469bd2c2b1b076850971ef",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "31 ต.ค. 69, 15:14",
+    "date_norm": "31/10/2026",
+    "service_period": null,
+    "amount": 1600.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "นาย สมชาย สำราญไพบูลย์ (K Plus Wallet / G-Wallet 00499-xxx-xxx-2075)",
+    "ref": "2026103115140023005197308",
+    "ref_short": "603461",
+    "memo_lines": [
+      "ฝรั่ง 100kg"
+    ],
+    "items": [
+      {
+        "item_raw": "ฝรั่ง 100kg",
+        "qty_raw": "100",
+        "unit_raw": "kg",
+        "unit_price_raw": null,
+        "line_amount_raw": "1600.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Guava"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Guava",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Guava (ฝรั่ง) 100 kg = ฿1,600.00 (implied ฿16/kg). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 72,
+    "source_id": "OCT26-197",
+    "file": "LINE_ALBUM_Cost October_261109_72.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_72.jpg",
+    "sha256": "a1e1457220002d736e7f004f2a2862cae8d02496a63a6f655260f4881a83af0f",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "31 ต.ค. 69, 16:14",
+    "date_norm": "31/10/2026",
+    "service_period": null,
+    "amount": 3000.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "น.ส. สมพิศ บุญประเสริฐ (ธนาคารกสิกรไทย 373-2-xxx971)",
+    "ref": "2026103116142423002266008",
+    "ref_short": "654767",
+    "memo_lines": [
+      "มะม่วง 50 โล"
+    ],
+    "items": [
+      {
+        "item_raw": "มะม่วง 50 โล",
+        "qty_raw": "50",
+        "unit_raw": "โล",
+        "unit_price_raw": null,
+        "line_amount_raw": "3000.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Mango"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Mango",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "pool_usage",
+    "notes": "Mango 50 kg = ฿3,000.00 (implied ฿60/kg). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "idx": 73,
+    "source_id": "OCT26-198",
+    "file": "LINE_ALBUM_Cost October_261109_73.jpg",
+    "path": "B1/2_Expenses/Oct26/LINE_ALBUM_Cost October_261109_73.jpg",
+    "sha256": "dbcd5afbba119aafef6ee92af85ae6442084de4c73c36dcdd8af68046ef3a9f3",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "31 ต.ค. 69, 18:06",
+    "date_norm": "31/10/2026",
+    "service_period": "Oct26",
+    "amount": 49670.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ (ธนาคารกรุงเทพ 098-9-xxx249)",
+    "payee_masked": "MR. AUNG MIN PHAY SON - (K Plus Wallet / G-Wallet 00499-xxx-xxx-5661)",
+    "ref": "2026103118064624000463608",
+    "ref_short": "364899",
+    "memo_lines": [
+      "เงินเดือนพนักงานเดือน10"
+    ],
+    "items": [
+      {
+        "item_raw": "เงินเดือนพนักงานเดือน10",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "49670.00",
+        "proposed_bucket": "OPEX",
+        "proposed_category": "Salary"
+      }
+    ],
+    "proposed_bucket": "OPEX",
+    "proposed_category": "Salary",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": [
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "allocation_state": "unresolved_split",
+    "notes": "October 2026 staff salary transfer (memo: เงินเดือนพนักงานเดือน10) paid to manager MR. AUNG MIN PHAY SON (Ming). IMPORTANT DISCREPANCY & OWNER NOTE: The owner noted 'for the salary i have tranfer 49760 B and you will see in slip but the less i use cash', whereas the slip image actually shows 49,670.00 THB (digits 6 and 7 transposed: 49,670.00 vs 49,760). Furthermore, per OCR_RULES.md §5.4 and §5.11, the total October payroll across B1, B2, B3, and B4 (bank transfer ฿49,670.00 + cash portion + Ming's ฿20,000 manager wage split ฿5,000 × 4) requires an explicit per-branch salary breakdown from the owner before booking."
+  }
+]

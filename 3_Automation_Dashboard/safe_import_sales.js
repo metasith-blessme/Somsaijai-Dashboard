@@ -125,8 +125,53 @@ branches.forEach(b => {
   if (bk.hdr[bk.noteCol] !== NOTE_COL) {
     XLSX.utils.sheet_add_aoa(bk.sh, [[NOTE_COL]], { origin: { r: bk.hdrIdx, c: bk.noteCol } });
   }
+  const FULL_32_HEADERS = [
+    'Date', 'Day', 'Revenue (฿)', 'Cash (฿)', 'Expenses (฿)', 'Cash-Exp (฿)', 'Scan/Transfer (฿)',
+    'Orange', 'Orange (100)', 'Watermelon', 'Mango', 'Coconut', 'Apple', 'Young Coco', 'Guava', 'Pineapple', 'Pomegranate',
+    'Total Cups', 'Bot Big', 'Bot Small',
+    'Used Orange (basket)', 'Used Watermelon (pcs)', 'Used Mango', 'Used Coco (Meat)', 'Used Coco (Water)',
+    'Used Coco (Conden)', 'Used Coco (Raw)', 'Used Apple', 'Used Guava', 'Used Pineapple', 'Used Pomegranate', 'Used Young Coco',
+    'Bottle Revenue (฿)', 'Source Note'
+  ];
+  if (cl.upgrade_headers_32 && bk.existing.size === 0) {
+    XLSX.utils.sheet_add_aoa(bk.sh, [FULL_32_HEADERS], { origin: { r: bk.hdrIdx, c: 0 } });
+    bk.hdr = FULL_32_HEADERS.slice();
+    bk.col = {};
+    bk.hdr.forEach((h, i) => { if (h) bk.col[h] = i; });
+    bk.noteCol = bk.col[NOTE_COL];
+  }
   add.sort((x, y) => Number(x.date.slice(0, 2)) - Number(y.date.slice(0, 2)));
   const width = Math.max(bk.hdr.length, bk.noteCol + 1);
+  const OPT_MAP = [
+    ['exp', 'Expenses (฿)'],
+    ['net', 'Cash-Exp (฿)'],
+    ['or', 'Orange'],
+    ['or_100', 'Orange (100)'],
+    ['wm', 'Watermelon'],
+    ['mg', 'Mango'],
+    ['co', 'Coconut'],
+    ['ap', 'Apple'],
+    ['yco', 'Young Coco'],
+    ['guava', 'Guava'],
+    ['pineapple', 'Pineapple'],
+    ['pomegranate', 'Pomegranate'],
+    ['tot', 'Total Cups'],
+    ['bb', 'Bot Big'],
+    ['bs', 'Bot Small'],
+    ['uo', 'Used Orange (basket)'],
+    ['uw', 'Used Watermelon (pcs)'],
+    ['umg', 'Used Mango'],
+    ['uco_meat', 'Used Coco (Meat)'],
+    ['uco_water', 'Used Coco (Water)'],
+    ['uco_conden', 'Used Coco (Conden)'],
+    ['uco_raw', 'Used Coco (Raw)'],
+    ['uap', 'Used Apple'],
+    ['uguava', 'Used Guava'],
+    ['upine', 'Used Pineapple'],
+    ['upome', 'Used Pomegranate'],
+    ['uyco', 'Used Young Coco'],
+    ['bottle_rev', 'Bottle Revenue (฿)']
+  ];
   const aoa = add.map(r => {
     const row = new Array(width).fill(null);
     row[bk.col['Date']] = r.date;
@@ -135,6 +180,9 @@ branches.forEach(b => {
     // Cash / Scan stay EMPTY when unknown — never 0
     if (r.cash != null) row[bk.col['Cash (฿)']] = r.cash;
     if (r.scan != null && bk.col['Scan/Transfer (฿)'] !== undefined) row[bk.col['Scan/Transfer (฿)']] = r.scan;
+    for (const [field, hName] of OPT_MAP) {
+      if (r[field] != null && bk.col[hName] !== undefined) row[bk.col[hName]] = r[field];
+    }
     row[bk.noteCol] = (r.estimated ? '[ESTIMATED] ' : '') + r.note;
     return row;
   });
