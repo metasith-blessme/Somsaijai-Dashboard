@@ -1,0 +1,45 @@
+{
+  "batch_id": "batch_2026-11-09_OctSalesExpenses",
+  "change_list": "/Users/metasithjumpatip/Desktop/Blessme/Somsaijai/3_Automation_Dashboard/audit/batch_2026-11-09_OctSalesExpenses/expenses_change_list.json",
+  "imported_at": "2026-11-10T09:11:22.701Z",
+  "rows_written": 1,
+  "rows_skipped": 41,
+  "branches": {
+    "B1": {
+      "file": "SomSaiJai_Dashboard_B1_2026.xlsx",
+      "rows_added": 0,
+      "amount": 0,
+      "backup": "audit/backups/2026-11-10T09-11-22-698Z/SomSaiJai_Dashboard_B1_2026.xlsx",
+      "hash_before": "f96ac89578cdf524ebc521757c4f74f4fa8a08612545dce5eef871d019a043ec",
+      "hash_after": "f96ac89578cdf524ebc521757c4f74f4fa8a08612545dce5eef871d019a043ec",
+      "readback": "verified"
+    },
+    "B2": {
+      "file": "SomSaiJai_Dashboard_B2_2026.xlsx",
+      "rows_added": 0,
+      "amount": 0,
+      "backup": "audit/backups/2026-11-10T09-11-22-698Z/SomSaiJai_Dashboard_B2_2026.xlsx",
+      "hash_before": "aebd085c60c1e16dc3750013c1d1e718edb3be202118753e774a09bf04a7f36a",
+      "hash_after": "aebd085c60c1e16dc3750013c1d1e718edb3be202118753e774a09bf04a7f36a",
+      "readback": "verified"
+    },
+    "B3": {
+      "file": "SomSaiJai_Dashboard_B3_2026.xlsx",
+      "rows_added": 1,
+      "amount": 1806.91,
+      "backup": "audit/backups/2026-11-10T09-11-22-698Z/SomSaiJai_Dashboard_B3_2026.xlsx",
+      "hash_before": "e44b5f005cecc21529b2202fc424a4da1c14e8a4dde0a968f7a2b8ffebb3bde1",
+      "hash_after": "f1269ef8b4b99401dfa11279de708474883fd6f07f60d31006ec9e49257ecea8",
+      "readback": "verified"
+    },
+    "B4": {
+      "file": "SomSaiJai_Dashboard_B4_2026.xlsx",
+      "rows_added": 0,
+      "amount": 0,
+      "backup": "audit/backups/2026-11-10T09-11-22-698Z/SomSaiJai_Dashboard_B4_2026.xlsx",
+      "hash_before": "83e7e25b1eee5b2e620a4cd187c9e1d80a8330d941bdcdf825b223419cb5425c",
+      "hash_after": "83e7e25b1eee5b2e620a4cd187c9e1d80a8330d941bdcdf825b223419cb5425c",
+      "readback": "verified"
+    }
+  }
+}

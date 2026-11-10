@@ -372,6 +372,15 @@
       "cat": "Other OPEX",
       "desc": "กล้องวงจรปิดร้าน B4 (Slip 20)",
       "amt": 1899
+    },
+    {
+      "branch": "B3",
+      "date": "10/11/2026",
+      "month": "Oct26",
+      "bucket": "OPEX",
+      "cat": "Utilities",
+      "desc": "ค่าไฟ B3 เดือน 10 (IMG_4431.JPG)",
+      "amt": 1806.91
     }
   ]
 }

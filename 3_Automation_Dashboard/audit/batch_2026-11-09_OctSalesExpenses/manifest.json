@@ -1,7 +1,7 @@
 {
   "batch_id": "batch_2026-11-09_OctSalesExpenses",
   "created_at": "2026-11-09T07:32:07.804Z",
-  "total_files": 198,
+  "total_files": 199,
   "counts_by_folder": [
     {
       "dir": "B1/1_Sale/Oct26",
@@ -2411,6 +2411,17 @@
       "proposed_branch": "SHARED_POOL",
       "proposed_month": "Oct26",
       "disposition": "pending_review"
+    },
+    {
+      "source_id": "OCT26-199",
+      "folder": "B1/2_Expenses/Oct26",
+      "file": "IMG_4431.JPG",
+      "path": "B1/2_Expenses/Oct26/IMG_4431.JPG",
+      "sha256": "0c417ab8163a2f172e02482672a4b47e1c08015350d78763333f3cfc5d41159a",
+      "bytes": 304188,
+      "file_type": "jpg",
+      "doc_type": "expense_slip",
+      "branch": "B3"
     }
   ]
 }
