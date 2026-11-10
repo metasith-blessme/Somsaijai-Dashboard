@@ -15,7 +15,8 @@
     "young": 90,
     "guava": 60,
     "pineapple": 60,
-    "pomegranate": 150
+    "pomegranate": 150,
+    "pear": 60
   },
   "thresholds": {
     "revenue_pct": 0.05,

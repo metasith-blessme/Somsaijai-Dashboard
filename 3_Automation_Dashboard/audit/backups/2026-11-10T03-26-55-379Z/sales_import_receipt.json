@@ -1,0 +1,51 @@
+{
+  "batch_id": "batch_2026-11-09_OctSalesExpenses",
+  "month": "Oct26",
+  "change_list": "/Users/metasithjumpatip/Desktop/Blessme/Somsaijai/3_Automation_Dashboard/audit/batch_2026-11-09_OctSalesExpenses/sales_change_list.json",
+  "imported_at": "2026-11-10T03:26:55.379Z",
+  "rows_written": 124,
+  "rows_skipped": 0,
+  "estimated_rows": [],
+  "branches": {
+    "B1": {
+      "file": "SomSaiJai_Dashboard_B1_2026.xlsx",
+      "rows_added": 31,
+      "revenue": 183641,
+      "estimated_count": 0,
+      "backup": "audit/backups/2026-11-10T03-26-55-379Z/SomSaiJai_Dashboard_B1_2026.xlsx",
+      "hash_before": "10c3bcea244d727bf3822ee2b0108d794b2da12ba0ba70031c1f4cd08bc7cd36",
+      "hash_after": "31373946b799c1304a7a8e80131588a2ce0939f66d88bd6968dfcbf30401935c",
+      "readback": "verified"
+    },
+    "B2": {
+      "file": "SomSaiJai_Dashboard_B2_2026.xlsx",
+      "rows_added": 31,
+      "revenue": 110258,
+      "estimated_count": 0,
+      "backup": "audit/backups/2026-11-10T03-26-55-379Z/SomSaiJai_Dashboard_B2_2026.xlsx",
+      "hash_before": "1834822e99125bc29afa4e954270781b74cdb2d9e1be1b4b75905a878c323ea5",
+      "hash_after": "bba0a4b4454cd8327ec6a1a90fecbba3c2fd99067eecac13ee57ee73a60fea33",
+      "readback": "verified"
+    },
+    "B3": {
+      "file": "SomSaiJai_Dashboard_B3_2026.xlsx",
+      "rows_added": 31,
+      "revenue": 205678,
+      "estimated_count": 0,
+      "backup": "audit/backups/2026-11-10T03-26-55-379Z/SomSaiJai_Dashboard_B3_2026.xlsx",
+      "hash_before": "1e6301c670c3c67906ebd0f2c4f3972119e9457ca37a9c773f6a0c4e78f58a58",
+      "hash_after": "c1bf6dd67886e415b3324491a9048221a08801d27fe94ced829a8263ce3c23eb",
+      "readback": "verified"
+    },
+    "B4": {
+      "file": "SomSaiJai_Dashboard_B4_2026.xlsx",
+      "rows_added": 31,
+      "revenue": 68615,
+      "estimated_count": 0,
+      "backup": "audit/backups/2026-11-10T03-26-55-379Z/SomSaiJai_Dashboard_B4_2026.xlsx",
+      "hash_before": "8686a71aec233b9befe0dd5a7552bab425311c581b5e4d011a130beab981b662",
+      "hash_after": "df12f5cfb3213aefe555b9d73d32a76b039680a8aeee2f884a532007092923ad",
+      "readback": "verified"
+    }
+  }
+}

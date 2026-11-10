@@ -153,9 +153,18 @@
       "date": "31/10/2026",
       "month": "Oct26",
       "bucket": "COGS",
+      "cat": "Pear",
+      "desc": "สาลี่ ต.ค. 9 ลัง (Slip 38: 700 + Slip 52: 1,050 + Slip 64: 280 + Slip 70: 560 + Slip 1: 350; pool by usage)",
+      "amt": 2940
+    },
+    {
+      "branch": "B1",
+      "date": "31/10/2026",
+      "month": "Oct26",
+      "bucket": "COGS",
       "cat": "Other",
-      "desc": "สาลี่และองุ่น ต.ค. (Slip 38: 700 + Slips 48, 52, 64, 70: 2,390 + Slips 1, 22, 30, 37: 2,722; pool by rev share)",
-      "amt": 5812
+      "desc": "องุ่น ต.ค. (Slips 48, 52, 64, 70: 1,830 + Slips 1, 22, 30, 37: 1,042; pool by rev share)",
+      "amt": 2872
     },
     {
       "branch": "B3",

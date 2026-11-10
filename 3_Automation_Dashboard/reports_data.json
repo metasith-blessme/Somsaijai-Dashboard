@@ -327,6 +327,13 @@
         "cost": 0,
         "cups": 0,
         "roi": "N/A"
+      },
+      {
+        "name": "Pear",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
       }
     ],
     "b1": {
@@ -698,6 +705,13 @@
       },
       {
         "name": "Pomegranate",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Pear",
         "rev": 0,
         "cost": 0,
         "cups": 0,
@@ -1112,6 +1126,13 @@
       },
       {
         "name": "Pomegranate",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Pear",
         "rev": 0,
         "cost": 0,
         "cups": 0,
@@ -1756,6 +1777,13 @@
         "cost": 0,
         "cups": 0,
         "roi": "N/A"
+      },
+      {
+        "name": "Pear",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
       }
     ],
     "b1": {
@@ -2375,6 +2403,13 @@
       },
       {
         "name": "Pomegranate",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Pear",
         "rev": 0,
         "cost": 0,
         "cups": 0,
@@ -3199,6 +3234,13 @@
         "cost": 0,
         "cups": 0,
         "roi": "N/A"
+      },
+      {
+        "name": "Pear",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
       }
     ],
     "b1": {
@@ -3930,6 +3972,13 @@
       },
       {
         "name": "Pomegranate",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Pear",
         "rev": 0,
         "cost": 0,
         "cups": 0,
@@ -4938,6 +4987,13 @@
         "cost": 0,
         "cups": 0,
         "roi": "N/A"
+      },
+      {
+        "name": "Pear",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
       }
     ],
     "b1": {
@@ -5567,6 +5623,13 @@
         "cost": 0,
         "cups": 0,
         "roi": "N/A"
+      },
+      {
+        "name": "Pear",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
       }
     ],
     "b1": {
@@ -5850,7 +5913,8 @@
       "Milk/Conden": 11963,
       "Packaging": 33816,
       "Pomegranate": 16280,
-      "Other": 5812,
+      "Pear": 2940,
+      "Other": 2872,
       "Transportation": 4600,
       "Sticky Rice": 1045
     },
@@ -5953,9 +6017,15 @@
       },
       {
         "date": "31/10/2026",
-        "desc": "สาลี่และองุ่น ต.ค. (Slip 38: 700 + Slips 48, 52, 64, 70: 2,390 + Slips 1, 22, 30, 37: 2,722; pool by rev share)",
+        "desc": "สาลี่ ต.ค. 9 ลัง (Slip 38: 700 + Slip 52: 1,050 + Slip 64: 280 + Slip 70: 560 + Slip 1: 350; pool by usage)",
+        "cat": "Pear",
+        "amt": 2940
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "องุ่น ต.ค. (Slips 48, 52, 64, 70: 1,830 + Slips 1, 22, 30, 37: 1,042; pool by rev share)",
         "cat": "Other",
-        "amt": 5812
+        "amt": 2872
       },
       {
         "date": "31/10/2026",
@@ -6033,6 +6103,13 @@
         "cost": 16280,
         "cups": 467,
         "roi": "330.3%"
+      },
+      {
+        "name": "Pear",
+        "rev": 7980,
+        "cost": 2940,
+        "cups": 133,
+        "roi": "171.4%"
       }
     ],
     "b1": {
@@ -6087,14 +6164,14 @@
           "branch": "B1"
         }
       ],
-      "cogs": 63861.90832254155,
-      "net": 46144.07167745846,
+      "cogs": 62911.69335999368,
+      "net": 47094.28664000633,
       "loss_carry_forward": 0,
       "closing_loss": 0,
       "loss_offset": 0,
-      "adjusted_net": 46144.07167745846,
-      "share": 32300.85017422092,
-      "ming_share": 13843.221503237539,
+      "adjusted_net": 47094.28664000633,
+      "share": 32966.000648004425,
+      "ming_share": 14128.2859920019,
       "share_pct": 0.7
     },
     "b2": {
@@ -6149,11 +6226,11 @@
           "branch": "B2"
         }
       ],
-      "cogs": 43133.32286500002,
-      "net": 17974.077134999978,
+      "cogs": 43115.44567226457,
+      "net": 17991.954327735424,
       "loss_carry_forward": 33227.52599935059,
-      "closing_loss": 15253.448864350612,
-      "loss_offset": 17974.077134999978,
+      "closing_loss": 15235.571671615166,
+      "loss_offset": 17991.954327735424,
       "adjusted_net": 0,
       "share": 0,
       "ming_share": 0,
@@ -6211,14 +6288,14 @@
           "branch": "B3"
         }
       ],
-      "cogs": 62683.28336728683,
-      "net": 76096.43663271317,
+      "cogs": 63276.93693213074,
+      "net": 75502.78306786926,
       "loss_carry_forward": 0,
       "closing_loss": 0,
       "loss_offset": 0,
-      "adjusted_net": 76096.43663271317,
-      "share": 53267.50564289922,
-      "ming_share": 22828.930989813955,
+      "adjusted_net": 75502.78306786926,
+      "share": 52851.948147508476,
+      "ming_share": 22650.83492036078,
       "share_pct": 0.7
     },
     "b4": {
@@ -6282,10 +6359,10 @@
           "branch": "B4"
         }
       ],
-      "cogs": 17872.485445171595,
-      "net": -16872.805445171594,
+      "cogs": 18246.924035611002,
+      "net": -17247.244035611002,
       "loss_carry_forward": 39855.8593005837,
-      "closing_loss": 56728.6647457553,
+      "closing_loss": 57103.103336194705,
       "loss_offset": 0,
       "adjusted_net": 0,
       "share": 0,
@@ -6301,7 +6378,7 @@
       "Transportation": 71289,
       "Watermelon": 327658,
       "Orange": 477052,
-      "Other": 21530,
+      "Other": 18590,
       "Apple": 76205,
       "Mango": 148336,
       "Coconut Meat": 14650,
@@ -6315,7 +6392,8 @@
       "Sticky Rice": 24589,
       "Durain": 4830,
       "Durian": 9670,
-      "Pomegranate": 16280
+      "Pomegranate": 16280,
+      "Pear": 2940
     },
     "daily_cogs": [
       {
@@ -9422,9 +9500,15 @@
       },
       {
         "date": "31/10/2026",
-        "desc": "สาลี่และองุ่น ต.ค. (Slip 38: 700 + Slips 48, 52, 64, 70: 2,390 + Slips 1, 22, 30, 37: 2,722; pool by rev share)",
+        "desc": "สาลี่ ต.ค. 9 ลัง (Slip 38: 700 + Slip 52: 1,050 + Slip 64: 280 + Slip 70: 560 + Slip 1: 350; pool by usage)",
+        "cat": "Pear",
+        "amt": 2940
+      },
+      {
+        "date": "31/10/2026",
+        "desc": "องุ่น ต.ค. (Slips 48, 52, 64, 70: 1,830 + Slips 1, 22, 30, 37: 1,042; pool by rev share)",
         "cat": "Other",
-        "amt": 5812
+        "amt": 2872
       },
       {
         "date": "31/10/2026",
@@ -9502,6 +9586,13 @@
         "cost": 16280,
         "cups": 467,
         "roi": "330.3%"
+      },
+      {
+        "name": "Pear",
+        "rev": 7980,
+        "cost": 2940,
+        "cups": 133,
+        "roi": "171.4%"
       }
     ],
     "b1": {
@@ -10438,15 +10529,15 @@
           "branch": "B1"
         }
       ],
-      "cogs": 1024071.8688949783,
-      "net": 514072.9511050217,
-      "share": 322966.857591809,
-      "ming_share": 191106.09351321252,
+      "cogs": 1023121.6539324304,
+      "net": 515023.1660675696,
+      "share": 323632.0080655925,
+      "ming_share": 191391.15800197687,
       "loss_carry_forward": 0,
-      "adjusted_net": 514072.9511050216,
+      "adjusted_net": 515023.16606756946,
       "closing_loss": 0,
       "loss_offset": 16230.291128732293,
-      "share_pct": 0.6282510233179514
+      "share_pct": 0.6283833997928027
     },
     "b2": {
       "rev": 788193,
@@ -10833,14 +10924,14 @@
           "branch": "B2"
         }
       ],
-      "cogs": 378913.61068141076,
-      "net": 822.999318589129,
+      "cogs": 378895.7334886753,
+      "net": 840.8765113245754,
       "share": 11253.513728057818,
       "ming_share": 4822.934454881923,
-      "loss_carry_forward": 15253.448864350612,
+      "loss_carry_forward": 15235.571671615166,
       "adjusted_net": 16076.448182939741,
-      "closing_loss": 15253.448864350612,
-      "loss_offset": 62996.414931244326,
+      "closing_loss": 15235.571671615166,
+      "loss_offset": 63014.29212397977,
       "share_pct": 0.7
     },
     "b3": {
@@ -11111,12 +11202,12 @@
           "branch": "B3"
         }
       ],
-      "cogs": 311981.1256778553,
-      "net": 172015.70432214468,
-      "share": 120410.99302550129,
-      "ming_share": 51604.71129664341,
+      "cogs": 312574.7792426992,
+      "net": 171422.05075730075,
+      "share": 119995.43553011054,
+      "ming_share": 51426.61522719024,
       "loss_carry_forward": 0,
-      "adjusted_net": 172015.70432214468,
+      "adjusted_net": 171422.05075730075,
       "closing_loss": 0,
       "loss_offset": 0,
       "share_pct": 0.7000000000000001
@@ -11236,13 +11327,13 @@
           "branch": "B4"
         }
       ],
-      "cogs": 22346.394745755297,
-      "net": -56728.6647457553,
+      "cogs": 22720.833336194704,
+      "net": -57103.103336194705,
       "share": 0,
       "ming_share": 0,
-      "loss_carry_forward": 56728.6647457553,
+      "loss_carry_forward": 57103.103336194705,
       "adjusted_net": 0,
-      "closing_loss": 56728.6647457553,
+      "closing_loss": 57103.103336194705,
       "loss_offset": 0,
       "share_pct": 0.7
     }

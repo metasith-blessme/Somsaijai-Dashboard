@@ -10,7 +10,7 @@ const path = require('path');
 const PARAMS_PATH = path.join(__dirname, '..', 'config', 'audit_params.json');
 let params = {
     yields: { orange: 29.3, watermelon: 3.5, apple: 0.5, mango: 0.5 },
-    prices: { orange: 60, orange_premium: 100, watermelon: 50, apple: 60, mango: 90, coconut: 60, young: 90, guava: 60, pineapple: 60, pomegranate: 150 },
+    prices: { orange: 60, orange_premium: 100, watermelon: 50, apple: 60, mango: 90, coconut: 60, young: 90, guava: 60, pineapple: 60, pomegranate: 150, pear: 60 },
     thresholds: { revenue_pct: 0.05, revenue_abs: 500, stock_pct: 0.10 }
 };
 
@@ -132,7 +132,8 @@ function fruitRevenue(r, branch) {
         young: (r.yco || 0) * PRICES.young,
         guava: (r.guava || 0) * PRICES.guava,
         pineapple: (r.pineapple || 0) * PRICES.pineapple,
-        pomegranate: (r.pomegranate || 0) * (PRICES.pomegranate || 150)
+        pomegranate: (r.pomegranate || 0) * (PRICES.pomegranate || 150),
+        pear: (r.pear || 0) * (PRICES.pear || 60)
     };
 }
 
@@ -184,13 +185,13 @@ function calculatePL(data) {
         let total_cogs = 0;
         const fruit_summary = {};
         const daily_cogs = [];
-        const fruit_sales = { orange: 0, orange_100: 0, watermelon: 0, mango: 0, coconut: 0, apple: 0, young: 0, guava: 0, pineapple: 0, pomegranate: 0 };
-        const fruit_revenue = { orange: 0, watermelon: 0, mango: 0, coconut: 0, apple: 0, young: 0, guava: 0, pineapple: 0, pomegranate: 0 };
+        const fruit_sales = { orange: 0, orange_100: 0, watermelon: 0, mango: 0, coconut: 0, apple: 0, young: 0, guava: 0, pineapple: 0, pomegranate: 0, pear: 0 };
+        const fruit_revenue = { orange: 0, watermelon: 0, mango: 0, coconut: 0, apple: 0, young: 0, guava: 0, pineapple: 0, pomegranate: 0, pear: 0 };
 
         // 1. Calculate branch specifics (revenue, usage, cup sales)
         branchNames.forEach(b => {
             const salesRecords = (data.branches[b] && data.branches[b].sales[m]) || [];
-            const usage = { orange: 0, watermelon: 0, mango: 0, coconut: 0, apple: 0, guava: 0, pineapple: 0, pomegranate: 0 };
+            const usage = { orange: 0, watermelon: 0, mango: 0, coconut: 0, apple: 0, guava: 0, pineapple: 0, pomegranate: 0, pear: 0 };
             
             salesRecords.forEach(r => {
                 Object.entries(fruitRevenue(r, b)).forEach(([fruit, revenue]) => { fruit_revenue[fruit] += revenue; });
@@ -209,6 +210,7 @@ function calculatePL(data) {
                 fruit_sales.guava += (r.guava || 0);
                 fruit_sales.pineapple += (r.pineapple || 0);
                 fruit_sales.pomegranate += (r.pomegranate || 0);
+                fruit_sales.pear += (r.pear || 0);
 
                 usage.orange += (r.uo || 0);
                 usage.watermelon += (r.uw || 0);
@@ -218,6 +220,7 @@ function calculatePL(data) {
                 usage.guava += (r.uguava || 0);
                 usage.pineapple += (r.upine || 0);
                 usage.pomegranate += (r.upome || 0);
+                usage.pear += (r.upear || 0);
             });
             
             branchCalcs[b].raw_usage = usage;
@@ -226,7 +229,7 @@ function calculatePL(data) {
 
         // 2. Parse expenses for this month
         const cogsExpenses = [];
-        const fruit_costs = { 'Orange': 0, 'Watermelon': 0, 'Mango': 0, 'Apple': 0, 'Coconut': 0, 'Guava': 0, 'Pineapple': 0, 'Pomegranate': 0 };
+        const fruit_costs = { 'Orange': 0, 'Watermelon': 0, 'Mango': 0, 'Apple': 0, 'Coconut': 0, 'Guava': 0, 'Pineapple': 0, 'Pomegranate': 0, 'Pear': 0 };
 
         (data.expenses || []).forEach(e => {
             if (e.month === m) {
@@ -252,6 +255,7 @@ function calculatePL(data) {
                     else if (cat.includes('Guava')) fruit_costs['Guava'] += e.amt;
                     else if (cat.includes('Pineapple') || (e.desc && e.desc.toLowerCase().includes('pineapple'))) fruit_costs['Pineapple'] += e.amt;
                     else if (cat.includes('Pomegranate') || (e.desc && e.desc.toLowerCase().includes('pomegranate'))) fruit_costs['Pomegranate'] += e.amt;
+                    else if (cat.includes('Pear') || (e.desc && e.desc.toLowerCase().includes('pear')) || (e.desc && e.desc.includes('สาลี่'))) fruit_costs['Pear'] += e.amt;
                 } else {
                     if (branchCalcs[e.branch]) {
                         if (e.cat === 'Rental') {
@@ -282,6 +286,7 @@ function calculatePL(data) {
             else if (cat.includes('Guava')) fruitType = 'guava';
             else if (cat.includes('Pineapple') || (e.desc && e.desc.toLowerCase().includes('pineapple'))) fruitType = 'pineapple';
             else if (cat.includes('Pomegranate') || (e.desc && e.desc.toLowerCase().includes('pomegranate'))) fruitType = 'pomegranate';
+            else if (cat.includes('Pear') || (e.desc && e.desc.toLowerCase().includes('pear')) || (e.desc && e.desc.includes('สาลี่'))) fruitType = 'pear';
 
             if (fruitType) {
                 const usages = {};
@@ -382,7 +387,8 @@ function calculatePL(data) {
             { name: 'Young Coco', rev: fruit_revenue.young, cost: null, cups: fruit_sales.young },
             { name: 'Guava', rev: fruit_revenue.guava, cost: fruit_costs['Guava'], cups: fruit_sales.guava },
             { name: 'Pineapple', rev: fruit_revenue.pineapple, cost: fruit_costs['Pineapple'], cups: fruit_sales.pineapple },
-            { name: 'Pomegranate', rev: fruit_revenue.pomegranate, cost: fruit_costs['Pomegranate'], cups: fruit_sales.pomegranate }
+            { name: 'Pomegranate', rev: fruit_revenue.pomegranate, cost: fruit_costs['Pomegranate'], cups: fruit_sales.pomegranate },
+            { name: 'Pear', rev: fruit_revenue.pear, cost: fruit_costs['Pear'], cups: fruit_sales.pear }
         ].map(f => ({ ...f, roi: f.cost > 0 ? ((f.rev - f.cost) / f.cost * 100).toFixed(1) + '%' : 'N/A' }));
 
         fullReport[m] = {

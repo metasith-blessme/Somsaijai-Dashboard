@@ -127,10 +127,10 @@ branches.forEach(b => {
   }
   const FULL_32_HEADERS = [
     'Date', 'Day', 'Revenue (฿)', 'Cash (฿)', 'Expenses (฿)', 'Cash-Exp (฿)', 'Scan/Transfer (฿)',
-    'Orange', 'Orange (100)', 'Watermelon', 'Mango', 'Coconut', 'Apple', 'Young Coco', 'Guava', 'Pineapple', 'Pomegranate',
+    'Orange', 'Orange (100)', 'Watermelon', 'Mango', 'Coconut', 'Apple', 'Young Coco', 'Guava', 'Pineapple', 'Pomegranate', 'Pear',
     'Total Cups', 'Bot Big', 'Bot Small',
     'Used Orange (basket)', 'Used Watermelon (pcs)', 'Used Mango', 'Used Coco (Meat)', 'Used Coco (Water)',
-    'Used Coco (Conden)', 'Used Coco (Raw)', 'Used Apple', 'Used Guava', 'Used Pineapple', 'Used Pomegranate', 'Used Young Coco',
+    'Used Coco (Conden)', 'Used Coco (Raw)', 'Used Apple', 'Used Guava', 'Used Pineapple', 'Used Pomegranate', 'Used Pear', 'Used Young Coco',
     'Bottle Revenue (฿)', 'Source Note'
   ];
   if (cl.upgrade_headers_32 && bk.existing.size === 0) {
@@ -155,6 +155,7 @@ branches.forEach(b => {
     ['guava', 'Guava'],
     ['pineapple', 'Pineapple'],
     ['pomegranate', 'Pomegranate'],
+    ['pear', 'Pear'],
     ['tot', 'Total Cups'],
     ['bb', 'Bot Big'],
     ['bs', 'Bot Small'],
@@ -169,6 +170,7 @@ branches.forEach(b => {
     ['uguava', 'Used Guava'],
     ['upine', 'Used Pineapple'],
     ['upome', 'Used Pomegranate'],
+    ['upear', 'Used Pear'],
     ['uyco', 'Used Young Coco'],
     ['bottle_rev', 'Bottle Revenue (฿)']
   ];

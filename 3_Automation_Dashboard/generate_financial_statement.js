@@ -468,6 +468,8 @@ for (const e of data.expenses) {
       add('pineapple', m, amt);
     } else if (e.cat === 'Pomegranate') {
       add('pomegranate', m, amt);
+    } else if (e.cat === 'Pear') {
+      add('unknown_cogs_other', m, amt);
     } else if (e.cat === 'Coconut Meat' || e.cat === 'Coconut Water' || e.cat === 'Coconut') {
       routeCoconutSlip(e);
     } else if (e.cat === 'Water') {
