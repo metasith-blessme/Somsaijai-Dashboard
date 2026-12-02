@@ -2184,6 +2184,60 @@
       "unit": "pcs",
       "delivered": null,
       "source": "line:photo:639033837002948609"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-01",
+      "item": "Cup (95)",
+      "qty": 46,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:643097050195689507"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-01",
+      "item": "Cup (98)",
+      "qty": 25,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:643097050195689507"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-01",
+      "item": "Lid (95)",
+      "qty": 41,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:643097050195689507"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-01",
+      "item": "Lid (98)",
+      "qty": 25,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:643097050195689507"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-01",
+      "item": "Straw - Big",
+      "qty": 0.5,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:643097050195689507"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-01",
+      "item": "Straw - Small",
+      "qty": 0.5,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:643097050195689507"
     }
   ]
 }
