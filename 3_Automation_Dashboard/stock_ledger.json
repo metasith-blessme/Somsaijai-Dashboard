@@ -1070,6 +1070,42 @@
       "source": "line:photo:642478738868797824"
     },
     {
+      "branch": "B2",
+      "date": "2026-12-02",
+      "item": "Cup (95)",
+      "qty": 61,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:643241935515418897"
+    },
+    {
+      "branch": "B2",
+      "date": "2026-12-02",
+      "item": "Cup (98)",
+      "qty": 69,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:643241935515418897"
+    },
+    {
+      "branch": "B2",
+      "date": "2026-12-02",
+      "item": "Lid (95)",
+      "qty": 61,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:643241935515418897"
+    },
+    {
+      "branch": "B2",
+      "date": "2026-12-02",
+      "item": "Lid (98)",
+      "qty": 50,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:643241935515418897"
+    },
+    {
       "branch": "B3",
       "date": "2026-11-01",
       "item": "Apple",
@@ -2238,6 +2274,87 @@
       "unit": "pcs",
       "delivered": null,
       "source": "line:photo:643097050195689507"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-02",
+      "item": "Apple",
+      "qty": 4,
+      "unit": "whole",
+      "delivered": null,
+      "source": "line:photo:643241428172406785"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-02",
+      "item": "Cup (95)",
+      "qty": 40,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:643241428977713289"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-02",
+      "item": "Cup (98)",
+      "qty": 36,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:643241428977713289"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-02",
+      "item": "Lid (95)",
+      "qty": 35,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:643241428977713289"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-02",
+      "item": "Lid (98)",
+      "qty": 43,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:643241428977713289"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-02",
+      "item": "Mango",
+      "qty": 0.5,
+      "unit": "kg",
+      "delivered": null,
+      "source": "line:photo:643241428172406785"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-02",
+      "item": "Mangosteen",
+      "qty": 0.5,
+      "unit": "kg",
+      "delivered": null,
+      "source": "line:photo:643241428172406785"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-02",
+      "item": "Pear",
+      "qty": 4,
+      "unit": "kg",
+      "delivered": 5,
+      "source": "line:photo:643241428172406785"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-02",
+      "item": "Pomegranate",
+      "qty": 4,
+      "unit": "whole",
+      "delivered": 5,
+      "source": "line:photo:643241428172406785"
     }
   ]
 }
