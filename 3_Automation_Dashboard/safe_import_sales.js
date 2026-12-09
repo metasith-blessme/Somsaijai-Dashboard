@@ -14,14 +14,59 @@
  *
  * Estimated rows are written with their revenue AND a Source Note marking them estimated,
  * so they can be found and replaced when real data arrives.
+ *
+ * A row with replace: true overwrites the same day only when that day was booked from
+ * LINE (its Source Note starts with "LINE "). A re-sent sheet then corrects the day
+ * instead of being skipped; a day typed in by hand is never overwritten.
  */
 const XLSX = require('xlsx');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const DIR = __dirname;
+// Tests and the LINE bot point this at a throwaway copy. Unset, the script writes the
+// workbooks beside itself, which is what the CLI and the acceptance tests do.
+const DIR = process.env.SOMSAIJAI_DASHBOARD_DIR || __dirname;
 const NOTE_COL = 'Source Note';
+// Optional observed counts. Unknown stays off the row (the cell is left empty, never 0).
+// A value whose column is not on this month's sheet is recorded on the receipt and in the
+// source note — it is not dropped and it is not written into a different column.
+const OPTIONAL_FIELDS = {
+  exp: { header: 'Expenses (฿)', integer: false },
+  net: { header: 'Cash-Exp (฿)', integer: false, allowNegative: true },
+  or: { header: 'Orange', integer: true },
+  or_100: { header: 'Orange (100)', integer: true },
+  wm: { header: 'Watermelon', integer: true },
+  mg: { header: 'Mango', integer: true },
+  co: { header: 'Coconut', integer: true },
+  ap: { header: 'Apple', integer: true },
+  yco: { header: 'Young Coco', integer: true },
+  guava: { header: 'Guava', integer: true },
+  pineapple: { header: 'Pineapple', integer: true },
+  pomegranate: { header: 'Pomegranate', integer: true },
+  pear: { header: 'Pear', integer: true },
+  mangosteen: { header: 'Mangosteen', integer: true },
+  mangosteen_rev: { header: 'Mangosteen (฿)', integer: false },
+  mangosteen_lychee: { header: 'Mangosteen & Lychee', integer: true },
+  rambutan: { header: 'Rambutan', integer: true },
+  tot: { header: 'Total Cups', integer: true },
+  bb: { header: 'Bot Big', integer: true },
+  bs: { header: 'Bot Small', integer: true },
+  uo: { header: 'Used Orange (basket)', integer: false },
+  uw: { header: 'Used Watermelon (pcs)', integer: false },
+  umg: { header: 'Used Mango', integer: false },
+  uco_meat: { header: 'Used Coco (Meat)', integer: false },
+  uco_water: { header: 'Used Coco (Water)', integer: false },
+  uco_conden: { header: 'Used Coco (Conden)', integer: false },
+  uco_raw: { header: 'Used Coco (Raw)', integer: false },
+  uap: { header: 'Used Apple', integer: false },
+  uguava: { header: 'Used Guava', integer: false },
+  upine: { header: 'Used Pineapple', integer: false },
+  upome: { header: 'Used Pomegranate', integer: false },
+  upear: { header: 'Used Pear', integer: false },
+  uyco: { header: 'Used Young Coco', integer: false },
+  bottle_rev: { header: 'Bottle Revenue (฿)', integer: false },
+};
 const wbPath = b => path.join(DIR, `SomSaiJai_Dashboard_${b}_2026.xlsx`);
 const sha256 = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const fail = m => { console.error('\n  FAIL — ' + m + '\n  Nothing was written.\n'); process.exit(1); };
@@ -45,6 +90,13 @@ cl.rows.forEach((r, i) => {
   if (dt.getUTCDate() !== d || dt.getUTCMonth() !== m - 1) fail(`${at}: impossible calendar date`);
   if (typeof r.revenue !== 'number' || !isFinite(r.revenue) || r.revenue < 0) fail(`${at}: bad revenue`);
   if (!norm(r.note)) fail(`${at}: every row needs a source note`);
+  for (const [key, spec] of Object.entries(OPTIONAL_FIELDS)) {
+    if (r[key] == null) continue;
+    if (typeof r[key] !== 'number' || !isFinite(r[key]) || (!spec.allowNegative && r[key] < 0)) fail(`${at}: bad ${key}`);
+    if (spec.integer && !Number.isInteger(r[key])) fail(`${at}: ${key} must be a whole number`);
+  }
+  if (r.cash != null && (typeof r.cash !== 'number' || !isFinite(r.cash) || r.cash < 0)) fail(`${at}: bad cash`);
+  if (r.scan != null && (typeof r.scan !== 'number' || !isFinite(r.scan) || r.scan < 0)) fail(`${at}: bad scan`);
   if (r.estimated && !/ESTIMATED/i.test(r.note)) fail(`${at}: estimated row must say so in its note`);
   const k = r.branch + '|' + r.date;
   if (seen.has(k)) fail(`${at}: duplicate date for this branch in the change list`);
@@ -71,11 +123,11 @@ function preflight(branch) {
   let noteCol = col[NOTE_COL];
   if (noteCol === undefined) noteCol = hdr.length;          // append a new trailing column
 
-  const existing = new Set();
+  const existing = new Map();
   for (let i = hdrIdx + 1; i < grid.length; i++) {
     const r = grid[i];
     if (!r || !r[0] || ['TOTAL', 'AVG/DAY', 'AVG'].includes(String(r[0]))) continue;
-    existing.add(norm(r[0]));
+    existing.set(norm(r[0]), { index: i, fromLine: /^LINE /.test(norm(r[noteCol])) });
   }
   return { branch, file, wb, sh, grid, hdrIdx, hdr, col, noteCol, existing };
 }
@@ -84,10 +136,12 @@ const branches = [...new Set(cl.rows.map(r => r.branch))].sort();
 const books = {}; branches.forEach(b => books[b] = preflight(b));
 
 const plan = {}; branches.forEach(b => plan[b] = []);
-let nSkip = 0;
+let nSkip = 0, nReplace = 0;
 cl.rows.forEach(r => {
-  if (books[r.branch].existing.has(norm(r.date))) { nSkip++; r._skip = true; }
-  else plan[r.branch].push(r);
+  const had = books[r.branch].existing.get(norm(r.date));
+  if (had && !(r.replace && had.fromLine)) { nSkip++; r._skip = true; return; }
+  if (had) { r._at = had.index; nReplace++; }
+  plan[r.branch].push(r);
 });
 const nNew = cl.rows.length - nSkip;
 
@@ -103,6 +157,7 @@ branches.forEach(b => {
               (est.length ? `   (of which ${est.length} ESTIMATED, ฿${est.reduce((a, r) => a + r.revenue, 0).toFixed(2)})` : ''));
 });
 if (nSkip) console.log(`\n  ${nSkip} day(s) already present — skipped (idempotent).`);
+if (nReplace) console.log(`  ${nReplace} day(s) booked from LINE before — replaced by the newer sheet.`);
 console.log(`\n  total to write: ${nNew} rows`);
 
 if (!COMMIT) { console.log('\nDry run only. Re-run with --commit to write.\n'); process.exit(0); }
@@ -113,7 +168,7 @@ const bdir = path.join(DIR, 'audit', 'backups', stamp);
 fs.mkdirSync(bdir, { recursive: true });
 const receipt = { batch_id: cl.batch_id, month: cl.month, change_list: path.resolve(clPath),
                   imported_at: new Date().toISOString(), rows_written: 0, rows_skipped: nSkip,
-                  estimated_rows: [], branches: {} };
+                  estimated_rows: [], unmapped: [], branches: {} };
 
 branches.forEach(b => {
   const bk = books[b], add = plan[b];
@@ -142,53 +197,44 @@ branches.forEach(b => {
   }
   add.sort((x, y) => Number(x.date.slice(0, 2)) - Number(y.date.slice(0, 2)));
   const width = Math.max(bk.hdr.length, bk.noteCol + 1);
-  const OPT_MAP = [
-    ['exp', 'Expenses (฿)'],
-    ['net', 'Cash-Exp (฿)'],
-    ['or', 'Orange'],
-    ['or_100', 'Orange (100)'],
-    ['wm', 'Watermelon'],
-    ['mg', 'Mango'],
-    ['co', 'Coconut'],
-    ['ap', 'Apple'],
-    ['yco', 'Young Coco'],
-    ['guava', 'Guava'],
-    ['pineapple', 'Pineapple'],
-    ['pomegranate', 'Pomegranate'],
-    ['pear', 'Pear'],
-    ['tot', 'Total Cups'],
-    ['bb', 'Bot Big'],
-    ['bs', 'Bot Small'],
-    ['uo', 'Used Orange (basket)'],
-    ['uw', 'Used Watermelon (pcs)'],
-    ['umg', 'Used Mango'],
-    ['uco_meat', 'Used Coco (Meat)'],
-    ['uco_water', 'Used Coco (Water)'],
-    ['uco_conden', 'Used Coco (Conden)'],
-    ['uco_raw', 'Used Coco (Raw)'],
-    ['uap', 'Used Apple'],
-    ['uguava', 'Used Guava'],
-    ['upine', 'Used Pineapple'],
-    ['upome', 'Used Pomegranate'],
-    ['upear', 'Used Pear'],
-    ['uyco', 'Used Young Coco'],
-    ['bottle_rev', 'Bottle Revenue (฿)']
-  ];
   const aoa = add.map(r => {
     const row = new Array(width).fill(null);
     row[bk.col['Date']] = r.date;
     row[bk.col['Day']] = r.day || '';
     row[bk.col['Revenue (฿)']] = r.revenue;
-    // Cash / Scan stay EMPTY when unknown — never 0
-    if (r.cash != null) row[bk.col['Cash (฿)']] = r.cash;
-    if (r.scan != null && bk.col['Scan/Transfer (฿)'] !== undefined) row[bk.col['Scan/Transfer (฿)']] = r.scan;
-    for (const [field, hName] of OPT_MAP) {
-      if (r[field] != null && bk.col[hName] !== undefined) row[bk.col[hName]] = r[field];
+    // Cash / Scan stay EMPTY when unknown — never 0.
+    if (r.cash != null) {
+      if (bk.col['Cash (฿)'] === undefined) receipt.unmapped.push({ branch: b, date: r.date, field: 'cash', value: r.cash });
+      else row[bk.col['Cash (฿)']] = r.cash;
     }
-    row[bk.noteCol] = (r.estimated ? '[ESTIMATED] ' : '') + r.note;
+    if (r.scan != null) {
+      if (bk.col['Scan/Transfer (฿)'] === undefined) receipt.unmapped.push({ branch: b, date: r.date, field: 'scan', value: r.scan });
+      else row[bk.col['Scan/Transfer (฿)']] = r.scan;
+    }
+    const missed = [];
+    r._written = {};
+    for (const [key, spec] of Object.entries(OPTIONAL_FIELDS)) {
+      if (r[key] == null) continue;
+      const c = bk.col[spec.header];
+      if (c === undefined) {
+        receipt.unmapped.push({ branch: b, date: r.date, field: key, header: spec.header, value: r[key] });
+        missed.push(`${spec.header}=${r[key]}`);
+        continue;
+      }
+      row[c] = r[key];
+      r._written[key] = spec.header;
+    }
+    let note = (r.estimated ? '[ESTIMATED] ' : '') + r.note;
+    if (missed.length) note += ' | not on this sheet: ' + missed.join(', ');
+    row[bk.noteCol] = note;
     return row;
   });
-  XLSX.utils.sheet_add_aoa(bk.sh, aoa, { origin: bk.grid.length });
+  let next = bk.grid.length;
+  add.forEach((r, i) => {
+    // sheet_add_aoa skips nulls, so a replaced day is cleared first or old counts would stay.
+    if (r._at != null) for (let c = 0; c < width; c++) delete bk.sh[XLSX.utils.encode_cell({ r: r._at, c })];
+    XLSX.utils.sheet_add_aoa(bk.sh, [aoa[i]], { origin: r._at != null ? r._at : next++ });
+  });
   XLSX.writeFile(bk.wb, bk.file, { cellStyles: true });
 
   // readback
@@ -200,7 +246,13 @@ branches.forEach(b => {
   for (let i = h2 + 1; i < g2.length; i++) { const r = g2[i]; if (r && r[0]) got[norm(r[0])] = r; }
   const bad = add.filter(r => {
     const g = got[norm(r.date)];
-    return !g || Number(g[c2['Revenue (฿)']]) !== r.revenue;
+    if (!g || Number(g[c2['Revenue (฿)']]) !== r.revenue) return true;
+    if (r.cash != null && c2['Cash (฿)'] !== undefined && Number(g[c2['Cash (฿)']]) !== r.cash) return true;
+    if (r.scan != null && c2['Scan/Transfer (฿)'] !== undefined && Number(g[c2['Scan/Transfer (฿)']]) !== r.scan) return true;
+    for (const [key, header] of Object.entries(r._written || {})) {
+      if (Number(g[c2[header]]) !== r[key]) return true;
+    }
+    return false;
   });
   if (bad.length) {
     fs.copyFileSync(bak, bk.file);

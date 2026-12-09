@@ -5,7 +5,7 @@ const { execSync } = require('child_process');
 const { auditRecord, normalizeExpense } = require('../../logic/business_rules');
 
 const ROOT_DIR = path.join(__dirname, '..', '..', '..', '..');
-const DASHBOARD_DIR = path.join(ROOT_DIR, '3_Automation_Dashboard');
+const DASHBOARD_DIR = process.env.SOMSAIJAI_DASHBOARD_DIR || path.join(ROOT_DIR, '3_Automation_Dashboard');
 const DATA_JSON = path.join(DASHBOARD_DIR, 'data.json');
 const PARAMS_JSON = path.join(DASHBOARD_DIR, 'Sales_System_Automation', 'config', 'audit_params.json');
 
@@ -55,12 +55,16 @@ function extractSheetData(filePath, sheetName) {
       const pineapple = Number(r[col['Pineapple']] || 0);
       const pomegranate = Number(r[col['Pomegranate']] || 0);
       const pear = Number(r[col['Pear']] || 0);
-      const tot = Number(r[col['Total Cups']] || (col['Orange (100)'] ? r[14] : r[13])) || (or + wm + mg + co + ap + yco + guava + pineapple + pomegranate + pear);
+      // Absent on older sheets. A missing header is 0 and does not change the cups already stored.
+      const mangosteen = Number(r[col['Mangosteen']] || 0);
+      const mangosteen_lychee = Number(r[col['Mangosteen & Lychee']] || 0);
+      const rambutan = Number(r[col['Rambutan']] || 0);
+      const tot = Number(r[col['Total Cups']] || (col['Orange (100)'] ? r[14] : r[13])) || (or + wm + mg + co + ap + yco + guava + pineapple + pomegranate + pear + mangosteen + mangosteen_lychee + rambutan);
 
       rows.push({
         d: String(r[0]), day: String(r[1] || ''),
         rev, cash, exp, net, scan,
-        or, or_100, wm, mg, co, ap, yco, guava, pineapple, pomegranate, pear, tot,
+        or, or_100, wm, mg, co, ap, yco, guava, pineapple, pomegranate, pear, mangosteen, mangosteen_lychee, rambutan, tot,
         bb: Number(r[col['Bot Big']]) || 0,
         bs: Number(r[col['Bot Small']]) || 0,
         bottle_rev: Number(r[col['Bottle Revenue (฿)']]) || 0,
@@ -76,7 +80,9 @@ function extractSheetData(filePath, sheetName) {
         upine: Number(r[col['Used Pineapple']]) || 0,
         upome: Number(r[col['Used Pomegranate']]) || 0,
         upear: Number(r[col['Used Pear']]) || 0,
-        uyco: Number(r[col['Used Young Coco']]) || 0
+        uyco: Number(r[col['Used Young Coco']]) || 0,
+        // Only sheets with a "Mangosteen (฿)" column (B4 from Sep26) carry this; other rows are unchanged.
+        ...(col['Mangosteen (฿)'] !== undefined ? { mangosteen_rev: Number(r[col['Mangosteen (฿)']]) || 0 } : {})
       });
     }
     return rows;
@@ -182,11 +188,14 @@ function update() {
     fs.writeFileSync(DATA_JSON, JSON.stringify(result, null, 2));
     console.log(`✅ Updated ${DATA_JSON}`);
 
-    // Generate full report data
+    // Generate full report data. The scripts live next to the repo copy of the dashboard;
+    // SOMSAIJAI_DASHBOARD_DIR tells them which workbook/JSON directory to read and write.
     console.log('--- Generating reports_data.json ---');
-    execSync(`cd "${DASHBOARD_DIR}" && node gen_report.js`, { stdio: 'inherit' });
+    const scriptDir = path.join(__dirname, '..', '..', '..');
+    const childEnv = { ...process.env, SOMSAIJAI_DASHBOARD_DIR: DASHBOARD_DIR };
+    execSync(`"${process.execPath}" "${path.join(scriptDir, 'gen_report.js')}"`, { stdio: 'inherit', env: childEnv });
     // Embed the newly calculated reports, not the previous run's P&L.
-    execSync(`cd "${DASHBOARD_DIR}" && node sync_dashboard_html.js`, { stdio: 'inherit' });
+    execSync(`"${process.execPath}" "${path.join(scriptDir, 'sync_dashboard_html.js')}"`, { stdio: 'inherit', env: childEnv });
 
     if (process.argv.includes('--no-deploy')) {
       console.log('--- Skipping deploy (--no-deploy). Run `npm run deploy` when the numbers look right. ---');
@@ -198,4 +207,14 @@ function update() {
     process.exitCode = 1;
   }
 }
-update();
+// SSJ_BUNDLE_CHECK loads this file (and xlsx) without reading or writing the books.
+// Approve's real run leaves the variable unset and always calls update().
+if (process.env.SSJ_BUNDLE_CHECK === '1') {
+  process.stdout.write(JSON.stringify({
+    ok: true,
+    xlsx: require.resolve('xlsx'),
+    rules: require.resolve('../../logic/business_rules'),
+  }));
+} else {
+  update();
+}

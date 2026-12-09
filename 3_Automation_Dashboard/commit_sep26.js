@@ -1,3 +1,5 @@
+// ONE-OFF Sep 2026 onboarding writer (already applied). It rebuilds whole Sep26 sheets, so do not re-run it:
+// later fixes (B4 Mangosteen column, 20/10 fruit fixes) live in audit/batch_2026-10-20_*.
 const fs = require('fs');
 const path = require('path');
 const XLSX = require('xlsx');
@@ -30,6 +32,22 @@ function getDayOfWeek(dStr) {
   return days[dt.getUTCDay()];
 }
 
+// Book the fruit the sheet says. Longer names first: "pineapple" contains "apple", "mangosteen" contains "mango".
+// "Water"/"Volcano water" on B1/B4 sheets is watermelon (55 / 109), never coconut. Fixed 20/10/2026 (Parn).
+function sheetFruit(p) {
+  if (p.includes('pineapple') || p.includes('สับปะรด')) return 'pi';
+  if (p.includes('mangosteen') || p.includes('มังคุด')) return 'mangosteen';
+  if (p === 'orange premium cup 100%') return 'or_100';
+  if (p.includes('orange')) return 'or';
+  if (p.includes('watermelon') || p === 'water' || p.includes('volcano water') || p === 'vo water') return 'wm';
+  if (p.includes('mango')) return 'mg';
+  if (p.includes('young')) return 'yco';
+  if (p.includes('coconut') || p.includes('coco')) return 'co';
+  if (p.includes('apple')) return 'ap';
+  if (p.includes('guava')) return 'guava';
+  return null; // no column (mangosteen on B1-B3, volcano mix, ...): Total Cups only
+}
+
 function normDate(isoOrSlash) {
   if (!isoOrSlash) return '';
   if (isoOrSlash.includes('/')) return isoOrSlash;
@@ -54,15 +72,10 @@ b1Trans.forEach(t => {
     const p = (r.product || '').toLowerCase();
     const q = r.total_qty || (r.cash_qty + r.scan_qty) || 0;
     tot += q;
-    if (p === 'orange' || p === 'orange cup (regular)') or += q;
-    else if (p === 'orange premium cup 100%') or_100 += q;
-    else if (p.includes('watermelon')) wm += q;
-    else if (p.includes('mango') && !p.includes('mangosteen')) mg += q;
-    else if (p.includes('coconut') || p.includes('coco') || p.includes('volcano water') || p === 'water') co += q;
-    else if (p.includes('apple')) ap += q;
-    else if (p.includes('young')) yco += q;
-    else if (p.includes('guava')) guava += q;
-    else if (p.includes('pineapple') || p.includes('สับปะรด')) pi += q;
+    const f = sheetFruit(p);
+    if (f === 'or') or += q; else if (f === 'or_100') or_100 += q; else if (f === 'wm') wm += q;
+    else if (f === 'mg') mg += q; else if (f === 'co') co += q; else if (f === 'ap') ap += q;
+    else if (f === 'yco') yco += q; else if (f === 'guava') guava += q; else if (f === 'pi') pi += q;
   });
 
   b1Sales.push([
@@ -93,10 +106,10 @@ b2Records.forEach(r => {
     const code = item.proposed_code || item.name_raw.toLowerCase();
     const q = item.total_qty || (Number(item.cash_qty || 0) + Number(item.scan_qty || 0)) || 0;
     tot += q;
-    if (code === 'or' || code.includes('orange (90)') || code === 'or_120') or += q;
+    if (code === 'or' || code.includes('orange') || code === 'or_120' || code === 'or_70') or += q;
     else if (code === 'or_100') or_100 += q;
     else if (code === 'wm' || code === 'wm_no_ice' || code === 'wm_109' || code.includes('water')) wm += q;
-    else if (code === 'mg' || code === 'volcano_mango') mg += q;
+    else if (code === 'mg' || code.includes('mango')) mg += q;
     else if (code === 'co' || code.includes('coco')) co += q;
     else if (code === 'ap') ap += q;
     else if (code === 'guava' || code === 'volcano_guava') guava += q;
@@ -172,13 +185,10 @@ b4Records.forEach(r => {
     const p = (item.product || '').toLowerCase();
     const q = Number(item.total_qty || (Number(item.cash_qty || 0) + Number(item.scan_qty || 0))) || 0;
     tot += q;
-    if (p.includes('orange')) or += q;
-    else if (p.includes('watermelon')) wm += q;
-    else if (p.includes('mango')) mg += q;
-    else if (p.includes('coconut') || p.includes('volcano')) co += q;
-    else if (p.includes('apple')) ap += q;
-    else if (p.includes('guava')) guava += q;
-    else if (p.includes('pineapple')) pi += q;
+    const f = sheetFruit(p);
+    if (f === 'or') or += q; else if (f === 'or_100') or_100 += q; else if (f === 'wm') wm += q;
+    else if (f === 'mg') mg += q; else if (f === 'co') co += q; else if (f === 'ap') ap += q;
+    else if (f === 'yco') yco += q; else if (f === 'guava') guava += q; else if (f === 'pi') pi += q;
   });
 
   b4Sales.push([
@@ -252,7 +262,7 @@ const expB1 = [
   ['30/09/2026', 'Sep26', 'OPEX', 'Rental', 'ค่าเช่า storage เดือน 9 (1/4 split B1)', 3000],
   ['30/09/2026', 'Sep26', 'OPEX', 'Salary', 'เงินเดือนพนักงาน B1 ก.ย. (Aye 13,500 + Kyaw 12,000)', 25500],
   ['04/09/2026', 'Sep26', 'OPEX', 'Salary', 'Ming manager wage Sep (1/4 of ฿20,000; Slip 47)', 5000],
-  ['30/09/2026', 'Sep26', 'OPEX', 'Other OPEX', 'ค่าขนส่ง / logistics / supplies Sep (B1 portion 37.78%)', 4684.34],
+  ['30/09/2026', 'Sep26', 'OPEX', 'Other OPEX', 'ค่าขนส่ง / logistics / supplies Sep (B1 portion 37.10%)', 4600.56],
 
   // Capital / Non-operating
   ['24/09/2026', 'Sep26', 'CAPEX', 'Equipment', 'ค่ามอไซต์ yamaha finn2022 (Slip 73)', 25000],
@@ -265,7 +275,7 @@ const expB2 = [
   ['30/09/2026', 'Sep26', 'OPEX', 'Rental', 'ค่าเช่า storage เดือน 9 (1/4 split B2)', 3000],
   ['30/09/2026', 'Sep26', 'OPEX', 'Salary', 'เงินเดือนพนักงาน B2 ก.ย. (Hpai 11,200 + Myat 11,600)', 22800],
   ['04/09/2026', 'Sep26', 'OPEX', 'Salary', 'Ming manager wage Sep (1/4 of ฿20,000; Slip 47)', 5000],
-  ['30/09/2026', 'Sep26', 'OPEX', 'Other OPEX', 'ค่าขนส่ง / logistics / supplies Sep (B2 portion 13.65%)', 1692.79]
+  ['30/09/2026', 'Sep26', 'OPEX', 'Other OPEX', 'ค่าขนส่ง / logistics / supplies Sep (B2 portion 15.19%)', 1883.74]
 ];
 
 const expB3 = [
@@ -279,7 +289,7 @@ const expB3 = [
   ['30/09/2026', 'Sep26', 'OPEX', 'Utilities', 'ค่าไฟ B3 เดือน Aug (Slip 45)', 1592.22],
   ['30/09/2026', 'Sep26', 'OPEX', 'Salary', 'เงินเดือนพนักงาน B3 ก.ย. (Arkar 15k + HtunKyaw 15k + Tae 15k)', 45000],
   ['04/09/2026', 'Sep26', 'OPEX', 'Salary', 'Ming manager wage Sep (1/4 of ฿20,000; Slip 47)', 5000],
-  ['30/09/2026', 'Sep26', 'OPEX', 'Other OPEX', 'ค่าขนส่ง / logistics / supplies Sep (B3 portion 45.10%)', 5592.59]
+  ['30/09/2026', 'Sep26', 'OPEX', 'Other OPEX', 'ค่าขนส่ง / logistics / supplies Sep (B3 portion 44.30%)', 5492.65]
 ];
 
 const expB4 = [
@@ -288,7 +298,7 @@ const expB4 = [
   ['30/09/2026', 'Sep26', 'OPEX', 'Rental', 'ค่าเช่า storage เดือน 9 (1/4 split B4)', 3000],
   ['30/09/2026', 'Sep26', 'OPEX', 'Salary', 'เงินเดือนพนักงาน B4 ก.ย. (Chan 4,800 + Phyo 5,200)', 10000],
   ['04/09/2026', 'Sep26', 'OPEX', 'Salary', 'Ming manager wage Sep (1/4 of ฿20,000; Slip 47)', 5000],
-  ['30/09/2026', 'Sep26', 'OPEX', 'Other OPEX', 'ค่าขนส่ง / logistics / supplies Sep (B4 portion 3.47%)', 430.28],
+  ['30/09/2026', 'Sep26', 'OPEX', 'Other OPEX', 'ค่าขนส่ง / logistics / supplies Sep (B4 portion 3.41%)', 423.05],
 
   // B4 Setup Capital
   ['05/09/2026', 'Sep26', 'CAPEX', 'Investment', 'ค่าตำรวจ B4 2 คน (Slip 21)', 6000],

@@ -1,8 +1,39 @@
 {
   "version": 2,
   "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*).html",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+        { "key": "Pragma", "value": "no-cache" }
+      ]
+    },
+    {
+      "source": "/(.*).json",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+        { "key": "Pragma", "value": "no-cache" }
+      ]
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/3_Automation_Dashboard/$1" },
-    { "source": "/", "destination": "/3_Automation_Dashboard/index.html" }
+    { "source": "/line_bot", "destination": "/__line_bot_not_found" },
+    { "source": "/line_bot/:path*", "destination": "/__line_bot_not_found" },
+    { "source": "/3_Automation_Dashboard/line_bot", "destination": "/__line_bot_not_found" },
+    { "source": "/3_Automation_Dashboard/line_bot/:path*", "destination": "/__line_bot_not_found" },
+    { "source": "/", "destination": "/3_Automation_Dashboard/" },
+    { "source": "/((?!api(?:/|$)).*)", "destination": "/3_Automation_Dashboard/$1" }
+  ],
+  "functions": {
+    "api/webhook.js": {
+      "maxDuration": 300,
+      "includeFiles": "{3_Automation_Dashboard/**,node_modules/xlsx/**}"
+    },
+    "api/review.js": { "maxDuration": 30 },
+    "api/stock-digest.js": { "maxDuration": 30 }
+  },
+  "crons": [
+    { "path": "/api/stock-digest", "schedule": "0 15 * * *" }
   ]
 }
