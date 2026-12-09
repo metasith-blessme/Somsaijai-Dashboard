@@ -217,3 +217,16 @@ coconut 15 pcs
 Parn gets one push a day at about 22:00 Bangkok (Vercel cron `/api/stock-digest`, 15:00 UTC) when there are lists he has not seen. Typing `สต็อก` in the private chat shows the same list as a free reply. อนุมัติ writes every list that has a branch, a date, and a counted row into `stock_ledger.json` (`stock_counts`); ไม่รับ drops them all. The dashboard Stock tab shows usage as previous count + delivered − this count, blank when delivered was not written.
 
 Set `CRON_SECRET` in Vercel so only the Vercel cron can call the digest route. Without it the route accepts the Vercel cron user agent, and the one-per-day marker caps any call at one push.
+
+## 11. Announce to staff
+
+Staff only talk to the bot 1:1, so there is no group to post in. Parn or Ming (anyone in `LINE_OWNER_USER_ID` or `LINE_APPROVER_USER_IDS`) can message all staff in a private chat with the bot:
+
+```
+announce: Closed on 25 Dec. See you on the 26th.
+ประกาศ: พรุ่งนี้ปิดร้านเร็ว
+```
+
+The bot answers with a free reply: who it will go to, the LINE messages left this month, the exact text, and **Send to N staff** and **Cancel** buttons. Nothing is pushed until Send is tapped. Send works once per announcement (a second tap, by either approver, is told it was already sent) and the preview expires after 30 minutes. The result comes back as "Sent to N of M staff", with any failures. Anyone else typing `announce:` is treated as normal text.
+
+Staff are everyone in the sender log (the same list as `senders`: anyone who has messaged the bot 1:1), minus approvers. Each recipient costs one push from the monthly quota, so the preview shows the quota left and refuses to offer Send when it is not enough. Up to 1,000 characters and 100 staff per announcement.

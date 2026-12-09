@@ -107,6 +107,7 @@ function helpText(owner) {
       'summary · show the latest card again',
       'stock · show stock lists waiting for you',
       'senders · who messaged the bot',
+      'announce: text · message all staff (preview first, then tap Send)',
       'id · this chat id',
       'order · draft supplier orders (sent in Thai)',
       'cost B1 Nov 12000 rent · add a month-end cost (Parn only)',
