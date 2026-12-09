@@ -85,12 +85,12 @@ if (!Array.isArray(cl.rows) || !cl.rows.length) fail('change list has no rows');
 cl.rows.forEach((r, i) => {
   const at = `row ${i + 1} (slip ${r.idx})`;
   if (!['B1', 'B2', 'B3', 'B4'].includes(r.branch)) fail(`${at}: bad branch "${r.branch}"`);
-  if (!['COGS', 'OPEX'].includes(r.bucket)) fail(`${at}: bad bucket "${r.bucket}"`);
+  if (!['COGS', 'OPEX', 'CAPEX'].includes(r.bucket)) fail(`${at}: bad bucket "${r.bucket}"`);
   if (!norm(r.cat)) fail(`${at}: empty category`);
   if (!norm(r.desc)) fail(`${at}: empty description`);
   if (typeof r.amt !== 'number' || !isFinite(r.amt)) fail(`${at}: amount is not a number`);
   if (r.amt <= 0) fail(`${at}: amount ${r.amt} is not positive`);
-  if (Math.round(r.amt * 100) !== r.amt * 100) fail(`${at}: amount ${r.amt} has sub-satang precision`);
+  if (Math.abs(Math.round(r.amt * 100) - r.amt * 100) > 1e-6) fail(`${at}: amount ${r.amt} has sub-satang precision`);
   // Date is the payment date; Month is the ACCOUNTING month and may legitimately differ
   // (the existing book already does this). An explicit month must still be a real month tag.
   if (r.month != null) {

@@ -1,0 +1,1203 @@
+[
+  {
+    "source_id": "NOV26-122",
+    "idx": 1,
+    "file": "LINE_ALBUM_Cost 11_261203_1.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_1.jpg",
+    "sha256": "ab99a266a341276c4b8a9415b83891cd5e9b19653a79f3e598ed02f85c6adb8d",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "30 ต.ค. 69, 17:16",
+    "date_norm": "30/10/2026",
+    "service_period": "Nov26",
+    "amount": 30684.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "นาย ธีร์ อริยฤทธิ์วิกุล และ นาย รักษิต เฉลิมวัฒนาน 198-8-xxx335 (ธนาคารกสิกรไทย)",
+    "ref": "2026103017163223000440008",
+    "ref_short": "610523",
+    "memo_lines": [
+      "ค่าเช่าร้านb4 เดือน 11"
+    ],
+    "items": [
+      {
+        "item_raw": "ค่าเช่าร้านb4 เดือน 11",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "30,684.00",
+        "proposed_bucket": "OPEX",
+        "proposed_category": "Rental"
+      }
+    ],
+    "proposed_bucket": "OPEX",
+    "proposed_category": "Rental",
+    "paying_branch": "B4",
+    "benefiting_branches": ["B4"],
+    "allocation_state": "direct_branch",
+    "notes": "CROSS-PERIOD TRANSFER: Paid 30/10/2026 (30 ต.ค. 69, 17:16), but memo explicitly specifies November 2026 rent for B4 ('ค่าเช่าร้านb4 เดือน 11'). Matches prior-month pattern (Oct26 B4 rent 30,235.00 THB was paid on 30/09/2026). Confirm not already booked in Oct26 books and whether 30,684.00 THB (vs 30,235.00 in Oct26) includes variable utilities/water/electricity."
+  },
+  {
+    "source_id": "NOV26-123",
+    "idx": 2,
+    "file": "LINE_ALBUM_Cost 11_261203_2.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_2.jpg",
+    "sha256": "14490dadc946f6a9a0a35c5bf0f4f215f97d8eae8ff816a21cb803c1fe69e3fd",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "01 พ.ย. 69, 10:38",
+    "date_norm": "01/11/2026",
+    "service_period": "Nov26",
+    "amount": 749.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "Payment to Shopee Biller ID:010753600031501 / KB000001989208 (APIC17934606752425GD)",
+    "ref": "20261101103843033386638AD",
+    "ref_short": "610431",
+    "memo_lines": [
+      "ป้ายไฟ 2 อัน"
+    ],
+    "items": [
+      {
+        "item_raw": "ป้ายไฟ 2 อัน",
+        "qty_raw": "2",
+        "unit_raw": "อัน",
+        "unit_price_raw": null,
+        "line_amount_raw": "749.00",
+        "proposed_bucket": "OPEX",
+        "proposed_category": "Other OPEX"
+      }
+    ],
+    "proposed_bucket": "OPEX",
+    "proposed_category": "Other OPEX",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "unresolved_split",
+    "notes": "2 LED/light-up signs ('ป้ายไฟ 2 อัน') on Shopee for 749.00 THB (374.50 THB each). Memo does not specify which branch(es) receive the 2 signs. Confirm benefiting branch(es) and whether to book as OPEX/Other OPEX or CAPEX/Investment."
+  },
+  {
+    "source_id": "NOV26-124",
+    "idx": 3,
+    "file": "LINE_ALBUM_Cost 11_261203_3.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_3.jpg",
+    "sha256": "19791cceafc1284e209ea9d4e2c0fffdc4c936fc461f571d7d4db10ababc219d",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "01 พ.ย. 69, 10:39",
+    "date_norm": "01/11/2026",
+    "service_period": "Nov26",
+    "amount": 26.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "Payment to Shopee Biller ID:010753600031501 / KB000001989205 (APIC1793460970084RT6)",
+    "ref": "20261101103910031532961AD",
+    "ref_short": "425397",
+    "memo_lines": [
+      "ที่บดน้ำแข็ง"
+    ],
+    "items": [
+      {
+        "item_raw": "ที่บดน้ำแข็ง",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "26.00",
+        "proposed_bucket": "OPEX",
+        "proposed_category": "Other OPEX"
+      }
+    ],
+    "proposed_bucket": "OPEX",
+    "proposed_category": "Other OPEX",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "unresolved_split",
+    "notes": "Ice crusher/muddler ('ที่บดน้ำแข็ง') on Shopee for 26.00 THB. Small operating tool/supply; memo does not specify branch — confirm whether direct branch or shared OPEX (pool_rev / equal)."
+  },
+  {
+    "source_id": "NOV26-125",
+    "idx": 4,
+    "file": "LINE_ALBUM_Cost 11_261203_4.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_4.jpg",
+    "sha256": "278cfab76087ceae2f66b3fcec4f0acd5ef2217fa8aa91ce83c651dbff3ccfa6",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "03 พ.ย. 69, 10:38",
+    "date_norm": "03/11/2026",
+    "service_period": "Nov26",
+    "amount": 15500.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "นาง ศิริพร สวัสดิ์กว้าน 089-xxx-5654 (พร้อมเพย์)",
+    "ref": "2026110310381123009928708",
+    "ref_short": "412359",
+    "memo_lines": [
+      "แตงโม 200 ลูก"
+    ],
+    "items": [
+      {
+        "item_raw": "แตงโม 200 ลูก",
+        "qty_raw": "200",
+        "unit_raw": "ลูก",
+        "unit_price_raw": null,
+        "line_amount_raw": "15,500.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Watermelon"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Watermelon",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "pool_usage",
+    "notes": "Watermelon 200 pcs = 15,500.00 THB (implied 77.50 THB/pc). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "source_id": "NOV26-126",
+    "idx": 5,
+    "file": "LINE_ALBUM_Cost 11_261203_5.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_5.jpg",
+    "sha256": "6cbae51b4691206da4e3a9d9d89f094c6dda285822c14b992e4384814d9e0723",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "03 พ.ย. 69, 16:11",
+    "date_norm": "03/11/2026",
+    "service_period": "Nov26",
+    "amount": 3950.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "น.ส. กสิณา เจริญสุข 089-xxx-6862 (พร้อมเพย์)",
+    "ref": "2026110316111523008319308",
+    "ref_short": "318163",
+    "memo_lines": [
+      "apple 3 1050 ทับทิม6 2520 สาลี่ 1 380"
+    ],
+    "items": [
+      {
+        "item_raw": "apple 3 1050",
+        "qty_raw": "3",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "1050",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Apple"
+      },
+      {
+        "item_raw": "ทับทิม6 2520",
+        "qty_raw": "6",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "2520",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Pomegranate"
+      },
+      {
+        "item_raw": "สาลี่ 1 380",
+        "qty_raw": "1",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "380",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Pear"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Apple + Pomegranate + Pear",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "pool_usage",
+    "notes": "MIXED FRUIT WITH EXPLICIT EVIDENCED SUBTOTALS: Apple 3 boxes = 1,050 THB (350/box, matches owner Nov26 reference) + Pomegranate 6 boxes = 2,520 THB (420/box on slip vs 330/box reference) + Pear 1 box = 380 THB (380/box on slip vs 450/box reference). Math check: 1,050 + 2,520 + 380 = 3,950.00 THB exact (diff = 0). Split into 3 COGS rows by evidenced subtotals; all shared fruit pool allocated by usage."
+  },
+  {
+    "source_id": "NOV26-127",
+    "idx": 6,
+    "file": "LINE_ALBUM_Cost 11_261203_6.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_6.jpg",
+    "sha256": "c1a97c4442e90b037ae8de3803786a161a35da590c75f76c59c603390504fbdf",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "03 พ.ย. 69, 22:25",
+    "date_norm": "03/11/2026",
+    "service_period": "Nov26",
+    "amount": 1087.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "Payment to Shopee Biller ID:010753600031501 / KB000001989186 (APIC17937002032253WO)",
+    "ref": "20261103222521031777234AD",
+    "ref_short": "621315",
+    "memo_lines": [
+      "เครื่องสกัดเย็น 1"
+    ],
+    "items": [
+      {
+        "item_raw": "เครื่องสกัดเย็น 1",
+        "qty_raw": "1",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "1,087.00",
+        "proposed_bucket": "CAPEX",
+        "proposed_category": "Investment"
+      }
+    ],
+    "proposed_bucket": "CAPEX",
+    "proposed_category": "Investment",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "unresolved_split",
+    "notes": "Cold-press juicer machine #1 ('เครื่องสกัดเย็น 1') on Shopee for 1,087.00 THB. Distinct order from NOV26-130 (also 1,087.00 THB at 22:25:44, ref 20261103222544031779240AD, merchant KB000001989210) and NOV26-129 (1,160.00 THB at 22:26:04). Confirm CAPEX/Investment vs OPEX/Other OPEX and target branch(es)."
+  },
+  {
+    "source_id": "NOV26-128",
+    "idx": 7,
+    "file": "LINE_ALBUM_Cost 11_261203_7.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_7.jpg",
+    "sha256": "9e4683af031e6ab9571ec489c240930c9d4b990927141fcf94057dc0b1660bed",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "04 พ.ย. 69, 10:14",
+    "date_norm": "04/11/2026",
+    "service_period": "Nov26",
+    "amount": 16000.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "MR. AUNG MIN PHAY SON - เติมเงินพร้อมเพย์ / G-Wallet 00499-xxx-xxx-5661 (K Plus Wallet)",
+    "ref": "2026110410143824002378108",
+    "ref_short": "444229",
+    "memo_lines": [
+      "ทำหมัน"
+    ],
+    "items": [
+      {
+        "item_raw": "ทำหมัน",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "16,000.00",
+        "proposed_bucket": "UNRESOLVED",
+        "proposed_category": "Unresolved"
+      }
+    ],
+    "proposed_bucket": "UNRESOLVED",
+    "proposed_category": "Unresolved",
+    "paying_branch": "UNKNOWN",
+    "benefiting_branches": [],
+    "allocation_state": "unresolved_split",
+    "notes": "NEEDS OWNER CLARIFICATION: 16,000.00 THB transferred to Ming (MR. AUNG MIN PHAY SON) with memo literally reading 'ทำหมัน' (sterilization/medical procedure — or possible autocorrect/typo for a business cost, or personal loan/advance/welfare). Do NOT guess or classify into COGS/OPEX until owner confirms business purpose, bucket (OPEX vs EXCLUDED/Advance/Personal), and branch allocation."
+  },
+  {
+    "source_id": "NOV26-129",
+    "idx": 8,
+    "file": "LINE_ALBUM_Cost 11_261203_8.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_8.jpg",
+    "sha256": "6db581cc97727dd628271121ef85193b1d1408a2a52667689ae1619bf8e3efe3",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "03 พ.ย. 69, 22:26",
+    "date_norm": "03/11/2026",
+    "service_period": "Nov26",
+    "amount": 1160.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "Payment to Shopee Biller ID:010753600031501 / KB000001989189 (APIC1793700294639TRR)",
+    "ref": "20261103222604033096343AD",
+    "ref_short": "581591",
+    "memo_lines": [
+      "เครื่องสกัดเย็น 1"
+    ],
+    "items": [
+      {
+        "item_raw": "เครื่องสกัดเย็น 1",
+        "qty_raw": "1",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "1,160.00",
+        "proposed_bucket": "CAPEX",
+        "proposed_category": "Investment"
+      }
+    ],
+    "proposed_bucket": "CAPEX",
+    "proposed_category": "Investment",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "unresolved_split",
+    "notes": "Cold-press juicer machine #3 ('เครื่องสกัดเย็น 1') on Shopee for 1,160.00 THB (separate order 20s after NOV26-130, distinct ref 20261103222604033096343AD and merchant KB000001989189). Confirm CAPEX/Investment vs OPEX/Other OPEX and target branch(es)."
+  },
+  {
+    "source_id": "NOV26-130",
+    "idx": 9,
+    "file": "LINE_ALBUM_Cost 11_261203_9.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_9.jpg",
+    "sha256": "99f278f61239732c474f7627d5e308ba9d17b8974820f4584c88ac953e606a36",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "03 พ.ย. 69, 22:25",
+    "date_norm": "03/11/2026",
+    "service_period": "Nov26",
+    "amount": 1087.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "Payment to Shopee Biller ID:010753600031501 / KB000001989210 (APIC17937002446555GN)",
+    "ref": "20261103222544031779240AD",
+    "ref_short": "581499",
+    "memo_lines": [
+      "เครื่องสกัดเย็น 1"
+    ],
+    "items": [
+      {
+        "item_raw": "เครื่องสกัดเย็น 1",
+        "qty_raw": "1",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "1,087.00",
+        "proposed_bucket": "CAPEX",
+        "proposed_category": "Investment"
+      }
+    ],
+    "proposed_bucket": "CAPEX",
+    "proposed_category": "Investment",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "unresolved_split",
+    "notes": "Cold-press juicer machine #2 ('เครื่องสกัดเย็น 1') on Shopee for 1,087.00 THB. NOT a duplicate of NOV26-127: paid 23s later (22:25:44 vs 22:25:21), distinct ref (20261103222544031779240AD vs 20261103222521031777234AD), distinct merchant code (KB000001989210 vs KB000001989186), distinct txn ID (APIC17937002446555GN vs APIC17937002032253WO). Confirm CAPEX/Investment vs OPEX/Other OPEX and target branch(es)."
+  },
+  {
+    "source_id": "NOV26-131",
+    "idx": 10,
+    "file": "LINE_ALBUM_Cost 11_261203_10.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_10.jpg",
+    "sha256": "24eae9bd17ea48d9840f7aa738ecfb4c1882a7d581ac9ad443fc81fc16697257",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "04 พ.ย. 69, 15:20",
+    "date_norm": "04/11/2026",
+    "service_period": "Nov26",
+    "amount": 3120.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "ร้านส้มแม่จง Service Code:BBL06QR / Ref1:006000001049112",
+    "ref": "2026110415202124007323708",
+    "ref_short": "532926",
+    "memo_lines": [
+      "ส้ม 200 โล ค่าส่ง 120"
+    ],
+    "items": [
+      {
+        "item_raw": "ส้ม 200 โล",
+        "qty_raw": "200",
+        "unit_raw": "โล",
+        "unit_price_raw": null,
+        "line_amount_raw": "3000",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Orange"
+      },
+      {
+        "item_raw": "ค่าส่ง 120",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "120",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Transportation"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Orange + Transportation",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "pool_usage",
+    "notes": "Orange 200 kg + delivery fee 120 THB = 3,120.00 THB total. Derived orange subtotal: 3,120 - 120 = 3,000.00 THB (15.00 THB/kg exact). Note: check whether owner prefers splitting delivery (120 THB COGS/Transportation, pool_rev) separately from Orange (3,000 THB COGS/Orange, pool_usage) or keeping landed cost 3,120 THB in Orange."
+  },
+  {
+    "source_id": "NOV26-132",
+    "idx": 11,
+    "file": "LINE_ALBUM_Cost 11_261203_11.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_11.jpg",
+    "sha256": "354cb8856e9b3dcee5b99f38239039531aa43bf295b8b287cb68ca24d7063735",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "04 พ.ย. 69, 19:38",
+    "date_norm": "04/11/2026",
+    "service_period": "Nov26",
+    "amount": 20000.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "MR. AUNG MIN PHAY SON - เติมเงินพร้อมเพย์ / G-Wallet 00499-xxx-xxx-5661 (K Plus Wallet)",
+    "ref": "2026110419383623002108908",
+    "ref_short": "675575",
+    "memo_lines": [
+      "เงินเดือนเมน เดือน 11"
+    ],
+    "items": [
+      {
+        "item_raw": "เงินเดือนเมน เดือน 11",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "20,000.00",
+        "proposed_bucket": "OPEX",
+        "proposed_category": "Salary"
+      }
+    ],
+    "proposed_bucket": "OPEX",
+    "proposed_category": "Salary",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "shared_equal",
+    "notes": "Ming's monthly salary for Nov26 ('เงินเดือนเมน เดือน 11') = 20,000.00 THB. Per CLAUDE.md (owner decision 13 Oct 2026), split equally across all 4 branches: 5,000.00 THB each to B1, B2, B3, B4."
+  },
+  {
+    "source_id": "NOV26-133",
+    "idx": 12,
+    "file": "LINE_ALBUM_Cost 11_261203_12.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_12.jpg",
+    "sha256": "2a433aa3acb5d06a344c629fb54dfad16d8d539dc657ba9f5435bbe2de0b6265",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "04 พ.ย. 69, 19:39",
+    "date_norm": "04/11/2026",
+    "service_period": "Nov26",
+    "amount": 800.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "MR. AUNG MIN PHAY SON - เติมเงินพร้อมเพย์ / G-Wallet 00499-xxx-xxx-5661 (K Plus Wallet)",
+    "ref": "2026110419394423001817108",
+    "ref_short": "390760",
+    "memo_lines": [
+      "ฝรั่ง 50 โล"
+    ],
+    "items": [
+      {
+        "item_raw": "ฝรั่ง 50 โล",
+        "qty_raw": "50",
+        "unit_raw": "โล",
+        "unit_price_raw": null,
+        "line_amount_raw": "800.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Guava"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Guava",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "pool_usage",
+    "notes": "Guava 50 kg = 800.00 THB (implied 16.00 THB/kg), reimbursed via Ming. Shared fruit pool allocated by branch usage."
+  },
+  {
+    "source_id": "NOV26-134",
+    "idx": 13,
+    "file": "LINE_ALBUM_Cost 11_261203_13.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_13.jpg",
+    "sha256": "8a793e7c8b1dc52650c9631313a02cb21fcb890d0b7651859232426c5498864d",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "07 พ.ย. 69, 11:55",
+    "date_norm": "07/11/2026",
+    "service_period": "Nov26",
+    "amount": 3460.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "น.ส. กสิณา เจริญสุข 089-xxx-6862 (พร้อมเพย์)",
+    "ref": "2026110711555123008397008",
+    "ref_short": "315582",
+    "memo_lines": [
+      "ทับทิม 6 2520 ทับทิม 2 560 สาลี่ 1 380"
+    ],
+    "items": [
+      {
+        "item_raw": "ทับทิม 6 2520",
+        "qty_raw": "6",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "2520",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Pomegranate"
+      },
+      {
+        "item_raw": "ทับทิม 2 560",
+        "qty_raw": "2",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "560",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Pomegranate"
+      },
+      {
+        "item_raw": "สาลี่ 1 380",
+        "qty_raw": "1",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "380",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Pear"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Pomegranate + Pear",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "pool_usage",
+    "notes": "MIXED FRUIT WITH EXPLICIT EVIDENCED SUBTOTALS: Pomegranate 6 boxes = 2,520 THB (420/box) + Pomegranate 2 boxes = 560 THB (280/box) [total Pomegranate = 3,080 THB across 8 boxes] + Pear 1 box = 380 THB. Math check: 2,520 + 560 + 380 = 3,460.00 THB exact (diff = 0). Split into Pomegranate 3,080 THB and Pear 380 THB; shared fruit pool allocated by usage."
+  },
+  {
+    "source_id": "NOV26-135",
+    "idx": 14,
+    "file": "LINE_ALBUM_Cost 11_261203_14.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_14.jpg",
+    "sha256": "67076b32504ea00bffe769152d5ab0ba412f681670447b1519a10b0dd8d4ad22",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "07 พ.ย. 69, 15:17",
+    "date_norm": "07/11/2026",
+    "service_period": "Nov26",
+    "amount": 5800.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "บริษัท ร้านอ้อ ป้าย อิงค์เจ็ท จำกัด 284-2-xxx180 (ธนาคารไทยพาณิชย์)",
+    "ref": "2026110715170723002217308",
+    "ref_short": "672367",
+    "memo_lines": [
+      "ป้ายร้าน b4"
+    ],
+    "items": [
+      {
+        "item_raw": "ป้ายร้าน b4",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "5,800.00",
+        "proposed_bucket": "CAPEX",
+        "proposed_category": "Investment"
+      }
+    ],
+    "proposed_bucket": "CAPEX",
+    "proposed_category": "Investment",
+    "paying_branch": "B4",
+    "benefiting_branches": ["B4"],
+    "allocation_state": "direct_branch",
+    "notes": "Shop signage for B4 ('ป้ายร้าน b4') paid to บริษัท ร้านอ้อ ป้าย อิงค์เจ็ท จำกัด = 5,800.00 THB. Proposed CAPEX/Investment per GEMINI.md rule (signage = fixture/CAPEX; excluded from monthly P&L from Sep26 onward per business_rules.js). Confirm CAPEX vs OPEX with owner."
+  },
+  {
+    "source_id": "NOV26-136",
+    "idx": 15,
+    "file": "LINE_ALBUM_Cost 11_261203_15.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_15.jpg",
+    "sha256": "074e35e8c321e2d5ff812f30b4ca4bbc2f5691d837c80a3668b014c56cd2b1de",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "07 พ.ย. 69, 16:15",
+    "date_norm": "07/11/2026",
+    "service_period": "Nov26",
+    "amount": 5520.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "ร้านส้มแม่จง Service Code:BBL06QR / Ref1:006000001049112",
+    "ref": "2026110716151723008242108",
+    "ref_short": "399566",
+    "memo_lines": [
+      "ส้ม200โล 5400 ค่าส่ง 120"
+    ],
+    "items": [
+      {
+        "item_raw": "ส้ม200โล 5400",
+        "qty_raw": "200",
+        "unit_raw": "โล",
+        "unit_price_raw": null,
+        "line_amount_raw": "5400",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Orange"
+      },
+      {
+        "item_raw": "ค่าส่ง 120",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "120",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Transportation"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Orange + Transportation",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "pool_usage",
+    "notes": "EXPLICIT SUBTOTALS: Orange 200 kg = 5,400 THB (27.00 THB/kg) + delivery fee = 120 THB. Math check: 5,400 + 120 = 5,520.00 THB exact (diff = 0). Confirm whether to split 120 THB as COGS/Transportation (pool_rev) or keep landed cost in Orange."
+  },
+  {
+    "source_id": "NOV26-137",
+    "idx": 16,
+    "file": "LINE_ALBUM_Cost 11_261203_16.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_16.jpg",
+    "sha256": "b4d68412bf42d510308caf1f17d126659035309dee304dfcc90084acbd02fbcd",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "07 พ.ย. 69, 16:17",
+    "date_norm": "07/11/2026",
+    "service_period": "Nov26",
+    "amount": 4800.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "น.ส. สมพิศ บุญประเสริฐ 373-2-xxx971 (ธนาคารกสิกรไทย)",
+    "ref": "2026110716175224004716108",
+    "ref_short": "307928",
+    "memo_lines": [
+      "มะม่วง 80 โล"
+    ],
+    "items": [
+      {
+        "item_raw": "มะม่วง 80 โล",
+        "qty_raw": "80",
+        "unit_raw": "โล",
+        "unit_price_raw": null,
+        "line_amount_raw": "4,800.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Mango"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Mango",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "pool_usage",
+    "notes": "Mango 80 kg = 4,800.00 THB (60.00 THB/kg exact — matches owner-provided Nov26 Mango unit price 60 THB/kg). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "source_id": "NOV26-138",
+    "idx": 17,
+    "file": "LINE_ALBUM_Cost 11_261203_17.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_17.jpg",
+    "sha256": "261c8b9db47bdc099ab86a4b9bf1b107111a1b25c6b20f4f5c1b7f723fa81431",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "07 พ.ย. 69, 17:09",
+    "date_norm": "07/11/2026",
+    "service_period": "Nov26",
+    "amount": 1800.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "MRS. KHAING KHAING THEIN - เติมเงินพร้อมเพย์ / G-Wallet 00499-xxx-xxx-2381 (K Plus Wallet)",
+    "ref": "2026110717090624006991708",
+    "ref_short": "459270",
+    "memo_lines": [
+      "ฝรั่ง 100 โล 18บาท"
+    ],
+    "items": [
+      {
+        "item_raw": "ฝรั่ง 100 โล 18บาท",
+        "qty_raw": "100",
+        "unit_raw": "โล",
+        "unit_price_raw": "18บาท",
+        "line_amount_raw": "1,800.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Guava"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Guava",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "pool_usage",
+    "notes": "Guava 100 kg × 18 THB/kg = 1,800.00 THB exact. Shared fruit pool allocated by branch usage."
+  },
+  {
+    "source_id": "NOV26-139",
+    "idx": 18,
+    "file": "LINE_ALBUM_Cost 11_261203_18.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_18.jpg",
+    "sha256": "4e585c1afa849e36e666f8eb51f4adc97dc1890b1103edf9ec511d843874b189",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "08 พ.ย. 69, 17:13",
+    "date_norm": "08/11/2026",
+    "service_period": "Nov26",
+    "amount": 3124.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "Payment to Shopee Biller ID:010753600031501 / KB000001989229 (APIC1794110338464DUO)",
+    "ref": "20261108171314031236402AD",
+    "ref_short": "372688",
+    "memo_lines": [
+      "นมข้นหวาน 2 ลัง 2023 นมข้นจืด 2 ลัง 1817"
+    ],
+    "items": [
+      {
+        "item_raw": "นมข้นหวาน 2 ลัง 2023",
+        "qty_raw": "2",
+        "unit_raw": "ลัง",
+        "unit_price_raw": null,
+        "line_amount_raw": "2023",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Milk/Conden"
+      },
+      {
+        "item_raw": "นมข้นจืด 2 ลัง 1817",
+        "qty_raw": "2",
+        "unit_raw": "ลัง",
+        "unit_price_raw": null,
+        "line_amount_raw": "1817",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Milk/Conden"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Milk/Conden",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "pool_usage",
+    "notes": "Both items are Milk/Conden (allocated to Coconut usage per business_rules.js). MATH NOTE: pre-discount memo subtotals sum to 2,023 + 1,817 = 3,840.00 THB vs actual Shopee transfer 3,124.00 THB (diff = -716.00 THB, likely Shopee voucher discount). Book actual cash paid = 3,124.00 THB; both lines belong to the same COGS/Milk/Conden category so no cross-category split ambiguity."
+  },
+  {
+    "source_id": "NOV26-140",
+    "idx": 19,
+    "file": "LINE_ALBUM_Cost 11_261203_19.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_19.jpg",
+    "sha256": "084547f9aafceb99103f15b1c5583d80c9e3e6773759a3f73cdc1cca15752a29",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "09 พ.ย. 69, 00:51",
+    "date_norm": "09/11/2026",
+    "service_period": "Nov26",
+    "amount": 3297.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "Payment to Shopee Biller ID:010753600031501 / KB000001989183 (APIC1794142706318GTN)",
+    "ref": "20261109005137033303793AD",
+    "ref_short": "616601",
+    "memo_lines": [
+      "นมข้นหวาน2ลัง 2023 นมข้นจืด 1,795"
+    ],
+    "items": [
+      {
+        "item_raw": "นมข้นหวาน2ลัง 2023",
+        "qty_raw": "2",
+        "unit_raw": "ลัง",
+        "unit_price_raw": null,
+        "line_amount_raw": "2023",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Milk/Conden"
+      },
+      {
+        "item_raw": "นมข้นจืด 1,795",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "1,795",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Milk/Conden"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Milk/Conden",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "pool_usage",
+    "notes": "Shopee Milk/Conden order #1 of 3 on 09/11/2026 (00:51:37, ref 20261109005137033303793AD, merchant KB000001989183). Note: evaporated milk qty omitted in memo (likely 2 crates like slips #20/#21, kept null per OCR_RULES). Pre-discount subtotals 2,023 + 1,795 = 3,818.00 THB vs actual payment 3,297.00 THB (diff = -521.00 THB Shopee voucher). Book actual paid 3,297.00 THB to COGS/Milk/Conden."
+  },
+  {
+    "source_id": "NOV26-141",
+    "idx": 20,
+    "file": "LINE_ALBUM_Cost 11_261203_20.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_20.jpg",
+    "sha256": "b3d76ca5ff8352455aedaa834779bf52a7a8b3646342cf61280dc6cee5bf6f3f",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "09 พ.ย. 69, 00:52",
+    "date_norm": "09/11/2026",
+    "service_period": "Nov26",
+    "amount": 3297.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "Payment to Shopee Biller ID:010753600031501 / KB000001989181 (APIC1794142823950OKJ)",
+    "ref": "20261109005237033306066AD",
+    "ref_short": "616642",
+    "memo_lines": [
+      "นมข้นหวาน2ลัง 2023 นมข้นจืด 2ลัง 1,795"
+    ],
+    "items": [
+      {
+        "item_raw": "นมข้นหวาน2ลัง 2023",
+        "qty_raw": "2",
+        "unit_raw": "ลัง",
+        "unit_price_raw": null,
+        "line_amount_raw": "2023",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Milk/Conden"
+      },
+      {
+        "item_raw": "นมข้นจืด 2ลัง 1,795",
+        "qty_raw": "2",
+        "unit_raw": "ลัง",
+        "unit_price_raw": null,
+        "line_amount_raw": "1,795",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Milk/Conden"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Milk/Conden",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "pool_usage",
+    "notes": "Shopee Milk/Conden order #2 of 3 on 09/11/2026 (NOT duplicate of NOV26-140: paid 1 min later at 00:52:37, distinct ref 20261109005237033306066AD, merchant KB000001989181, txn APIC1794142823950OKJ). Pre-discount subtotals 2,023 + 1,795 = 3,818.00 THB vs actual paid 3,297.00 THB (-521.00 THB voucher). Book actual paid 3,297.00 THB to COGS/Milk/Conden."
+  },
+  {
+    "source_id": "NOV26-142",
+    "idx": 21,
+    "file": "LINE_ALBUM_Cost 11_261203_21.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_21.jpg",
+    "sha256": "fe9b91de4db517ed946ded3bb8ddec67ad235ed232c8fd7242f149b3d245073a",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "09 พ.ย. 69, 00:53",
+    "date_norm": "09/11/2026",
+    "service_period": "Nov26",
+    "amount": 3297.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "Payment to Shopee Biller ID:010753600031501 / KB000001989219 (APIC1794142929885G3B)",
+    "ref": "20261109005311031499427AD",
+    "ref_short": "526188",
+    "memo_lines": [
+      "นมข้นหวาน2ลัง 2023 นมข้นจืด 2ลัง 1,795"
+    ],
+    "items": [
+      {
+        "item_raw": "นมข้นหวาน2ลัง 2023",
+        "qty_raw": "2",
+        "unit_raw": "ลัง",
+        "unit_price_raw": null,
+        "line_amount_raw": "2023",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Milk/Conden"
+      },
+      {
+        "item_raw": "นมข้นจืด 2ลัง 1,795",
+        "qty_raw": "2",
+        "unit_raw": "ลัง",
+        "unit_price_raw": null,
+        "line_amount_raw": "1,795",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Milk/Conden"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Milk/Conden",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "pool_usage",
+    "notes": "Shopee Milk/Conden order #3 of 3 on 09/11/2026 (NOT duplicate of NOV26-140/141: paid at 00:53:11, distinct ref 20261109005311031499427AD, merchant KB000001989219, txn APIC1794142929885G3B). Pre-discount subtotals 2,023 + 1,795 = 3,818.00 THB vs actual paid 3,297.00 THB (-521.00 THB voucher). Book actual paid 3,297.00 THB to COGS/Milk/Conden."
+  },
+  {
+    "source_id": "NOV26-143",
+    "idx": 22,
+    "file": "LINE_ALBUM_Cost 11_261203_22.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_22.jpg",
+    "sha256": "41319ab8619844df85f7d2c9d91b362b9a2e0f7ce64f62aeb64688c97fdb3bc2",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "09 พ.ย. 69, 16:47",
+    "date_norm": "09/11/2026",
+    "service_period": "Nov26",
+    "amount": 35000.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "นาย ฐิติภูมิ สิงห์สา 579-4-xxx159 (ธนาคารไทยพาณิชย์)",
+    "ref": "2026110916471323006148308",
+    "ref_short": "564042",
+    "memo_lines": [
+      "ค่าเช่าb1 เดือน 11"
+    ],
+    "items": [
+      {
+        "item_raw": "ค่าเช่าb1 เดือน 11",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "35,000.00",
+        "proposed_bucket": "OPEX",
+        "proposed_category": "Rental"
+      }
+    ],
+    "proposed_bucket": "OPEX",
+    "proposed_category": "Rental",
+    "paying_branch": "B1",
+    "benefiting_branches": ["B1"],
+    "allocation_state": "direct_branch",
+    "notes": "B1 monthly rent for Nov26 ('ค่าเช่าb1 เดือน 11') = 35,000.00 THB exact. Matches B1 standard rent."
+  },
+  {
+    "source_id": "NOV26-144",
+    "idx": 23,
+    "file": "LINE_ALBUM_Cost 11_261203_23.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_23.jpg",
+    "sha256": "78bd9decec2ed25271cd09a68a58849e326dbfcc31af29dabe5ba2a1330f73c9",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "09 พ.ย. 69, 16:47",
+    "date_norm": "09/11/2026",
+    "service_period": "Nov26",
+    "amount": 12000.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "นาย ฐิติภูมิ สิงห์สา 579-4-xxx159 (ธนาคารไทยพาณิชย์)",
+    "ref": "2026110916473823009416008",
+    "ref_short": "611107",
+    "memo_lines": [
+      "ค่าเช่าคลังเดือน 11"
+    ],
+    "items": [
+      {
+        "item_raw": "ค่าเช่าคลังเดือน 11",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "12,000.00",
+        "proposed_bucket": "OPEX",
+        "proposed_category": "Rental"
+      }
+    ],
+    "proposed_bucket": "OPEX",
+    "proposed_category": "Rental",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "shared_equal",
+    "notes": "Shared stock/storage rent for Nov26 ('ค่าเช่าคลังเดือน 11') = 12,000.00 THB (bank transfer evidenced this month). Per CLAUDE.md, split equally across all 4 branches: 3,000.00 THB each to B1, B2, B3, B4."
+  },
+  {
+    "source_id": "NOV26-145",
+    "idx": 24,
+    "file": "LINE_ALBUM_Cost 11_261203_24.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_24.jpg",
+    "sha256": "fd52400454c2f92c69f71df16d4ff311f55cb71c88c9e29ffd6550c508b2fc7f",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "09 พ.ย. 69, 22:17",
+    "date_norm": "09/11/2026",
+    "service_period": "Nov26",
+    "amount": 4460.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "น.ส. กสิณา เจริญสุข 089-xxx-6862 (พร้อมเพย์)",
+    "ref": "2026110922175423009034208",
+    "ref_short": "609522",
+    "memo_lines": [
+      "แอปเปิล5 1750",
+      "ลูกทับทิม6 2280",
+      "สาลี่1 430"
+    ],
+    "items": [
+      {
+        "item_raw": "แอปเปิล5 1750",
+        "qty_raw": "5",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "1750",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Apple"
+      },
+      {
+        "item_raw": "ลูกทับทิม6 2280",
+        "qty_raw": "6",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "2280",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Pomegranate"
+      },
+      {
+        "item_raw": "สาลี่1 430",
+        "qty_raw": "1",
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "430",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Pear"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Apple + Pomegranate + Pear",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "pool_usage",
+    "notes": "MIXED FRUIT WITH EXPLICIT EVIDENCED SUBTOTALS (3-line memo): Apple 5 boxes = 1,750 THB (350/box, matches owner Nov26 reference) + Pomegranate 6 boxes = 2,280 THB (380/box on slip vs 330/box reference) + Pear 1 box = 430 THB (430/box on slip vs 450/box reference). Math check: 1,750 + 2,280 + 430 = 4,460.00 THB exact (diff = 0). Split into 3 COGS rows by evidenced subtotals; shared fruit pool allocated by usage."
+  },
+  {
+    "source_id": "NOV26-146",
+    "idx": 25,
+    "file": "LINE_ALBUM_Cost 11_261203_25.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_25.jpg",
+    "sha256": "039e4ec1b3c062f6b05718f8b3a7f6bc4f9025568de04957ce6602a86d1c7393",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "09 พ.ย. 69, 22:39",
+    "date_norm": "09/11/2026",
+    "service_period": "Nov26",
+    "amount": 1260.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "MRS. KHAING KHAING THEIN - เติมเงินพร้อมเพย์ / G-Wallet 00499-xxx-xxx-2381 (K Plus Wallet)",
+    "ref": "2026110922392423002068408",
+    "ref_short": "396754",
+    "memo_lines": [
+      "ฝรั่ง 70kg"
+    ],
+    "items": [
+      {
+        "item_raw": "ฝรั่ง 70kg",
+        "qty_raw": "70",
+        "unit_raw": "kg",
+        "unit_price_raw": null,
+        "line_amount_raw": "1,260.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Guava"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Guava",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "pool_usage",
+    "notes": "Guava 70 kg = 1,260.00 THB (implied 18.00 THB/kg, matches NOV26-138). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "source_id": "NOV26-147",
+    "idx": 26,
+    "file": "LINE_ALBUM_Cost 11_261203_26.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_26.jpg",
+    "sha256": "15f08b2ef8181666dd208e168c54b2ae03e13609f184811575b327f0b9b77f3e",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "09 พ.ย. 69, 22:40",
+    "date_norm": "09/11/2026",
+    "service_period": "Nov26",
+    "amount": 3000.00,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "น.ส. สมพิศ บุญประเสริฐ 373-2-xxx971 (ธนาคารกสิกรไทย)",
+    "ref": "2026110922401123004551908",
+    "ref_short": "547752",
+    "memo_lines": [
+      "มะม่วง 50 โล"
+    ],
+    "items": [
+      {
+        "item_raw": "มะม่วง 50 โล",
+        "qty_raw": "50",
+        "unit_raw": "โล",
+        "unit_price_raw": null,
+        "line_amount_raw": "3,000.00",
+        "proposed_bucket": "COGS",
+        "proposed_category": "Mango"
+      }
+    ],
+    "proposed_bucket": "COGS",
+    "proposed_category": "Mango",
+    "paying_branch": "SHARED_POOL",
+    "benefiting_branches": ["B1", "B2", "B3", "B4"],
+    "allocation_state": "pool_usage",
+    "notes": "Mango 50 kg = 3,000.00 THB (60.00 THB/kg exact — matches owner-provided Nov26 Mango unit price 60 THB/kg). Shared fruit pool allocated by branch usage."
+  },
+  {
+    "source_id": "NOV26-148",
+    "idx": 27,
+    "file": "LINE_ALBUM_Cost 11_261203_27.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_27.jpg",
+    "sha256": "a7abbcd44adda3f2c16c02e5d2ba78f074a749bd140731fe0ddf720ba1268387",
+    "bank_channel": "ttb",
+    "status_raw": "Transfer successful",
+    "date_raw": "9 Nov 26, 10:48 PM",
+    "date_norm": "09/11/2026",
+    "service_period": "Nov26",
+    "amount": 5755.00,
+    "fee": 0.00,
+    "currency": null,
+    "currency_proposed": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ จำปาทิพย์ XXX-X-XX289-0 (ttb)",
+    "payee_masked": "นาย เมธาสิทธิ์ จำปาทิพย์ XXX-X-XX924-9 (BBL)",
+    "ref": "261109224757196488",
+    "ref_short": null,
+    "memo_lines": [],
+    "items": [
+      {
+        "item_raw": null,
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "5,755.00",
+        "proposed_bucket": "EXCLUDED",
+        "proposed_category": "Internal Transfer"
+      }
+    ],
+    "proposed_bucket": "EXCLUDED",
+    "proposed_category": "Internal Transfer",
+    "paying_branch": "OWNER",
+    "benefiting_branches": [],
+    "allocation_state": "excluded",
+    "notes": "INTERNAL SELF-TRANSFER / OWNER FUNDING (EXCLUDED FROM P&L): Transfer from นาย เมธาสิทธิ์ จำปาทิพย์ (ttb XXX-X-XX289-0) to นาย เมธาสิทธิ์ จำปาทิพย์ (BBL XXX-X-XX924-9, the main operating account 098-9-xxx249), 1 minute before paying B3 rent (NOV26-149 at 22:49). No memo on slip; currency label not printed on ttb slip (THB proposed). Per OCR_RULES §5.9, internal transfers / owner funding must NOT be booked as COGS/OPEX (P&L amt = 0; confirm with owner)."
+  },
+  {
+    "source_id": "NOV26-149",
+    "idx": 28,
+    "file": "LINE_ALBUM_Cost 11_261203_28.jpg",
+    "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_28.jpg",
+    "sha256": "4c9453da1bda76306e06ee2726700c950f98791411d2cbbc4d99b0f961094e65",
+    "bank_channel": "Bangkok Bank",
+    "status_raw": "รายการสำเร็จ",
+    "date_raw": "09 พ.ย. 69, 22:49",
+    "date_norm": "09/11/2026",
+    "service_period": "Nov26",
+    "amount": 18780.22,
+    "fee": 0.00,
+    "currency": "THB",
+    "payer_masked": "นาย เมธาสิทธิ์ 098-9-xxx249 (ธนาคารกรุงเทพ)",
+    "payee_masked": "นาย ฐิติภูมิ สิงห์สา 235-2-xxx024 (ธนาคารไทยพาณิชย์)",
+    "ref": "2026110922493024008825608",
+    "ref_short": "562198",
+    "memo_lines": [
+      "ค่าเช่า b3 เดือน November (11)"
+    ],
+    "items": [
+      {
+        "item_raw": "ค่าเช่า b3 เดือน November (11)",
+        "qty_raw": null,
+        "unit_raw": null,
+        "unit_price_raw": null,
+        "line_amount_raw": "18,780.22",
+        "proposed_bucket": "OPEX",
+        "proposed_category": "Rental"
+      }
+    ],
+    "proposed_bucket": "OPEX",
+    "proposed_category": "Rental",
+    "paying_branch": "B3",
+    "benefiting_branches": ["B3"],
+    "allocation_state": "direct_branch",
+    "notes": "B3 monthly rent for Nov26 ('ค่าเช่า b3 เดือน November (11)') = 18,780.22 THB exact. Matches B3 lease exact total payable (18,780.22 THB/mo per CLAUDE.md)."
+  }
+]

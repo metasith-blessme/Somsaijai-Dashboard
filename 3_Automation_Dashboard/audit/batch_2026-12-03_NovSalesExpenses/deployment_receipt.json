@@ -1,0 +1,23 @@
+{
+  "batch_id": "batch_2026-12-03_NovSalesExpenses",
+  "month": "Nov26",
+  "url": "https://somsaijailive.vercel.app",
+  "verified_at": "2026-12-09T07:29:21.099Z",
+  "approved_by": "Parn (owner)",
+  "hashes": {
+    "reports_data_json": "9d52333fb2887a0224c0c626eb7c20b435ec8761791bf60fe4199b7206ca0d42",
+    "data_json": "52c1cdea0efacbc76e356b747497f43a582ad6486fb60b99aef88d9310b76aaa"
+  },
+  "live_readback_match": true,
+  "personal_data_leaks": 0,
+  "nov26_totals": {
+    "total_rev": 539598,
+    "total_cogs": 161118,
+    "b1_net": 28475.46,
+    "b2_net": 17976.24,
+    "b3_net": 76111.58,
+    "b4_net": -22283.5,
+    "blessme_70": 75129.39,
+    "ming_30": 32198.31
+  }
+}

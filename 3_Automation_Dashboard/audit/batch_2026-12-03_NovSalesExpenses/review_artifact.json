@@ -1,0 +1,106 @@
+{
+  "schema_version": "somsaijai-extraction-review-v1",
+  "batch_id": "batch_2026-12-03_NovSalesExpenses",
+  "compiled_at": "2026-12-04T02:24:38.320Z",
+  "review": {
+    "reviewer": null,
+    "reviewed_at": null,
+    "approval_reference": null,
+    "import_allowed": false
+  },
+  "manifest_audit": {
+    "total_files": 176,
+    "matched_files": 176,
+    "manifest_errors": [],
+    "byte_duplicates": 0,
+    "nov26_expense_ref_duplicates": [],
+    "cross_month_oct26_ref_duplicates": [
+      "NOV26-151"
+    ],
+    "out_of_scope_files": [
+      {
+        "source_id": "NOV26-031",
+        "path": "B2/1_Sale/Nov26/LINE_ALBUM_Sales for November B2_261203_1.jpg",
+        "reason": "Date on form is 01/12/2026 (Dec26)"
+      }
+    ],
+    "already_booked_duplicates": [
+      {
+        "source_id": "NOV26-151",
+        "path": "B1/2_Expenses/Nov26/LINE_ALBUM_Cost 11_261203_30.jpg",
+        "reason": "B3 Oct26 electricity 1,806.91 already booked in B3 Daily_Expenses (IMG_4431.JPG)"
+      }
+    ]
+  },
+  "sales_summary": {
+    "B1": {
+      "days": 30,
+      "rev_as_written": 148510,
+      "rev_gross": 149050,
+      "cash_gross": 97116,
+      "scan": 51931,
+      "daily_exp": 2940,
+      "net_cash": 94176,
+      "total_cups": 2135
+    },
+    "B2": {
+      "days": 30,
+      "rev_as_written": 108245,
+      "rev_gross": 108305,
+      "cash_gross": 70252,
+      "scan": 38053,
+      "daily_exp": 1890,
+      "net_cash": 68362,
+      "total_cups": 1602
+    },
+    "B3": {
+      "days": 30,
+      "rev_as_written": 210092,
+      "rev_gross": 210092,
+      "cash_gross": 168748,
+      "scan": 41344,
+      "daily_exp": 3617,
+      "net_cash": 165241,
+      "total_cups": 2569
+    },
+    "B4": {
+      "days": 30,
+      "rev_as_written": 72105,
+      "rev_gross": 72405,
+      "cash_gross": 43689,
+      "scan": 28716,
+      "daily_exp": 1380,
+      "net_cash": 42309,
+      "total_cups": 913
+    }
+  },
+  "expense_summary": {
+    "total_slips": 55,
+    "total_raw_thb": 442553.13,
+    "by_service_period": {
+      "Nov26": 430746.22,
+      "Oct26": 11806.91
+    },
+    "by_proposed_bucket": {
+      "OPEX": 250546.13,
+      "COGS": 161118,
+      "CAPEX": 9134,
+      "UNRESOLVED": 16000,
+      "EXCLUDED": 5755
+    },
+    "provisional_nov26_cogs_by_category": {
+      "Watermelon": 40300,
+      "Apple": 9100,
+      "Pomegranate": 17640,
+      "Pear": 9700,
+      "Orange": 22000,
+      "Transportation": 950,
+      "Guava": 11640,
+      "Mango": 14100,
+      "Milk/Conden": 13015,
+      "Coconut Water": 1800,
+      "Coconut Meat": 4000,
+      "Packaging": 16873
+    }
+  }
+}

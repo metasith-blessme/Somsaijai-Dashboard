@@ -1,0 +1,361 @@
+{
+  "batch_id": "batch_2026-12-03_NovSalesExpenses",
+  "month": "Nov26",
+  "approved_by": "Parn (owner)",
+  "approved_at": "2026-12-07T22:47:25+07:00",
+  "excluded_slips": [
+    {
+      "source_id": "NOV26-151",
+      "idx": 30,
+      "amt": 1806.91,
+      "reason": "Duplicate already booked in B3 Oct26 (IMG_4431.JPG)"
+    },
+    {
+      "source_id": "NOV26-148",
+      "idx": 27,
+      "amt": 5755,
+      "reason": "Owner internal self-transfer (ttb -> BBL)"
+    },
+    {
+      "source_id": "NOV26-156",
+      "idx": 35,
+      "amt": 10000,
+      "reason": "Owner decision #3: transfer to mother account, excluded from shop P&L"
+    }
+  ],
+  "rows": [
+    {
+      "branch": "B1",
+      "date": "30/11/2026",
+      "month": "Nov26",
+      "bucket": "COGS",
+      "cat": "Watermelon",
+      "desc": "แตงโม พ.ย. 500 ลูก (Slips 4, 32, 41, 49; pool by usage)",
+      "amt": 40300
+    },
+    {
+      "branch": "B1",
+      "date": "30/11/2026",
+      "month": "Nov26",
+      "bucket": "COGS",
+      "cat": "Orange",
+      "desc": "ส้ม พ.ย. (Slips 10, 15, 31, 40, 47 ไม่รวมค่าส่ง; pool by usage)",
+      "amt": 22000
+    },
+    {
+      "branch": "B1",
+      "date": "30/11/2026",
+      "month": "Nov26",
+      "bucket": "COGS",
+      "cat": "Pomegranate",
+      "desc": "ทับทิม พ.ย. (Slips 5, 13, 24, 33, 36, 42, 43, 48, 53; pool by usage)",
+      "amt": 17640
+    },
+    {
+      "branch": "B1",
+      "date": "23/11/2026",
+      "month": "Nov26",
+      "bucket": "COGS",
+      "cat": "Packaging",
+      "desc": "แก้ว ฝา ทิชชู่ หลอด พ.ย. (Slip 46; pool by rev share)",
+      "amt": 16873
+    },
+    {
+      "branch": "B1",
+      "date": "30/11/2026",
+      "month": "Nov26",
+      "bucket": "COGS",
+      "cat": "Mango",
+      "desc": "มะม่วง พ.ย. 235 โล (Slips 16, 26, 37, 39; pool by usage)",
+      "amt": 14100
+    },
+    {
+      "branch": "B1",
+      "date": "30/11/2026",
+      "month": "Nov26",
+      "bucket": "COGS",
+      "cat": "Milk/Conden",
+      "desc": "นมข้นหวาน + นมข้นจืด พ.ย. (Slips 18, 19, 20, 21; pool by coconut usage)",
+      "amt": 13015
+    },
+    {
+      "branch": "B1",
+      "date": "30/11/2026",
+      "month": "Nov26",
+      "bucket": "COGS",
+      "cat": "Guava",
+      "desc": "ฝรั่ง พ.ย. 580 โล (Slips 12, 17, 25, 34, 38, 44, 50, 51, 54; pool by usage)",
+      "amt": 11640
+    },
+    {
+      "branch": "B1",
+      "date": "30/11/2026",
+      "month": "Nov26",
+      "bucket": "COGS",
+      "cat": "Pear",
+      "desc": "สาลี่ พ.ย. (Slips 5, 13, 24, 33, 36, 42, 52, 53; pool by usage)",
+      "amt": 9700
+    },
+    {
+      "branch": "B1",
+      "date": "30/11/2026",
+      "month": "Nov26",
+      "bucket": "COGS",
+      "cat": "Apple",
+      "desc": "แอปเปิ้ล พ.ย. (Slips 5, 24, 33, 36, 42, 43, 48, 53; pool by usage)",
+      "amt": 9100
+    },
+    {
+      "branch": "B1",
+      "date": "22/11/2026",
+      "month": "Nov26",
+      "bucket": "COGS",
+      "cat": "Coconut Meat",
+      "desc": "เนื้อมะพร้าว พ.ย. 40 โล (Slip 45; pool by usage)",
+      "amt": 4000
+    },
+    {
+      "branch": "B1",
+      "date": "22/11/2026",
+      "month": "Nov26",
+      "bucket": "COGS",
+      "cat": "Coconut Water",
+      "desc": "น้ำมะพร้าว พ.ย. 40 ลิตร (Slip 45; pool by usage)",
+      "amt": 1800
+    },
+    {
+      "branch": "B1",
+      "date": "30/11/2026",
+      "month": "Nov26",
+      "bucket": "COGS",
+      "cat": "Transportation",
+      "desc": "ค่าขนส่งผลไม้ พ.ย. (ส้ม 5x120 + มะพร้าว 350; Slips 10, 15, 31, 40, 45, 47; pool by rev share)",
+      "amt": 950
+    },
+    {
+      "branch": "B1",
+      "date": "09/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Rental",
+      "desc": "ค่าเช่าที่ B1 เดือนพฤศจิกายน (Slip 22)",
+      "amt": 35000
+    },
+    {
+      "branch": "B2",
+      "date": "09/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Rental",
+      "desc": "ค่าเช่าที่ B2 เดือนพฤศจิกายน (Slip 29)",
+      "amt": 30000
+    },
+    {
+      "branch": "B3",
+      "date": "09/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Rental",
+      "desc": "ค่าเช่าที่ B3 เดือนพฤศจิกายน (Slip 28)",
+      "amt": 18780.22
+    },
+    {
+      "branch": "B4",
+      "date": "30/10/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Rental",
+      "desc": "ค่าเช่าที่ B4 เดือนพฤศจิกายน (Slip 1 ชำระ 30/10)",
+      "amt": 30684
+    },
+    {
+      "branch": "B1",
+      "date": "09/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Rental",
+      "desc": "ค่าเช่าคลังสต็อก เดือนพฤศจิกายน (1/4 split B1; Slip 23)",
+      "amt": 3000
+    },
+    {
+      "branch": "B2",
+      "date": "09/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Rental",
+      "desc": "ค่าเช่าคลังสต็อก เดือนพฤศจิกายน (1/4 split B2; Slip 23)",
+      "amt": 3000
+    },
+    {
+      "branch": "B3",
+      "date": "09/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Rental",
+      "desc": "ค่าเช่าคลังสต็อก เดือนพฤศจิกายน (1/4 split B3; Slip 23)",
+      "amt": 3000
+    },
+    {
+      "branch": "B4",
+      "date": "09/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Rental",
+      "desc": "ค่าเช่าคลังสต็อก เดือนพฤศจิกายน (1/4 split B4; Slip 23)",
+      "amt": 3000
+    },
+    {
+      "branch": "B1",
+      "date": "30/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Salary",
+      "desc": "เงินเดือนพนักงาน B1 พ.ย. (พนักงานประจำ 2 คน; โอนสลิป 55 ฿19,500 + Pre-salary ฿7,000)",
+      "amt": 26500
+    },
+    {
+      "branch": "B1",
+      "date": "04/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Salary",
+      "desc": "ค่าจ้างผู้จัดการร้าน พ.ย. (1/4 ของ ฿20,000; Slip 11)",
+      "amt": 5000
+    },
+    {
+      "branch": "B2",
+      "date": "30/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Salary",
+      "desc": "เงินเดือนพนักงาน B2 พ.ย. (พนักงานประจำ 1 คน; โอนสลิป 55 ฿10,500 + Pre-salary ฿3,000)",
+      "amt": 13500
+    },
+    {
+      "branch": "B2",
+      "date": "04/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Salary",
+      "desc": "ค่าจ้างผู้จัดการร้าน พ.ย. (1/4 ของ ฿20,000; Slip 11)",
+      "amt": 5000
+    },
+    {
+      "branch": "B3",
+      "date": "30/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Salary",
+      "desc": "เงินเดือนพนักงาน B3 พ.ย. (พนักงานประจำ 3 คน; โอนสลิป 55 ฿35,000 + Pre-salary ฿10,000)",
+      "amt": 45000
+    },
+    {
+      "branch": "B3",
+      "date": "04/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Salary",
+      "desc": "ค่าจ้างผู้จัดการร้าน พ.ย. (1/4 ของ ฿20,000; Slip 11)",
+      "amt": 5000
+    },
+    {
+      "branch": "B4",
+      "date": "30/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Salary",
+      "desc": "เงินเดือนพนักงาน B4 พ.ย. (พนักงานประจำ 2 คน; โอนสลิป 55 ฿26,500 + Pre-salary ฿500)",
+      "amt": 27000
+    },
+    {
+      "branch": "B4",
+      "date": "04/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Salary",
+      "desc": "ค่าจ้างผู้จัดการร้าน พ.ย. (1/4 ของ ฿20,000; Slip 11)",
+      "amt": 5000
+    },
+    {
+      "branch": "B4",
+      "date": "07/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Other OPEX",
+      "desc": "ป้ายร้าน B4 พ.ย. (Slip 14)",
+      "amt": 5800
+    },
+    {
+      "branch": "B1",
+      "date": "03/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Other OPEX",
+      "desc": "เครื่องสกัดเย็น 1 เครื่อง B1 (Slip 6)",
+      "amt": 1087
+    },
+    {
+      "branch": "B2",
+      "date": "03/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Other OPEX",
+      "desc": "เครื่องสกัดเย็น 1 เครื่อง B2 (Slip 9)",
+      "amt": 1087
+    },
+    {
+      "branch": "B3",
+      "date": "03/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Other OPEX",
+      "desc": "เครื่องสกัดเย็น 1 เครื่อง B3 (Slip 8)",
+      "amt": 1160
+    },
+    {
+      "branch": "B1",
+      "date": "01/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Other OPEX",
+      "desc": "ป้ายไฟ 2 อัน + ที่บดน้ำแข็ง พ.ย. (Slips 2, 3; B1 portion 27.62%)",
+      "amt": 214.07
+    },
+    {
+      "branch": "B2",
+      "date": "01/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Other OPEX",
+      "desc": "ป้ายไฟ 2 อัน + ที่บดน้ำแข็ง พ.ย. (Slips 2, 3; B2 portion 20.07%)",
+      "amt": 155.55
+    },
+    {
+      "branch": "B3",
+      "date": "01/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Other OPEX",
+      "desc": "ป้ายไฟ 2 อัน + ที่บดน้ำแข็ง พ.ย. (Slips 2, 3; B3 portion 38.89%)",
+      "amt": 301.38
+    },
+    {
+      "branch": "B4",
+      "date": "01/11/2026",
+      "month": "Nov26",
+      "bucket": "OPEX",
+      "cat": "Other OPEX",
+      "desc": "ป้ายไฟ 2 อัน + ที่บดน้ำแข็ง พ.ย. (Slips 2, 3; B4 portion 13.42%)",
+      "amt": 104
+    },
+    {
+      "branch": "B1",
+      "date": "04/11/2026",
+      "month": "Nov26",
+      "bucket": "CAPEX",
+      "cat": "Investment",
+      "desc": "งบลงทุน พ.ย. (Slip 7; owner-classified CAPEX)",
+      "amt": 16000
+    }
+  ]
+}
