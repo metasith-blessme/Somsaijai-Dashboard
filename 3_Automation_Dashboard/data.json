@@ -35022,8 +35022,8 @@
       "month": "Jun26",
       "bucket": "COGS",
       "cat": "Stock",
-      "desc": "Stock June 2026 (B1 ครึ่งหนึ่ง 6,000; B2 ถืออีก 6,000)",
-      "amt": 6000,
+      "desc": "[VOID ฿6000] ซ้ำกับแถว 472 (ค่าเช่าคลัง มิ.ย. B1 ฿6,000 จากสลิป ฿47,000 เดียวกัน; owner approved 09/12/2026)",
+      "amt": 0,
       "branch": "B1"
     },
     {
@@ -37695,8 +37695,8 @@
       "month": "Jul26",
       "bucket": "COGS",
       "cat": "Packaging",
-      "desc": "ฝา (LINE_ALBUM_Cost July_260802_1.jpg)",
-      "amt": 509,
+      "desc": "[VOID ฿509] ซ้ำกับแถว 330 (ฝา 1 ลัง 509 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
+      "amt": 0,
       "branch": "B1"
     },
     {
@@ -37704,8 +37704,8 @@
       "month": "Jul26",
       "bucket": "COGS",
       "cat": "Coconut",
-      "desc": "นมข้นหวาน 785 + นมข้นจืด 1,342 (LINE_ALBUM_Cost July_260802_1.jpg)",
-      "amt": 2127,
+      "desc": "[VOID ฿2127] ซ้ำกับแถว 329 (Milk/Conden ฿2,127 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
+      "amt": 0,
       "branch": "B1"
     },
     {
@@ -37713,8 +37713,8 @@
       "month": "Jul26",
       "bucket": "COGS",
       "cat": "Packaging",
-      "desc": "ฝา (LINE_ALBUM_Cost July_260802_2.jpg)",
-      "amt": 502,
+      "desc": "[VOID ฿502] ซ้ำกับแถว 332 (ฝา 1 ลัง 502 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
+      "amt": 0,
       "branch": "B1"
     },
     {
@@ -37722,8 +37722,8 @@
       "month": "Jul26",
       "bucket": "COGS",
       "cat": "Coconut",
-      "desc": "นมข้นหวาน 3 ลัง (LINE_ALBUM_Cost July_260802_2.jpg)",
-      "amt": 2582,
+      "desc": "[VOID ฿2582] ซ้ำกับแถว 331 (Milk/Conden ฿2,582 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
+      "amt": 0,
       "branch": "B1"
     },
     {
@@ -37731,8 +37731,8 @@
       "month": "Jul26",
       "bucket": "COGS",
       "cat": "Packaging",
-      "desc": "ฝา (LINE_ALBUM_Cost July_260802_3.jpg)",
-      "amt": 474,
+      "desc": "[VOID ฿474] ซ้ำกับแถว 334 (ฝา 1 ลัง 474 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
+      "amt": 0,
       "branch": "B1"
     },
     {
@@ -37740,8 +37740,8 @@
       "month": "Jul26",
       "bucket": "COGS",
       "cat": "Coconut",
-      "desc": "นมข้นจืด 1 ลัง (LINE_ALBUM_Cost July_260802_3.jpg)",
-      "amt": 751,
+      "desc": "[VOID ฿751] ซ้ำกับแถว 333 (Milk/Conden ฿751 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
+      "amt": 0,
       "branch": "B1"
     },
     {

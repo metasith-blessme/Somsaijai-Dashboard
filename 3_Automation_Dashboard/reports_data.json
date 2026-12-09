@@ -2710,7 +2710,7 @@
   },
   "Jun26": {
     "total_rev": 307320,
-    "total_cogs": 187135,
+    "total_cogs": 181135,
     "fruit_summary": {
       "Pineapple": 6042,
       "Guava": 6700,
@@ -2720,7 +2720,7 @@
       "Packaging": 46393,
       "Orange": 50810,
       "Transportation": 4000,
-      "Stock": 6000,
+      "Stock": 0,
       "Coconut Water": 11300,
       "Other": 18,
       "Milk/Conden": 6460
@@ -2806,9 +2806,9 @@
       },
       {
         "date": "08/06/2026",
-        "desc": "Stock June 2026 (B1 ครึ่งหนึ่ง 6,000; B2 ถืออีก 6,000)",
+        "desc": "[VOID ฿6000] ซ้ำกับแถว 472 (ค่าเช่าคลัง มิ.ย. B1 ฿6,000 จากสลิป ฿47,000 เดียวกัน; owner approved 09/12/2026)",
         "cat": "Stock",
-        "amt": 6000
+        "amt": 0
       },
       {
         "date": "08/06/2026",
@@ -3313,10 +3313,10 @@
           "branch": "B1"
         }
       ],
-      "cogs": 110861.2911287323,
-      "net": -16230.291128732293,
+      "cogs": 107118.22201510481,
+      "net": -12487.22201510481,
       "loss_carry_forward": 0,
-      "closing_loss": 16230.291128732293,
+      "closing_loss": 12487.22201510481,
       "loss_offset": 0,
       "adjusted_net": 0,
       "share": 0,
@@ -3366,10 +3366,10 @@
           "branch": "B2"
         }
       ],
-      "cogs": 76273.7088712677,
-      "net": -23443.708871267707,
+      "cogs": 74016.7779848952,
+      "net": -21186.777984895205,
       "loss_carry_forward": 0,
-      "closing_loss": 23443.708871267707,
+      "closing_loss": 21186.777984895205,
       "loss_offset": 0,
       "adjusted_net": 0,
       "share": 0,
@@ -3411,15 +3411,15 @@
   },
   "Jul26": {
     "total_rev": 547057,
-    "total_cogs": 262640,
+    "total_cogs": 255695,
     "fruit_summary": {
       "Milk/Conden": 6176,
-      "Packaging": 47198,
+      "Packaging": 45713,
       "Stock": 472,
       "Apple": 16190,
       "Guava": 24200,
       "Mango": 30560,
-      "Coconut": 26250,
+      "Coconut": 20790,
       "Watermelon": 30480,
       "Orange": 65128,
       "Other": 6705,
@@ -3878,39 +3878,39 @@
       },
       {
         "date": "24/07/2026",
-        "desc": "ฝา (LINE_ALBUM_Cost July_260802_1.jpg)",
+        "desc": "[VOID ฿509] ซ้ำกับแถว 330 (ฝา 1 ลัง 509 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
         "cat": "Packaging",
-        "amt": 509
+        "amt": 0
       },
       {
         "date": "24/07/2026",
-        "desc": "นมข้นหวาน 785 + นมข้นจืด 1,342 (LINE_ALBUM_Cost July_260802_1.jpg)",
+        "desc": "[VOID ฿2127] ซ้ำกับแถว 329 (Milk/Conden ฿2,127 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
         "cat": "Coconut",
-        "amt": 2127
+        "amt": 0
       },
       {
         "date": "24/07/2026",
-        "desc": "ฝา (LINE_ALBUM_Cost July_260802_2.jpg)",
+        "desc": "[VOID ฿502] ซ้ำกับแถว 332 (ฝา 1 ลัง 502 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
         "cat": "Packaging",
-        "amt": 502
+        "amt": 0
       },
       {
         "date": "24/07/2026",
-        "desc": "นมข้นหวาน 3 ลัง (LINE_ALBUM_Cost July_260802_2.jpg)",
+        "desc": "[VOID ฿2582] ซ้ำกับแถว 331 (Milk/Conden ฿2,582 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
         "cat": "Coconut",
-        "amt": 2582
+        "amt": 0
       },
       {
         "date": "24/07/2026",
-        "desc": "ฝา (LINE_ALBUM_Cost July_260802_3.jpg)",
+        "desc": "[VOID ฿474] ซ้ำกับแถว 334 (ฝา 1 ลัง 474 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
         "cat": "Packaging",
-        "amt": 474
+        "amt": 0
       },
       {
         "date": "24/07/2026",
-        "desc": "นมข้นจืด 1 ลัง (LINE_ALBUM_Cost July_260802_3.jpg)",
+        "desc": "[VOID ฿751] ซ้ำกับแถว 333 (Milk/Conden ฿751 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
         "cat": "Coconut",
-        "amt": 751
+        "amt": 0
       }
     ],
     "fruit_performance": [
@@ -3945,9 +3945,9 @@
       {
         "name": "Coconut",
         "rev": 83520,
-        "cost": 32426,
+        "cost": 26966,
         "cups": 1392,
-        "roi": "157.6%"
+        "roi": "209.7%"
       },
       {
         "name": "Young Coco",
@@ -4217,14 +4217,14 @@
           "branch": "B1"
         }
       ],
-      "cogs": 96967.27908958288,
-      "net": 42338.97091041712,
-      "loss_carry_forward": 16230.291128732293,
+      "cogs": 94991.61855387074,
+      "net": 44314.631446129264,
+      "loss_carry_forward": 12487.22201510481,
       "closing_loss": 0,
-      "loss_offset": 16230.291128732293,
-      "adjusted_net": 26108.679781684827,
-      "share": 18276.075847179378,
-      "ming_share": 7832.603934505449,
+      "loss_offset": 12487.22201510481,
+      "adjusted_net": 31827.409431024455,
+      "share": 22279.186601717116,
+      "ming_share": 9548.222829307339,
       "share_pct": 0.7
     },
     "b2": {
@@ -4270,10 +4270,10 @@
           "branch": "B2"
         }
       ],
-      "cogs": 78477.24937179616,
-      "net": -6537.249371796162,
-      "loss_carry_forward": 23443.708871267707,
-      "closing_loss": 29980.95824306387,
+      "cogs": 77053.78677971079,
+      "net": -5113.78677971079,
+      "loss_carry_forward": 21186.777984895205,
+      "closing_loss": 26300.564764605995,
       "loss_offset": 0,
       "adjusted_net": 0,
       "share": 0,
@@ -4332,14 +4332,14 @@
           "branch": "B3"
         }
       ],
-      "cogs": 87195.47153862096,
-      "net": 15245.36846137904,
+      "cogs": 83649.5946664185,
+      "net": 18791.245333581493,
       "loss_carry_forward": 0,
       "closing_loss": 0,
       "loss_offset": 0,
-      "adjusted_net": 15245.36846137904,
-      "share": 10671.757922965327,
-      "ming_share": 4573.610538413713,
+      "adjusted_net": 18791.245333581493,
+      "share": 13153.871733507045,
+      "ming_share": 5637.373600074449,
       "share_pct": 0.7
     },
     "b4": {
@@ -5292,8 +5292,8 @@
       ],
       "cogs": 51166.13265404911,
       "net": 19433.867345950886,
-      "loss_carry_forward": 29980.95824306387,
-      "closing_loss": 10547.090897112983,
+      "loss_carry_forward": 26300.564764605995,
+      "closing_loss": 6866.697418655109,
       "loss_offset": 19433.867345950886,
       "adjusted_net": 0,
       "share": 0,
@@ -5748,8 +5748,8 @@
       ],
       "cogs": 17038.645102237606,
       "net": -22680.435102237607,
-      "loss_carry_forward": 10547.090897112983,
-      "closing_loss": 33227.52599935059,
+      "loss_carry_forward": 6866.697418655109,
+      "closing_loss": 29547.132520892716,
       "loss_offset": 0,
       "adjusted_net": 0,
       "share": 0,
@@ -6228,8 +6228,8 @@
       ],
       "cogs": 43115.44567226457,
       "net": 17991.954327735424,
-      "loss_carry_forward": 33227.52599935059,
-      "closing_loss": 15235.571671615166,
+      "loss_carry_forward": 29547.132520892716,
+      "closing_loss": 11555.178193157291,
       "loss_offset": 17991.954327735424,
       "adjusted_net": 0,
       "share": 0,
@@ -6676,12 +6676,12 @@
       ],
       "cogs": 35696.20955593449,
       "net": 17976.24044406551,
-      "loss_carry_forward": 15235.571671615166,
+      "loss_carry_forward": 11555.178193157291,
       "closing_loss": 0,
-      "loss_offset": 15235.571671615166,
-      "adjusted_net": 2740.6687724503427,
-      "share": 1918.4681407152398,
-      "ming_share": 822.2006317351029,
+      "loss_offset": 11555.178193157291,
+      "adjusted_net": 6421.062250908217,
+      "share": 4494.743575635752,
+      "ming_share": 1926.3186752724653,
       "share_pct": 0.7
     },
     "b3": {
@@ -6829,9 +6829,9 @@
   },
   "all": {
     "total_rev": 4628075.92,
-    "total_cogs": 1898431,
+    "total_cogs": 1885486,
     "fruit_summary": {
-      "Packaging": 285451,
+      "Packaging": 283966,
       "Transportation": 72239,
       "Watermelon": 367958,
       "Orange": 499052,
@@ -6842,9 +6842,9 @@
       "Coconut Water": 24225,
       "Milk/Conden": 52798,
       "Water": 2800,
-      "Coconut": 70106,
+      "Coconut": 64646,
       "Pineapple": 43425,
-      "Stock": 18472,
+      "Stock": 12472,
       "Guava": 91275,
       "Sticky Rice": 24589,
       "Durain": 4830,
@@ -8373,9 +8373,9 @@
       },
       {
         "date": "08/06/2026",
-        "desc": "Stock June 2026 (B1 ครึ่งหนึ่ง 6,000; B2 ถืออีก 6,000)",
+        "desc": "[VOID ฿6000] ซ้ำกับแถว 472 (ค่าเช่าคลัง มิ.ย. B1 ฿6,000 จากสลิป ฿47,000 เดียวกัน; owner approved 09/12/2026)",
         "cat": "Stock",
-        "amt": 6000
+        "amt": 0
       },
       {
         "date": "08/06/2026",
@@ -9189,39 +9189,39 @@
       },
       {
         "date": "24/07/2026",
-        "desc": "ฝา (LINE_ALBUM_Cost July_260802_1.jpg)",
+        "desc": "[VOID ฿509] ซ้ำกับแถว 330 (ฝา 1 ลัง 509 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
         "cat": "Packaging",
-        "amt": 509
+        "amt": 0
       },
       {
         "date": "24/07/2026",
-        "desc": "นมข้นหวาน 785 + นมข้นจืด 1,342 (LINE_ALBUM_Cost July_260802_1.jpg)",
+        "desc": "[VOID ฿2127] ซ้ำกับแถว 329 (Milk/Conden ฿2,127 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
         "cat": "Coconut",
-        "amt": 2127
+        "amt": 0
       },
       {
         "date": "24/07/2026",
-        "desc": "ฝา (LINE_ALBUM_Cost July_260802_2.jpg)",
+        "desc": "[VOID ฿502] ซ้ำกับแถว 332 (ฝา 1 ลัง 502 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
         "cat": "Packaging",
-        "amt": 502
+        "amt": 0
       },
       {
         "date": "24/07/2026",
-        "desc": "นมข้นหวาน 3 ลัง (LINE_ALBUM_Cost July_260802_2.jpg)",
+        "desc": "[VOID ฿2582] ซ้ำกับแถว 331 (Milk/Conden ฿2,582 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
         "cat": "Coconut",
-        "amt": 2582
+        "amt": 0
       },
       {
         "date": "24/07/2026",
-        "desc": "ฝา (LINE_ALBUM_Cost July_260802_3.jpg)",
+        "desc": "[VOID ฿474] ซ้ำกับแถว 334 (ฝา 1 ลัง 474 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
         "cat": "Packaging",
-        "amt": 474
+        "amt": 0
       },
       {
         "date": "24/07/2026",
-        "desc": "นมข้นจืด 1 ลัง (LINE_ALBUM_Cost July_260802_3.jpg)",
+        "desc": "[VOID ฿751] ซ้ำกับแถว 333 (Milk/Conden ฿751 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)",
         "cat": "Coconut",
-        "amt": 751
+        "amt": 0
       },
       {
         "date": "29/08/2026",
@@ -10084,9 +10084,9 @@
       {
         "name": "Coconut",
         "rev": 494040,
-        "cost": 165779,
+        "cost": 160319,
         "cups": 8234,
-        "roi": "198.0%"
+        "roi": "208.2%"
       },
       {
         "name": "Young Coco",
@@ -11112,15 +11112,15 @@
           "branch": "B1"
         }
       ],
-      "cogs": 1069955.1263403755,
-      "net": 543498.6236596246,
-      "share": 343564.828380031,
-      "ming_share": 199933.79527959338,
+      "cogs": 1064236.396691036,
+      "net": 549217.3533089642,
+      "share": 347567.93913456873,
+      "ming_share": 201649.41417439526,
       "loss_carry_forward": 0,
-      "adjusted_net": 543498.6236596245,
+      "adjusted_net": 549217.3533089642,
       "closing_loss": 0,
-      "loss_offset": 16230.291128732293,
-      "share_pct": 0.6321355996573682
+      "loss_offset": 12487.22201510481,
+      "share_pct": 0.6328422382150098
     },
     "b2": {
       "rev": 896498,
@@ -11561,14 +11561,14 @@
           "branch": "B2"
         }
       ],
-      "cogs": 414591.9430446098,
-      "net": 18817.116955390084,
-      "share": 13171.981868773059,
-      "ming_share": 5645.135086617025,
+      "cogs": 410911.549566152,
+      "net": 22497.510433847958,
+      "share": 15748.25730369357,
+      "ming_share": 6749.253130154388,
       "loss_carry_forward": 0,
-      "adjusted_net": 18817.116955390084,
+      "adjusted_net": 22497.510433847958,
       "closing_loss": 0,
-      "loss_offset": 78249.86379559494,
+      "loss_offset": 74569.47031713706,
       "share_pct": 0.7
     },
     "b3": {
@@ -11902,15 +11902,15 @@
           "branch": "B3"
         }
       ],
-      "cogs": 369442.6009948917,
-      "net": 245726.7190051083,
-      "share": 172008.7033035758,
-      "ming_share": 73718.0157015325,
+      "cogs": 365896.7241226893,
+      "net": 249272.59587731073,
+      "share": 174490.8171141175,
+      "ming_share": 74781.77876319323,
       "loss_carry_forward": 0,
-      "adjusted_net": 245726.7190051083,
+      "adjusted_net": 249272.59587731073,
       "closing_loss": 0,
       "loss_offset": 0,
-      "share_pct": 0.7000000000000001
+      "share_pct": 0.7
     },
     "b4": {
       "rev": 153455,

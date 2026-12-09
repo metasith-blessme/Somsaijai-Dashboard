@@ -1,0 +1,81 @@
+{
+  "batch_id": "BATCH-2026-12-09-JUN-JUL-DUP-VOIDS",
+  "at": "2026-12-09T08:01:08.967Z",
+  "voids": [
+    {
+      "branch": "B1",
+      "sheet_row": 279,
+      "date": "08/06/2026",
+      "cat": "Stock",
+      "amount_before": 6000,
+      "amount_after": 0,
+      "desc_before": "Stock June 2026 (B1 ครึ่งหนึ่ง 6,000; B2 ถืออีก 6,000)",
+      "reason": "ซ้ำกับแถว 472 (ค่าเช่าคลัง มิ.ย. B1 ฿6,000 จากสลิป ฿47,000 เดียวกัน; owner approved 09/12/2026)"
+    },
+    {
+      "branch": "B1",
+      "sheet_row": 576,
+      "date": "24/07/2026",
+      "cat": "Packaging",
+      "amount_before": 509,
+      "amount_after": 0,
+      "desc_before": "ฝา (LINE_ALBUM_Cost July_260802_1.jpg)",
+      "reason": "ซ้ำกับแถว 330 (ฝา 1 ลัง 509 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)"
+    },
+    {
+      "branch": "B1",
+      "sheet_row": 577,
+      "date": "24/07/2026",
+      "cat": "Coconut",
+      "amount_before": 2127,
+      "amount_after": 0,
+      "desc_before": "นมข้นหวาน 785 + นมข้นจืด 1,342 (LINE_ALBUM_Cost July_260802_1.jpg)",
+      "reason": "ซ้ำกับแถว 329 (Milk/Conden ฿2,127 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)"
+    },
+    {
+      "branch": "B1",
+      "sheet_row": 578,
+      "date": "24/07/2026",
+      "cat": "Packaging",
+      "amount_before": 502,
+      "amount_after": 0,
+      "desc_before": "ฝา (LINE_ALBUM_Cost July_260802_2.jpg)",
+      "reason": "ซ้ำกับแถว 332 (ฝา 1 ลัง 502 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)"
+    },
+    {
+      "branch": "B1",
+      "sheet_row": 579,
+      "date": "24/07/2026",
+      "cat": "Coconut",
+      "amount_before": 2582,
+      "amount_after": 0,
+      "desc_before": "นมข้นหวาน 3 ลัง (LINE_ALBUM_Cost July_260802_2.jpg)",
+      "reason": "ซ้ำกับแถว 331 (Milk/Conden ฿2,582 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)"
+    },
+    {
+      "branch": "B1",
+      "sheet_row": 580,
+      "date": "24/07/2026",
+      "cat": "Packaging",
+      "amount_before": 474,
+      "amount_after": 0,
+      "desc_before": "ฝา (LINE_ALBUM_Cost July_260802_3.jpg)",
+      "reason": "ซ้ำกับแถว 334 (ฝา 1 ลัง 474 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)"
+    },
+    {
+      "branch": "B1",
+      "sheet_row": 581,
+      "date": "24/07/2026",
+      "cat": "Coconut",
+      "amount_before": 751,
+      "amount_after": 0,
+      "desc_before": "นมข้นจืด 1 ลัง (LINE_ALBUM_Cost July_260802_3.jpg)",
+      "reason": "ซ้ำกับแถว 333 (Milk/Conden ฿751 จากสลิปเดียวกันที่ลงไว้แล้ว; owner approved 09/12/2026)"
+    }
+  ],
+  "SomSaiJai_Dashboard_B1_2026.xlsx": {
+    "hash_before": "a20260342b5a068b4c0e1fee3be659e5c1160d8f5e78fef3d2f94c01662b76b9",
+    "hash_after": "0dd015c60329609811eeb7c45d46a6db5fc4adafb26b19c0760acd6b5a1310b8",
+    "backup": "audit/backups/2026-12-09T08-01-08-966Z-void/SomSaiJai_Dashboard_B1_2026.xlsx"
+  }
+}
