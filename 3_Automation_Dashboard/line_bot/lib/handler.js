@@ -19,6 +19,7 @@ const { alreadyText, shortDay } = require('./words');
 const { makeApproval, approvalMatchesReview } = require('./approval');
 const { publishApprovedBatch, publishStock, publishCosts } = require('./publish');
 const costs = require('./costs');
+const announce = require('./announce');
 const stock = require('./stock');
 const { loadCatalog, parseOrder, buildOrderMessages, buildSenderConfirm, isOrderReplay, packBubbles } = require('./orders');
 const { parseGroupConfig, approversOf, isApprover } = require('./config');
@@ -525,6 +526,14 @@ async function onPostback(event, ctx) {
     return { denied: true };
   }
   const by = { userId: source.userId, name: await displayName(ctx, source.userId) };
+  if (action === 'announce_send' || action === 'announce_cancel') {
+    const decided = await announce.decideAnnouncement({
+      id: batch, decision: action === 'announce_send' ? 'send' : 'cancel', by, ctx, pushEach,
+    });
+    // The pushes take a few seconds. The token is still good for about a minute; push is the fallback.
+    await answer({ ...ctx, pushTo: source.userId }, event.replyToken, decided.text);
+    return { announce: decided.outcome };
+  }
   if (action === 'stock_approve' || action === 'stock_reject') {
     const decision = action === 'stock_approve' ? 'approve' : 'reject';
     const claim = await claimDecision(ctx.store, `stock:${batch}`, decision, by, ctx.now);
@@ -648,6 +657,17 @@ async function onText(event, ctx) {
   if (/^(?:\/?senders|ผู้ส่ง|ใครทัก)$/i.test(String(text || '').trim()) && isOwnerDirect(source, ctx.config)) {
     await reply(ctx.line, event.replyToken, await sendersText(ctx.store));
     return { senders: true };
+  }
+  const announcement = announce.parseAnnounce(text);
+  if (announcement !== null && isApprover(source.userId, ctx.config)) {
+    if (source.type !== 'user') {
+      await reply(ctx.line, event.replyToken, 'Announcements are private. Open a private chat with the bot.');
+      return { denied: true };
+    }
+    const by = { userId: source.userId, name: await displayName(ctx, source.userId) };
+    const preview = await announce.previewAnnouncement({ text: announcement, by, ctx });
+    await ctx.line.reply(event.replyToken, preview.messages);
+    return { announce: 'preview', id: preview.id || null, recipients: preview.recipients || 0 };
   }
   if (costs.isCostCommand(text) && source.type === 'user' && source.userId && source.userId === ctx.config.ownerUserId) {
     return onCost(event, ctx);
