@@ -3,31 +3,38 @@ const { ALBUM_HELP } = require('./staff_text');
 
 const ALBUM_HELP_TH = ALBUM_HELP;
 
-const MIXED = /volcano|blend|mixed|sticky\s*rice|ข้าวเหนียว|มังคุด|mangosteen|เงาะ|rambutan|ลิ้นจี่|lychee|ทับทิม|pomegranate|องุ่น|grape/i;
+// Drinks with no cup column of their own. They still count in Total Cups.
+const MIXED = /blend|mixed|sticky\s*rice|ข้าวเหนียว|ลิ้นจี่|lychee|องุ่น|grape/i;
 
 const CUPS = [
   { code: 'or_100', test: /ส้ม\s*100|premium\s*orange|orange\s*premium|orange\s*100|100%/i },
   { code: 'yco', test: /young\s*coco|มะพร้าวอ่อน/i },
-  { code: 'or', test: /ส้ม|(?<!premium\s)(?<!volcano\s)orange/i },
-  { code: 'wm', test: /แตงโม|watermelon/i },
-  { code: 'mg', test: /มะม่วง|mango/i },
+  { code: 'or', test: /ส้ม|orange/i },
+  { code: 'mg', test: /มะม่วง|mango(?!steen)/i },
   { code: 'co', test: /มะพร้าว|coconut/i },
+  // Staff shorten Watermelon to "Water" (Volcano Water, Water No ice). Coconut water is caught above.
+  { code: 'wm', test: /แตงโม|watermelon|\bwater\b/i },
   { code: 'ap', test: /แอปเปิ้ล|แอปเปิล|(?<!pine)apple/i },
   { code: 'guava', test: /ฝรั่ง|guava/i },
   { code: 'pineapple', test: /สับปะรด|pineapple/i },
 ];
 
+/**
+ * The dashboard cup column a menu row books into. A Volcano drink books into its
+ * base fruit (Volcano Watermelon is a Watermelon cup), as in Parn's month books.
+ */
 function classifyItem(itemRaw) {
   const text = String(itemRaw || '').trim();
   if (!text) return { code: null, reason: 'blank' };
   if (/ขวด|bottle/i.test(text)) return { code: null, reason: 'bottle' };
-  if (/volcano/i.test(text)) return { code: null, reason: 'not_a_single_cup' };
-  // These three printed drinks have their own cup columns, including the "Blended" names.
+  // These printed drinks have their own cup columns, including the "Blended" names.
   if (/mangosteen.*lychee|lychee.*mangosteen|มังคุด.*ลิ้นจี่|ลิ้นจี่.*มังคุด/i.test(text)) {
     return { code: 'mangosteen_lychee', reason: 'mapped' };
   }
   if (/mangosteen|มังคุด/i.test(text)) return { code: 'mangosteen', reason: 'mapped' };
   if (/rambutan|เงาะ/i.test(text)) return { code: 'rambutan', reason: 'mapped' };
+  if (/pomegranate|pomegra|(?<![a-z])pome\b|ทับทิม/i.test(text)) return { code: 'pomegranate', reason: 'mapped' };
+  if (/(?<![a-z])pear\b|สาลี่/i.test(text)) return { code: 'pear', reason: 'mapped' };
   if (MIXED.test(text)) return { code: null, reason: 'not_a_single_cup' };
   for (const row of CUPS) {
     if (row.test.test(text)) return { code: row.code, reason: 'mapped' };

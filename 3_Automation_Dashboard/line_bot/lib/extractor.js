@@ -21,7 +21,7 @@ Rules:
 - On a Daily Sales Record the column headed Total Qty sometimes contains baht, not cups. Put a column that is money in amount, and put bracket counts in cash_qty and scan_qty. If you cannot tell whether a number is cups or baht, leave qty and amount null and set uncertain true. Do not multiply price by qty and call the product observed.
 - Copy handwritten price changes into price_overridden_from and price_overridden_to. Copy extra handwritten rows, including items with no printed line, into handwritten_additions only, never also into menu_rows. Use the handwritten price when a printed price is overwritten. A crossed-out row has struck true and is not a sale.
 - When staff cross out only the printed product name and write another product on that row (for example Coconut crossed out, Volcano Water written), item_raw is the WRITTEN product, struck stays false, and label_crossed_out is the printed name. Book what staff wrote, never the crossed-out printed label.
-- Ice and Other are not menu cups. Put them in other.ice and other.other.
+- Ice and Other are not menu cups. Put them in other.ice and other.other. Ice is baht. When a bag count is written before it, as (1) 55 or 1 60, ice value is the baht (55 or 60) and raw keeps the whole text.
 - Pomegranate, Pear, Grape, Lychee, Mangosteen and Rambutan are their own rows, as printed. Copy the SKU tag in brackets as part of item_raw.
 - Mixed drinks (Volcano, Blended, Mango Sticky Rice) stay as their own rows. Do not split them into orange, mango, or another single fruit.
 - A blank qty is null. Do not write 0 because the row is empty.

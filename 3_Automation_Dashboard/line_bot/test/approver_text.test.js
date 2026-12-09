@@ -22,7 +22,7 @@ function reviewOf(extraction) {
   }));
 }
 
-test('the 2 Nov B1 card: result first, cups per item, closing box, and Parn\'s total check', () => {
+test('the 2 Nov B1 card: result first, cups per item, closing box, and the total check before ice', () => {
   const review = reviewOf(b1.extraction);
   const card = formatSummary(review, { publicUrl: 'https://somsaijailive.vercel.app', channelSecret: 's' });
   const lines = card.text.split('\n');
@@ -35,8 +35,8 @@ test('the 2 Nov B1 card: result first, cups per item, closing box, and Parn\'s t
     'Pome (75) (written in) · 1 · ฿75',
     'Items: 66 cups · ฿4,516 ✓ matches Total',
     'Net cash 2,806 · Scan 1,650 · Ice 60 · Change 1,500',
-    'Total check: Net cash + Scan - Ice = 4,396',
-    '⚠ Written total 4,516 should be 4,396 (Net cash + Scan - Ice)',
+    'Total check before ice: Cash 2,866 + Scan 1,650 = 4,516 ✓',
+    '⚠ Cash ฿2,806 was written after ice. Approve books cash ฿2,866 (+ ice ฿60)',
   ]) assert.ok(lines.includes(line), `missing line: ${line}\n${card.text}`);
   // Blank printed rows are not listed.
   assert.doesNotMatch(card.text, /Pear Cup|Grape Cup|Mango Sticky Rice/);
@@ -46,18 +46,20 @@ test('the 2 Nov B1 card: result first, cups per item, closing box, and Parn\'s t
   assert.doesNotMatch(JSON.stringify(card.messages), THAI);
 });
 
-test('the 2 Nov B1 sheet with a total mismatch books the written Total as gross in one tap', () => {
+test('the 2 Nov B1 sheet with cash written after ice books Parn\'s gross cash, ice and Cash-Exp in one tap', () => {
   const review = reviewOf(b1.extraction);
   assert.equal(review.checks.find(c => c.rule === 'channels').status, 'fail');
   const card = formatSummary(review, {});
   assert.doesNotMatch(card.text, /✗/);
-  assert.equal(card.messages[1].template.text, 'Check the ⚠ lines. Approve books the written Total B1 2 Nov ฿4,516. Reject asks staff to resend.');
+  assert.equal(card.messages[1].template.text, 'Check the ⚠ lines. Approve books gross before ice B1 2 Nov ฿4,516. Reject asks staff to resend.');
   const [row] = buildChangePlan(review).salesLists[0].rows;
-  assert.match(row.note, /approved with flags: channels/);
+  assert.match(row.note, /^LINE .*approved with flags: channels, CASH_AFTER_ICE/);
+  // Parn's Nov26 book row for this day: 4516 / 2866 / 60 / 2806 / 1650.
   assert.equal(row.revenue, 4516);
-  assert.equal(row.cash, 2806);
+  assert.equal(row.cash, 2866);
   assert.equal(row.scan, 1650);
-  assert.equal(row.exp, undefined);
+  assert.equal(row.exp, 60);
+  assert.equal(row.net, 2806);
 });
 
 test('a written-in row copied into the menu rows too is one sale, not two', () => {

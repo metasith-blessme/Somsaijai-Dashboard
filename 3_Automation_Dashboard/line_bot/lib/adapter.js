@@ -3,6 +3,7 @@ const { classifyItem } = require('./forms');
 const { monthTag, weekday, before, memoMonthConflict } = require('./dates');
 const { redactText } = require('./redact');
 const { OPENED } = require('./normalize');
+const { iceReconcile } = require('./ice');
 
 const KEYWORDS = [
   { bucket: 'COGS', cat: 'Durain', test: /ทุเรียน|durian|durain/i },
@@ -31,11 +32,75 @@ function menuCode(itemRaw) {
 
 function hold(held, entry) { held.push(entry); }
 
+// Parn's books fill each Used column with the cups of that fruit.
+const USED = { or: 'uo', wm: 'uw', mg: 'umg', co: 'uco_raw', ap: 'uap', guava: 'uguava', pineapple: 'upine', pomegranate: 'upome', pear: 'upear', yco: 'uyco' };
+const UNREAD = ['illegible', 'ambiguous'];
+const unread = field => Boolean(field && UNREAD.includes(field.state));
+
+/** Cups on one row: Total Qty, else cash + scan tallies. Unknown when the row has marks that were not read. */
+function rowCups(item) {
+  const qty = observedNumber(item.qty);
+  const cash = observedNumber(item.cash_qty);
+  const scan = observedNumber(item.scan_qty);
+  const cups = qty != null ? qty : (cash == null && scan == null ? null : (cash || 0) + (scan || 0));
+  if (item.uncertain) return { state: 'unknown' };
+  if (cups != null) return { state: 'known', cups };
+  const marked = unread(item.qty) || unread(item.cash_qty) || unread(item.scan_qty) || unread(item.amount) || observedNumber(item.amount) != null;
+  return { state: marked ? 'unknown' : 'blank' };
+}
+
+/**
+ * Per-column cup counts for the books. Premium orange is also an Orange cup, so
+ * or_100 <= or. A row that could not be read leaves its column (and Total Cups)
+ * unknown; it is never written as 0. A blank printed row adds nothing.
+ */
+function cupCounts(record) {
+  const sums = {};
+  const unknown = new Set();
+  let tot = 0;
+  let totKnown = true;
+  let anyCups = false;
+  const money = { mangosteen_rev: { sum: 0, any: false, known: true }, bottle_rev: { sum: 0, any: false, known: true } };
+  const addMoney = (key, item) => {
+    const amount = observedNumber(item.amount);
+    money[key].any = true;
+    if (amount == null) money[key].known = false; else money[key].sum += amount;
+  };
+  for (const item of record.sales_items || []) {
+    if (!item || item.struck) continue;
+    const { code, reason } = classifyItem(item.item_raw);
+    const row = rowCups(item);
+    if (row.state === 'blank') continue;
+    if (reason === 'bottle') {
+      const size = /big|large|ใหญ่/i.test(item.item_raw) ? 'bb' : /small|เล็ก/i.test(item.item_raw) ? 'bs' : null;
+      if (row.state !== 'known' || !size) { unknown.add(size || 'bb'); unknown.add(size || 'bs'); } else sums[size] = (sums[size] || 0) + row.cups;
+      addMoney('bottle_rev', item);
+      continue;
+    }
+    const codes = code === 'or_100' ? ['or', 'or_100'] : code ? [code] : [];
+    if (row.state !== 'known') { codes.forEach(c => unknown.add(c)); totKnown = false; continue; }
+    anyCups = true;
+    tot += row.cups;
+    for (const c of codes) sums[c] = (sums[c] || 0) + row.cups;
+    if (code === 'mangosteen') addMoney('mangosteen_rev', item);
+  }
+  const counts = {};
+  for (const [c, n] of Object.entries(sums)) if (!unknown.has(c)) counts[c] = n;
+  const written = observedNumber(record.financials && record.financials.total_cups);
+  if (written != null) counts.tot = written;
+  else if (totKnown && anyCups) counts.tot = tot;
+  else if (anyCups) unknown.add('tot');
+  for (const [c, used] of Object.entries(USED)) if (counts[c] != null) counts[used] = counts[c];
+  for (const [key, m] of Object.entries(money)) if (m.any && m.known) counts[key] = Math.round(m.sum * 100) / 100;
+  return { counts, unknown: [...unknown] };
+}
+
 function salesRow(record, review, held) {
   const branch = record.branch && record.branch.state === 'observed' ? record.branch.value : null;
   const date = record.date && record.date.state === 'observed' ? record.date.value : null;
   const fin = record.financials || {};
-  const revenue = bookableNumber(fin.total_sales);
+  const ice = iceReconcile(record);
+  const revenue = ice.grossTotal;
   if (record.document_type === 'stock_report') return null;
   const why = [];
   if (!branch) why.push('branch was not read');
@@ -58,7 +123,7 @@ function salesRow(record, review, held) {
     return null;
   }
 
-  const cash = bookableNumber(fin.cash_sales);
+  const cash = ice.grossCash;
   const scan = bookableNumber(fin.scan_sales);
   const flagged = (review.checks || [])
     .filter(c => c.record_id === record.record_id && c.status === 'fail')
@@ -67,6 +132,8 @@ function salesRow(record, review, held) {
     const disagree = readingsDisagreeFlag(field);
     if (disagree) flagged.push(disagree);
   }
+  if (ice.code) flagged.push(`${ice.code} (booked gross ${ice.grossTotal}, written ${ice.total})`);
+  if (ice.cashCode) flagged.push(`${ice.cashCode} (booked cash ${ice.grossCash}, written ${ice.cash})`);
   const row = {
     branch, date, day: weekday(date), revenue,
     // A later photo of the same branch and day replaces this row; see safe_import_sales.js.
@@ -77,32 +144,11 @@ function salesRow(record, review, held) {
   // Empty when unknown. Never substitute revenue - cash.
   if (cash != null) row.cash = cash;
   if (scan != null) row.scan = scan;
-  const exp = observedNumber(fin.total_expense);
-  if (exp != null) row.exp = exp;
-
-  const cups = {};
-  let cupsUncertain = false;
-  for (const item of record.sales_items || []) {
-    if (item.struck) continue;
-    const code = menuCode(item.item_raw);
-    const q = observedNumber(item.qty);
-    if (!code) {
-      if (q != null || observedNumber(item.amount) != null) cupsUncertain = true;
-      continue;
-    }
-    if (item.uncertain || q == null) { cupsUncertain = true; continue; }
-    cups[code] = (cups[code] || 0) + q;
-  }
-  // Premium orange is a subset of orange in the books. Two separate rows do not
-  // say which one already includes the other, so the counts stay in the review.
-  if (cups.or && cups.or_100) cupsUncertain = true;
-  const tot = observedNumber(record.financials && record.financials.total_cups);
-  if (!cupsUncertain) {
-    for (const [code, value] of Object.entries(cups)) row[code] = value;
-    if (tot != null) row.tot = tot;
-  } else {
-    row.note += ' | some cup counts were uncertain and were not written';
-  }
+  if (ice.exp != null) row.exp = ice.exp;
+  if (ice.net != null) row.net = ice.net;
+  const { counts, unknown } = cupCounts(record);
+  Object.assign(row, counts);
+  if (unknown.length) row.note += ` | cup counts not read: ${unknown.join(', ')}`;
   return { month: monthTag(date), row };
 }
 
@@ -198,4 +244,4 @@ function buildChangePlan(review) {
   return { salesLists, expenseList, held };
 }
 
-module.exports = { buildChangePlan, menuCode, KEYWORDS };
+module.exports = { buildChangePlan, menuCode, cupCounts, KEYWORDS };

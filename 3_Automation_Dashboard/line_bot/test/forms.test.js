@@ -63,7 +63,17 @@ test('single fruits map onto cup columns and mixed drinks do not', () => {
   assert.equal(classifyItem('Guava').code, 'guava');
   assert.equal(classifyItem('Pineapple').code, 'pineapple');
   assert.equal(classifyItem('Apple').code, 'ap');
-  assert.equal(classifyItem('Volcano Orange').code, null);
+  assert.equal(classifyItem('Volcano Orange').code, 'or');
+  assert.equal(classifyItem('Volcano Watermelon [volcano_watermelon]').code, 'wm');
+  assert.equal(classifyItem('Water No ice').code, 'wm');
+  assert.equal(classifyItem('Volcano Water').code, 'wm');
+  assert.equal(classifyItem('Coconut water').code, 'co');
+  assert.equal(classifyItem('Water M Bottle').code, null);
+  assert.equal(classifyItem('Volcano Mango').code, 'mg');
+  assert.equal(classifyItem('Pear Cup [pear]').code, 'pear');
+  assert.equal(classifyItem('Pome (75)').code, 'pomegranate');
+  assert.equal(classifyItem('Grape Cup').code, null);
+  assert.equal(classifyItem('Lychee Blended [lychee] [litchi_lychee]').code, null);
   assert.equal(classifyItem('Mango Sticky Rice').code, null);
   assert.equal(classifyItem('Mangosteen').code, 'mangosteen');
   assert.equal(classifyItem('Mangosteen Blended').code, 'mangosteen');
@@ -71,8 +81,8 @@ test('single fruits map onto cup columns and mixed drinks do not', () => {
   assert.equal(classifyItem('Mangosteen Lychee Blended').code, 'mangosteen_lychee');
   assert.equal(classifyItem('Rambutan').code, 'rambutan');
   assert.equal(classifyItem('Rambutan Blended').code, 'rambutan');
-  assert.equal(classifyItem('Pomegranate').code, null);
-  assert.equal(classifyItem('Volcano Mangosteen').code, null);
+  assert.equal(classifyItem('Pomegranate').code, 'pomegranate');
+  assert.equal(classifyItem('Volcano Mangosteen').code, 'mangosteen');
 });
 
 test('the shop report keeps blank quantities and names every unmapped drink', () => {
@@ -120,7 +130,8 @@ test('B1 keeps the conflicting grand total, the guava price change, and ice', ()
   const summary = formatSummary(review, {}).text;
   assert.match(summary, /^B1 · 16 Oct 2026 · Total ฿3,089 \(Approve books this; also saw 3,090\)/);
   assert.match(summary, /Guava · 15 \(price 65→80\)/);
-  assert.match(summary, /Ice ฿120 is not booked as an expense/);
+  assert.match(summary, /Scan 1,125 · Ice 120/);
+  assert.doesNotMatch(summary, /not booked as an expense/);
   assert.match(summary, /Written in with no qty: Pomegranate/);
   assert.match(summary, /Crossed out by hand: Grape/);
   const plan = buildChangePlan(review);
@@ -178,8 +189,12 @@ test('B2 uses the bracket counts, does not treat the unread column as cups, and 
   assert.equal(row.revenue, 4058);
   assert.equal(row.cash, 2743);
   assert.equal(row.scan, 1315);
-  assert.equal(row.mangosteen, undefined);
-  assert.equal(row.or, undefined);
+  // Bracket counts are cups; the unread Total Qty column is not.
+  assert.equal(row.or, 8);
+  assert.equal(row.mangosteen, 2);
+  assert.equal(row.tot, 56);
+  assert.equal(row.exp, 60);
+  assert.equal(row.net, 2683);
   const imported = JSON.stringify(plan.salesLists);
   assert.equal(imported.includes('640'), false);
 });
@@ -273,9 +288,11 @@ test('a baht figure in the total column is not stored as a cup count', () => {
   const plan = buildChangePlan(review);
   const row = plan.salesLists[0].rows[0];
   assert.equal(row.revenue, 160);
-  assert.equal(row.or, undefined);
-  assert.equal(row.exp, undefined);
-  assert.match(formatSummary(review, {}).text, /Ice ฿20 is not booked as an expense/);
+  assert.equal(row.or, 2);
+  assert.equal(row.tot, 2);
+  assert.equal(row.exp, 20);
+  assert.equal(row.net, 140);
+  assert.match(formatSummary(review, {}).text, /Ice 20/);
 });
 
 test('a group list maps each id to a branch and a foreign group is ignored', async () => {
