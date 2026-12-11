@@ -1,5 +1,6 @@
 const { PROMPT_VERSION, resolveBranch } = require('./normalize');
 const { formTemplate } = require('./forms');
+const { minimaxRead, DEFAULT_OCR_MODEL } = require('./minimax_ocr');
 
 const RULES = `You transcribe a SomSaiJai (Thai juice shop) photo. Return ONLY JSON, no markdown.
 Rules:
@@ -194,9 +195,14 @@ function needsSecondReading(extraction) {
   return { needed: reasons.length > 0, reasons };
 }
 
+function isQuotaError(err) {
+  const status = Number(err && (err.status || err.statusCode || (err.error && err.error.status)));
+  return status === 429 || /RESOURCE_EXHAUSTED|TOO MANY REQUESTS/i.test(errorText(err));
+}
+
 const sleepMs = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-async function generateWithRetry({ gen, args, fallbackModel, sleep, random, maxAttempts, deadlineAt, clock }) {
+async function generateWithRetry({ gen, args, fallbackModel, sleep, random, maxAttempts, deadlineAt, clock, failFast }) {
   const primary = args.model;
   const fallback = fallbackModel && fallbackModel !== primary ? fallbackModel : null;
   const attempts = maxAttempts || MAX_ATTEMPTS;
@@ -218,6 +224,8 @@ async function generateWithRetry({ gen, args, fallbackModel, sleep, random, maxA
     } catch (err) {
       lastErr = err;
       if (!isRetryable(err) || attempt === attempts) throw err;
+      // With MiniMax standing by, a spent quota or a stuck call goes there at once, not after backoff.
+      if (failFast && (err.timeout || isQuotaError(err))) throw err;
       const pause = backoffMs(attempt, random);
       if (deadlineAt && now() + pause + 5000 > deadlineAt) throw err;
       await wait(pause);
@@ -227,23 +235,55 @@ async function generateWithRetry({ gen, args, fallbackModel, sleep, random, maxA
 }
 
 /**
+ * One reading: Gemini first. When Gemini is out of quota, times out, or stays unavailable,
+ * and a MiniMax key is set, the same prompt goes to MiniMax once. Returns the parsed JSON and
+ * who read it. Without a MiniMax key this is exactly the Gemini path.
+ */
+async function readOnce({ prompt, buf, mimeType, apiKey, model, fallbackModel, gen, mm, sleep, random, maxAttempts, deadlineAt, clock, skipGemini }) {
+  const now = clock || Date.now;
+  const viaMinimax = async () => {
+    const left = deadlineAt - now();
+    const json = await mm.read({ buf, mimeType, prompt, timeoutMs: Math.max(5000, Math.min(CALL_TIMEOUT_MS, left - 2000)) });
+    return { json, provider: `minimax:${mm.model}` };
+  };
+  if (mm && skipGemini) return viaMinimax();
+  try {
+    const json = await generateWithRetry({
+      gen,
+      args: { buf, mimeType, prompt, apiKey, model },
+      fallbackModel, sleep, random, maxAttempts, deadlineAt, clock: now, failFast: Boolean(mm),
+    });
+    return { json, provider: 'gemini' };
+  } catch (err) {
+    if (!mm || err.outOfTime || !isRetryable(err) || deadlineAt - now() < 7000) throw err;
+    console.error(`[ocr] Gemini failed (${errorText(err).slice(0, 80)}); reading with MiniMax ${mm.model}`);
+    try {
+      return await viaMinimax();
+    } catch (mmErr) {
+      err.message = `${err.message}; MiniMax also failed: ${mmErr.message || mmErr}`;
+      throw err;
+    }
+  }
+}
+
+/**
  * Read one photo. A consistent first reading is not sent to Gemini again.
  * 503 and 429 are retried with backoff. This does not write any books.
  */
-async function extractImage({ buf, mimeType, apiKey, model, fallbackModel, generate, sleep, random, maxAttempts, budgetMs, clock }) {
+async function extractImage({ buf, mimeType, apiKey, model, fallbackModel, generate, sleep, random, maxAttempts, budgetMs, clock, minimaxKey, minimaxModel, minimaxEffort, minimaxGenerate }) {
   const gen = generate || defaultGenerate;
   const now = clock || Date.now;
   const deadlineAt = now() + (budgetMs || READ_BUDGET_MS);
-  const first = await generateWithRetry({
-    gen,
-    args: { buf, mimeType, prompt: FULL_PROMPT, apiKey, model },
-    fallbackModel,
-    sleep,
-    random,
-    maxAttempts,
-    deadlineAt,
-    clock: now,
-  });
+  const mm = minimaxKey || minimaxGenerate ? {
+    model: minimaxModel || DEFAULT_OCR_MODEL,
+    read: async ({ timeoutMs, ...rest }) => {
+      const answer = await (minimaxGenerate || minimaxRead)({ ...rest, apiKey: minimaxKey, model: minimaxModel || DEFAULT_OCR_MODEL, effort: minimaxEffort, timeoutMs });
+      return parseModelJson(typeof answer === 'string' ? answer : answer.text);
+    },
+  } : null;
+  const common = { buf, mimeType, apiKey, model, fallbackModel, gen, mm, sleep, random, maxAttempts, deadlineAt, clock: now };
+  const firstRead = await readOnce({ ...common, prompt: FULL_PROMPT });
+  const first = firstRead.json;
   const decision = needsSecondReading(first);
   if (!decision.needed) {
     return {
@@ -253,22 +293,18 @@ async function extractImage({ buf, mimeType, apiKey, model, fallbackModel, gener
       secondSkipped: true,
       secondSkipReason: 'first reading is consistent',
       prompt_version: PROMPT_VERSION,
+      provider: firstRead.provider,
     };
   }
   let second = null;
   let secondError = null;
+  let secondProvider = null;
   try {
     if (deadlineAt - now() < 20000) throw new Error('no time left for a second reading');
-    second = await generateWithRetry({
-      gen,
-      args: { buf, mimeType, prompt: SECOND_PROMPT, apiKey, model },
-      fallbackModel,
-      sleep,
-      random,
-      maxAttempts,
-      deadlineAt,
-      clock: now,
-    });
+    // If Gemini just ran out, do not spend a second doomed Gemini call.
+    const secondRead = await readOnce({ ...common, prompt: SECOND_PROMPT, skipGemini: firstRead.provider !== 'gemini' });
+    second = secondRead.json;
+    secondProvider = secondRead.provider;
   } catch (err) {
     secondError = err.message || String(err);
   }
@@ -279,6 +315,8 @@ async function extractImage({ buf, mimeType, apiKey, model, fallbackModel, gener
     secondSkipped: false,
     secondReasons: decision.reasons,
     prompt_version: PROMPT_VERSION,
+    provider: firstRead.provider,
+    second_provider: secondProvider,
   };
 }
 
@@ -290,6 +328,7 @@ module.exports = {
   defaultGenerate,
   needsSecondReading,
   isRetryable,
+  isQuotaError,
   backoffMs,
   MAX_ATTEMPTS,
   CALL_TIMEOUT_MS,

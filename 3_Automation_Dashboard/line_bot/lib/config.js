@@ -15,6 +15,9 @@ function loadConfig(env = process.env) {
     geminiFallbackModel: env.GEMINI_MODEL_FALLBACK || 'gemini-3.8-flash',
     minimaxKey: env.MINIMAX_API_KEY || '',
     minimaxModel: env.MINIMAX_MODEL || 'MiniMax-M3',
+    // Photo reading backup. Own name so the Q&A model above cannot change how photos are read.
+    minimaxOcrModel: env.MINIMAX_OCR_MODEL || '',
+    minimaxOcrEffort: env.MINIMAX_OCR_EFFORT || '',
     allowDeploy: env.LINE_BOT_ALLOW_DEPLOY === '1',
     // Pushing the commit to main already starts the Vercel Git deploy.
     // The bot calls the deployments API only when this is exactly "1".
