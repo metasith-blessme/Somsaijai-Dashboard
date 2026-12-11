@@ -51,3 +51,23 @@ The two Revenue misses are sheets where staff took the ice off the Total, but on
 amount was misread (Pear 120 for 60; Guava 6 for 7 cups), so the items did not equal
 Total + ice and no ice flag fired. Revenue and Cash then book as written, as before.
 The daily cap is 20 requests per model: read at most 8 photos a day, and never in the evening.
+
+## MiniMax as the backup reader (11 Dec 2026)
+
+`books_eval.js --provider minimax --model MiniMax-M3.1-Flash --effort low` reads the same Nov26 photos through the same
+extractor, prompts and checks, using MiniMax instead of Gemini (`MINIMAX_API_KEY`). Same 9 photos as above
+(B1 2, 5, 8, 11, 20, 23, 29 Nov; B2 5 and 8 Nov).
+
+| Field | Gemini 3.5 flash | MiniMax-M3.1-Flash (low) |
+|---|---:|---:|
+| Revenue | 7/9 | 8/9 |
+| Cash | 7/9 | 7/9 |
+| Scan | 9/9 | 9/9 |
+| Expenses (ice) | 9/9 | 9/9 |
+| Cash-Exp | 7/9 | 7/9 |
+| Total Cups | 7/9 | 3/9 |
+| Cup cells | 97/99 | 80/99 (1 wrong, 18 not read) |
+
+About 84 s per photo (one or two calls of 27 to 92 s each); two photos ran out of the 200 s read budget during the
+second reading. MiniMax-M4 at low effort needed 88 s for a single call, over the 90 s call limit, so both M4 photos tried
+timed out and it was not scored. A photo MiniMax cannot finish is not guessed: the field stays empty and Approve holds it.

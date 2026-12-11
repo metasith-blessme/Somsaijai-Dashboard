@@ -119,6 +119,8 @@ After saving variables, redeploy once so the webhook can see them.
 | `MINIMAX_MODEL` | Optional. Default `MiniMax-M2`. |
 | `GEMINI_API_KEY` | The Gemini key already used for reading reports |
 | `GEMINI_MODEL` | Optional. Default `gemini-3.5-flash`. `GEMINI_OCR_MODEL` still works if `GEMINI_MODEL` is unset |
+| `MINIMAX_API_KEY` | Optional. Turns on Q&A, and is also the photo-reading backup: when Gemini returns 429/RESOURCE_EXHAUSTED, times out, or stays unavailable, the same prompt goes to MiniMax once. Each record keeps `ocr_provider` (`gemini` or `minimax:<model>`); the log line `[ocr] <id> read by ...` shows it too |
+| `MINIMAX_OCR_MODEL` / `MINIMAX_OCR_EFFORT` | Optional. Photo model (default `MiniMax-M3.1-Flash`) and thinking depth (default `low`). `MINIMAX_MODEL` is Q&A only |
 | `GEMINI_MODEL_FALLBACK` | Optional. Default `gemini-3.8-flash`, used after the first model returns 503 or 429 |
 | `SSJ_SUPABASE_URL` | `https://hxnccygzjpjlmwucmuid.supabase.co` |
 | `SSJ_SUPABASE_KEY` | The project's publishable key (`sb_publishable_…`). It cannot reach the table without the secret |

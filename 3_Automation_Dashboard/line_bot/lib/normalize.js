@@ -143,7 +143,7 @@ function readingHeader(obj) {
   };
 }
 
-function oneImage({ sourceId, sha256, contentType, extraction, second, secondError, secondSkipped, branch_hint, line_group_id }, now) {
+function oneImage({ sourceId, sha256, contentType, extraction, second, secondError, secondSkipped, provider, second_provider, branch_hint, line_group_id }, now) {
   const ext = extraction && typeof extraction === 'object' ? extraction : {};
   const sec = second && typeof second === 'object' ? second : null;
   const issues = [];
@@ -211,6 +211,8 @@ function oneImage({ sourceId, sha256, contentType, extraction, second, secondErr
     },
     form_template: template,
     orientation: ext.orientation || null,
+    ocr_provider: provider || null,
+    ocr_second_provider: second_provider || null,
     branch_hint: branch_hint || null,
     line_group_id: line_group_id || null,
     financials,
@@ -295,6 +297,8 @@ function buildReview({ batchId, images, now }) {
       form_template: page.form_template,
       orientation: page.orientation,
       image_quality: page.image_quality,
+      ocr_provider: page.ocr_provider,
+      ocr_second_provider: page.ocr_second_provider,
       branch_hint: page.branch_hint,
       line_group_id: page.line_group_id,
       financials: page.financials,

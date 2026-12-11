@@ -218,7 +218,11 @@ async function finishBatch(batchId, parts, ctx) {
         apiKey: config.geminiKey,
         model: config.geminiModel,
         fallbackModel: config.geminiFallbackModel,
+        minimaxKey: config.minimaxKey,
+        minimaxModel: config.minimaxOcrModel || undefined,
+        minimaxEffort: config.minimaxOcrEffort || undefined,
       });
+      console.log(`[ocr] ${part.messageId} read by ${reading.provider || 'gemini'}${reading.second_provider ? ` + ${reading.second_provider}` : ''}`);
     } catch (err) {
       failed += 1;
       reading = { extraction: null, second: null, secondError: err.message || String(err), secondSkipped: false };
@@ -231,6 +235,8 @@ async function finishBatch(batchId, parts, ctx) {
       second: reading.second,
       secondError: reading.secondError,
       secondSkipped: reading.secondSkipped === true,
+      provider: reading.provider || null,
+      second_provider: reading.second_provider || null,
       branch_hint: ctx.branchHint || null,
       line_group_id: ctx.lineGroupId || null,
     };

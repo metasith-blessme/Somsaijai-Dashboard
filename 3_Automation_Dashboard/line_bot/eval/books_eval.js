@@ -6,6 +6,7 @@
  *
  *   GEMINI_API_KEY=... node eval/books_eval.js --month Nov26 --days 2,5,8 --out nov.json --pause 4500
  *   node eval/books_eval.js --rescore nov.json --lib <other line_bot/lib>   # same readings, other code
+ *   --provider minimax --model MiniMax-M3.1-Flash [--effort low] reads with MiniMax (MINIMAX_API_KEY) instead of Gemini.
  *   --resume nov.json keeps photos already read; --concurrency 3 reads three at a time (each read is
  *   one or two slow calls, so three at a time stays far under the free tier's 15 requests a minute).
  *
@@ -29,8 +30,9 @@ const BRANCHES = String(args.branches || 'B1,B2,B3,B4').split(',');
 const DAYS = args.days ? new Set(String(args.days).split(',').map(Number)) : null;
 const PAUSE_MS = Number(args.pause || 4500);
 const CONCURRENCY = Number(args.concurrency || 1);
-const MODEL = args.model || 'gemini-3.5-flash';
-const FALLBACK = args.fallback || 'gemini-3.8-flash';
+const PROVIDER = args.provider || 'gemini';
+const MODEL = args.model || (PROVIDER === 'minimax' ? 'MiniMax-M3.1-Flash' : 'gemini-3.5-flash');
+const FALLBACK = PROVIDER === 'minimax' ? undefined : (args.fallback || 'gemini-3.8-flash');
 
 const { buildReview } = require(path.join(LIB, 'normalize'));
 const { applyChecks } = require(path.join(LIB, 'validate'));
@@ -119,8 +121,16 @@ function score(results) {
   if (args.rescore) {
     results = JSON.parse(fs.readFileSync(args.rescore, 'utf8')).results.map(r => (r.reading ? { ...r, booked: booked(r, r.reading) } : r));
   } else {
-    if (!process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY is not set');
-    const { extractImage } = require(path.join(LIB, 'extractor'));
+    const KEY_NAME = PROVIDER === 'minimax' ? 'MINIMAX_API_KEY' : 'GEMINI_API_KEY';
+    if (!process.env[KEY_NAME]) throw new Error(`${KEY_NAME} is not set`);
+    const { extractImage, parseModelJson } = require(path.join(LIB, 'extractor'));
+    // MiniMax goes through the same extractor, prompts, retries and checks; only the call differs.
+    const generate = PROVIDER === 'minimax' ? async a => {
+      const { minimaxRead } = require(path.join(LIB, 'minimax_ocr'));
+      const out = await minimaxRead({ ...a, effort: args.effort });
+      return parseModelJson(out.text);
+    } : undefined;
+
     const earlier = args.resume ? JSON.parse(fs.readFileSync(args.resume, 'utf8')).results.filter(r => r.reading) : [];
     const cases = dataset();
     const todo = cases.filter(c => !earlier.some(r => r.id === c.id));
@@ -129,12 +139,12 @@ function score(results) {
     await Promise.all(Array.from({ length: Math.min(CONCURRENCY, todo.length) }, async () => {
       while (next < todo.length) {
         const c = todo[next++];
-        let reading = null; let error = null;
+        let reading = null; let error = null; const t0 = Date.now();
         try {
-          const r = await extractImage({ buf: fs.readFileSync(c.file), mimeType: 'image/jpeg', apiKey: process.env.GEMINI_API_KEY, model: MODEL, fallbackModel: FALLBACK });
+          const r = await extractImage({ buf: fs.readFileSync(c.file), mimeType: 'image/jpeg', apiKey: process.env[KEY_NAME], model: MODEL, fallbackModel: FALLBACK, generate });
           reading = { extraction: r.extraction, second: r.second, secondError: r.secondError, secondSkipped: r.secondSkipped };
         } catch (err) { error = err.message || String(err); }
-        const out = { id: c.id, branch: c.branch, date: c.date, truth: c.truth, reading, error };
+        const out = { id: c.id, branch: c.branch, date: c.date, truth: c.truth, reading, error, seconds: +((Date.now() - t0) / 1000).toFixed(1) };
         if (reading) out.booked = booked(c, reading);
         fresh.push(out);
         process.stderr.write(`${c.id} ${error ? 'ERROR ' + error.slice(0, 80) : 'ok'}\n`);
@@ -145,7 +155,8 @@ function score(results) {
     const all = [...earlier.map(r => ({ ...r, booked: booked(r, r.reading) })), ...fresh];
     results = cases.map(c => all.find(r => r.id === c.id)).filter(Boolean);
   }
-  const summary = { lib: LIB, month: MONTH, ...score(results) };
+  const secs = results.map(r => r.seconds).filter(n => n != null);
+  const summary = { lib: LIB, month: MONTH, provider: PROVIDER, model: MODEL, effort: args.effort || null, avg_seconds_per_photo: secs.length ? +(secs.reduce((a, b) => a + b, 0) / secs.length).toFixed(1) : null, ...score(results) };
   if (args.out && !args.rescore) fs.writeFileSync(args.out, JSON.stringify({ summary, results }, null, 2));
   console.log(JSON.stringify(summary, null, 2));
 })().catch(err => { console.error(err); process.exit(1); });
