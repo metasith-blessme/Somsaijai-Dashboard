@@ -7058,8 +7058,171 @@
       "share_pct": 0.7
     }
   },
+  "Dec26": {
+    "total_rev": 4556,
+    "total_cogs": 0,
+    "fruit_summary": {},
+    "daily_cogs": [],
+    "fruit_performance": [
+      {
+        "name": "Orange",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Watermelon",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Mango",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Apple",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Coconut",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Young Coco",
+        "rev": 0,
+        "cost": null,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Guava",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Pineapple",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Pomegranate",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Pear",
+        "rev": 0,
+        "cost": 0,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Mangosteen",
+        "rev": 0,
+        "cost": null,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Mangosteen & Lychee",
+        "rev": 0,
+        "cost": null,
+        "cups": 0,
+        "roi": "N/A"
+      },
+      {
+        "name": "Rambutan",
+        "rev": 0,
+        "cost": null,
+        "cups": 0,
+        "roi": "N/A"
+      }
+    ],
+    "b1": {
+      "rev": 4556,
+      "rental": 0,
+      "opex": 0,
+      "daily_exp": 0,
+      "opex_list": [],
+      "cogs": 0,
+      "net": 4556,
+      "loss_carry_forward": 0,
+      "closing_loss": 0,
+      "loss_offset": 0,
+      "adjusted_net": 4556,
+      "share": 3189.2,
+      "ming_share": 1366.8000000000002,
+      "share_pct": 0.7
+    },
+    "b2": {
+      "rev": 0,
+      "rental": 0,
+      "opex": 0,
+      "daily_exp": 0,
+      "opex_list": [],
+      "cogs": 0,
+      "net": 0,
+      "loss_carry_forward": 0,
+      "closing_loss": 0,
+      "loss_offset": 0,
+      "adjusted_net": 0,
+      "share": 0,
+      "ming_share": 0,
+      "share_pct": 0.7
+    },
+    "b3": {
+      "rev": 0,
+      "rental": 0,
+      "opex": 0,
+      "daily_exp": 0,
+      "opex_list": [],
+      "cogs": 0,
+      "net": 0,
+      "loss_carry_forward": 0,
+      "closing_loss": 0,
+      "loss_offset": 0,
+      "adjusted_net": 0,
+      "share": 0,
+      "ming_share": 0,
+      "share_pct": 0.7
+    },
+    "b4": {
+      "rev": 0,
+      "rental": 0,
+      "opex": 0,
+      "daily_exp": 0,
+      "opex_list": [],
+      "cogs": 0,
+      "net": 0,
+      "loss_carry_forward": 79386.59962012272,
+      "closing_loss": 79386.59962012272,
+      "loss_offset": 0,
+      "adjusted_net": 0,
+      "share": 0,
+      "ming_share": 0,
+      "share_pct": 0.7
+    }
+  },
   "all": {
-    "total_rev": 4628075.92,
+    "total_rev": 4632631.92,
     "total_cogs": 1885486,
     "fruit_summary": {
       "Packaging": 283966,
@@ -10377,7 +10540,7 @@
       }
     ],
     "b1": {
-      "rev": 2587263.92,
+      "rev": 2591819.92,
       "opex": 480843.17,
       "rental": 451324,
       "daily_exp": 41643,
@@ -11365,14 +11528,14 @@
         }
       ],
       "cogs": 1064236.396691036,
-      "net": 549217.3533089642,
-      "share": 347567.93913456873,
-      "ming_share": 201649.41417439526,
+      "net": 553773.3533089642,
+      "share": 350757.13913456874,
+      "ming_share": 203016.21417439525,
       "loss_carry_forward": 0,
-      "adjusted_net": 549217.3533089642,
+      "adjusted_net": 553773.3533089642,
       "closing_loss": 0,
       "loss_offset": 12487.22201510481,
-      "share_pct": 0.6328422382150098
+      "share_pct": 0.6333947580516256
     },
     "b2": {
       "rev": 896498,
