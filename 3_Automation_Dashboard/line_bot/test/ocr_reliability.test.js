@@ -147,7 +147,7 @@ test('handwritten price changes and extra flavors are flagged for review', () =>
 
 test('arithmetic mismatches are marked, and Approve still books the written Total with the flags noted', () => {
   const extraction = clearExtraction({
-    sales: { cash_sales: money(100), scan_sales: money(20), total_sales: money(130), total_expense: money(10), net_sales: money(100) },
+    sales: { cash_sales: money(100), scan_sales: money(20), total_sales: money(130), total_expense: money(7), net_sales: money(100) },
     menu_rows: [
       { item_raw: 'Orange', amount_raw: '80', amount_value: 80, qty_state: 'missing' },
       { item_raw: 'Apple', amount_raw: '40', amount_value: 40, qty_state: 'missing' },

@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 const { observedNumber, bookableNumber } = require('./fields');
 const { buildChangePlan } = require('./adapter');
+const { iceReconcile } = require('./ice');
 const { classifyItem, handwritingFlags } = require('./forms');
 const { money, day, shortDay, less, heldWords } = require('./words');
 
@@ -138,6 +139,28 @@ function plainTotalCheck(record) {
   };
 }
 
+/** Ice flags first: what Approve books instead of the written figure, and why. */
+function iceFlags(ice) {
+  const flags = [];
+  if (ice.code === 'ICE_DEDUCTED_IN_TOTAL') {
+    flags.push(`ICE_DEDUCTED_IN_TOTAL: items add to ฿${money(ice.items)}, the Total ฿${money(ice.total)} has ice ฿${money(ice.exp)} taken off. Approve books gross ฿${money(ice.grossTotal)}`);
+  }
+  if (ice.code === 'ICE_DOUBLE_ADDED') {
+    flags.push(`ICE_DOUBLE_ADDED: the Total ฿${money(ice.total)} adds ice ฿${money(ice.exp)} on top of items ฿${money(ice.items)}. Approve books gross ฿${money(ice.grossTotal)}`);
+  }
+  if (ice.cashCode === 'CASH_AFTER_ICE') flags.push(`Cash ฿${money(ice.cash)} was written after ice. Approve books cash ฿${money(ice.grossCash)} (+ ice ฿${money(ice.exp)})`);
+  if (ice.cashCode === 'CASH_ICE_ADDED') flags.push(`Cash ฿${money(ice.cash)} has ice ฿${money(ice.exp)} added. Approve books cash ฿${money(ice.grossCash)}`);
+  return flags;
+}
+
+/** Gross cash + Scan against the gross Total, when the sheet balances before ice. */
+function grossCheck(record, ice) {
+  if (!ice.balanced) return null;
+  const sum = `${money(ice.grossTotal)} ✓`;
+  if (ice.cashCode || ice.code) return { line: `Total check before ice: Cash ${money(ice.grossCash)} + Scan ${money(ice.scan)} = ${sum}`, flag: null };
+  return { line: `Total check: ${netCashForm(record) ? 'Net cash' : 'Cash'} + Scan = ${sum}`, flag: null };
+}
+
 function mismatchFlags(review, record) {
   const flags = [];
   for (const check of review.checks || []) {
@@ -218,15 +241,17 @@ function salesSection(review, record, held) {
   const fin = record.financials || {};
   const branch = record.branch && record.branch.state === 'observed' && record.branch.value ? record.branch.value : 'Branch?';
   const total = amountText(fin.total_sales);
-  const bookedTotal = bookableNumber(fin.total_sales);
-  const head = `${branch} · ${day(record.date && record.date.value)} · Total ${total ? `฿${total}` : 'unclear'}`;
+  const ice = iceReconcile(record);
+  const bookedTotal = ice.grossTotal;
+  const gross = ice.code ? ` · books ฿${money(ice.grossTotal)} gross` : '';
+  const head = `${branch} · ${day(record.date && record.date.value)} · Total ${total ? `฿${total}` : 'unclear'}${gross}`;
   const items = itemsLine(review, record);
-  const check = totalCheck(record);
-  const flags = check.flag ? [check.flag] : [];
-  if (items.flag) flags.push(items.flag);
+  const check = grossCheck(record, ice) || totalCheck(record);
+  const itemsFlag = ice.code ? null : items.flag;
+  const flags = iceFlags(ice);
+  if (check.flag) flags.push(check.flag);
+  if (itemsFlag) flags.push(itemsFlag);
   flags.push(...mismatchFlags(review, record), ...handwritingLines(record), ...issueFlags(record));
-  const iceField = record.other && record.other.ice;
-  if (num(iceField) != null) flags.push(`Ice ฿${money(num(iceField))} is not booked as an expense`);
   const ambiguousMoney = [fin.total_sales, fin.cash_sales, fin.scan_sales].some(f => f && f.state === 'ambiguous' && bookableNumber(f) != null);
   const entry = held.find(h => h.source_id === record.record_id);
   const notBooked = entry ? heldWords(entry.reasons, record) : [];
@@ -235,7 +260,8 @@ function salesSection(review, record, held) {
     lines: [head, ...itemLines(record), ...(items.line ? [items.line] : []), ...closingLines(record), ...(check.line ? [check.line] : [])],
     flags,
     notBooked: entry ? notBooked : null,
-    checkFirst: Boolean(check.flag || items.flag || mismatchFlags(review, record).length || ambiguousMoney),
+    grossAdjusted: Boolean(ice.code || ice.cashCode),
+    checkFirst: Boolean(ice.code || ice.cashCode || check.flag || itemsFlag || mismatchFlags(review, record).length || ambiguousMoney),
   };
 }
 
@@ -243,7 +269,8 @@ function actionText(sections, booked, expenses) {
   if (booked.length) {
     const parts = booked.map(s => `${s.branch} ${shortDay(s.date)} ฿${money(s.total)}`);
     if (expenses.length) parts.push(`${expenses.length} expense${expenses.length > 1 ? 's' : ''}`);
-    const lead = booked.some(s => s.checkFirst) ? 'Check the ⚠ lines. Approve books the written Total' : 'Approve books';
+    const what = booked.some(s => s.grossAdjusted) ? 'gross before ice' : 'the written Total';
+    const lead = booked.some(s => s.checkFirst) ? `Check the ⚠ lines. Approve books ${what}` : 'Approve books';
     let text = `${lead} ${parts.join(' and ')}. Reject asks staff to resend.`;
     if (text.length > 160) text = `${lead} ${booked.length} days. Reject asks staff to resend.`;
     return text;
