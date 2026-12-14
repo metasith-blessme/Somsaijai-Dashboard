@@ -7059,30 +7059,30 @@
     }
   },
   "Dec26": {
-    "total_rev": 17277,
+    "total_rev": 18480,
     "total_cogs": 0,
     "fruit_summary": {},
     "daily_cogs": [],
     "fruit_performance": [
       {
         "name": "Orange",
-        "rev": 1260,
+        "rev": 1620,
         "cost": 0,
-        "cups": 21,
+        "cups": 27,
         "roi": "N/A"
       },
       {
         "name": "Watermelon",
-        "rev": 2700,
+        "rev": 3100,
         "cost": 0,
-        "cups": 54,
+        "cups": 62,
         "roi": "N/A"
       },
       {
         "name": "Mango",
-        "rev": 720,
+        "rev": 810,
         "cost": 0,
-        "cups": 8,
+        "cups": 9,
         "roi": "N/A"
       },
       {
@@ -7108,9 +7108,9 @@
       },
       {
         "name": "Guava",
-        "rev": 1620,
+        "rev": 1740,
         "cost": 0,
-        "cups": 27,
+        "cups": 29,
         "roi": "N/A"
       },
       {
@@ -7122,9 +7122,9 @@
       },
       {
         "name": "Pomegranate",
-        "rev": 2100,
+        "rev": 2250,
         "cost": 0,
-        "cups": 14,
+        "cups": 15,
         "roi": "N/A"
       },
       {
@@ -7205,16 +7205,16 @@
       "share_pct": 0.7
     },
     "b4": {
-      "rev": 4708,
+      "rev": 5911,
       "rental": 0,
       "opex": 0,
-      "daily_exp": 120,
+      "daily_exp": 180,
       "opex_list": [],
       "cogs": 0,
-      "net": 4588,
+      "net": 5731,
       "loss_carry_forward": 79386.59962012272,
-      "closing_loss": 74798.59962012272,
-      "loss_offset": 4588,
+      "closing_loss": 73655.59962012272,
+      "loss_offset": 5731,
       "adjusted_net": 0,
       "share": 0,
       "ming_share": 0,
@@ -7222,7 +7222,7 @@
     }
   },
   "all": {
-    "total_rev": 4645352.92,
+    "total_rev": 4646555.92,
     "total_cogs": 1885486,
     "fruit_summary": {
       "Packaging": 283966,
@@ -10449,23 +10449,23 @@
     "fruit_performance": [
       {
         "name": "Orange",
-        "rev": 1248700,
+        "rev": 1249060,
         "cost": 499052,
-        "cups": 20198,
-        "roi": "150.2%"
+        "cups": 20204,
+        "roi": "150.3%"
       },
       {
         "name": "Watermelon",
-        "rev": 1073475,
+        "rev": 1073875,
         "cost": 367958,
-        "cups": 21264,
-        "roi": "191.7%"
+        "cups": 21272,
+        "roi": "191.8%"
       },
       {
         "name": "Mango",
-        "rev": 261810,
+        "rev": 261900,
         "cost": 162436,
-        "cups": 2909,
+        "cups": 2910,
         "roi": "61.2%"
       },
       {
@@ -10491,10 +10491,10 @@
       },
       {
         "name": "Guava",
-        "rev": 149760,
+        "rev": 149880,
         "cost": 91275,
-        "cups": 2496,
-        "roi": "64.1%"
+        "cups": 2498,
+        "roi": "64.2%"
       },
       {
         "name": "Pineapple",
@@ -10505,10 +10505,10 @@
       },
       {
         "name": "Pomegranate",
-        "rev": 146850,
+        "rev": 147000,
         "cost": 33920,
-        "cups": 979,
-        "roi": "332.9%"
+        "cups": 980,
+        "roi": "333.4%"
       },
       {
         "name": "Pear",
@@ -12328,10 +12328,10 @@
       "share_pct": 0.7
     },
     "b4": {
-      "rev": 158163,
+      "rev": 159366,
       "opex": 92694.6,
       "rental": 92885.67,
-      "daily_exp": 2940,
+      "daily_exp": 3000,
       "opex_list": [
         {
           "date": "01/09/2026",
@@ -12497,13 +12497,13 @@
         }
       ],
       "cogs": 44441.32962012272,
-      "net": -74798.59962012272,
+      "net": -73655.59962012272,
       "share": 0,
       "ming_share": 0,
-      "loss_carry_forward": 74798.59962012272,
+      "loss_carry_forward": 73655.59962012272,
       "adjusted_net": 0,
-      "closing_loss": 74798.59962012272,
-      "loss_offset": 4588,
+      "closing_loss": 73655.59962012272,
+      "loss_offset": 5731,
       "share_pct": 0.7
     }
   }
