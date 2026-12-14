@@ -378,6 +378,51 @@
     },
     {
       "branch": "B1",
+      "date": "2026-11-10",
+      "item": "Cup (95)",
+      "qty": 37,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:644400596258390051"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-11-10",
+      "item": "Cup (98)",
+      "qty": 23,
+      "unit": "pcs",
+      "delivered": 50,
+      "source": "line:photo:644400596258390051"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-11-10",
+      "item": "Lid (95)",
+      "qty": 50,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:644400596258390051"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-11-10",
+      "item": "Lid (98)",
+      "qty": 20,
+      "unit": "pcs",
+      "delivered": 50,
+      "source": "line:photo:644400596258390051"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-11-10",
+      "item": "Straw - Small",
+      "qty": 0.5,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:644400596258390051"
+    },
+    {
+      "branch": "B1",
       "date": "2026-11-28",
       "item": "Apple",
       "qty": 10,
@@ -609,6 +654,105 @@
       "unit": "whole",
       "delivered": null,
       "source": "line:photo:643681545936699427"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-12-09",
+      "item": "Apple",
+      "qty": 1,
+      "unit": "whole",
+      "delivered": null,
+      "source": "line:photo:644253913327337729"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-12-09",
+      "item": "Coconut meat",
+      "qty": 0.5,
+      "unit": "pack",
+      "delivered": null,
+      "source": "line:photo:644253913327337729"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-12-09",
+      "item": "Coconut water (1 liter)",
+      "qty": 0.5,
+      "unit": "bottle",
+      "delivered": null,
+      "source": "line:photo:644253913327337729"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-12-09",
+      "item": "Mango",
+      "qty": 1.5,
+      "unit": "Kg Bt",
+      "delivered": null,
+      "source": "line:photo:644253913327337729"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-12-09",
+      "item": "Pomegranate",
+      "qty": 6,
+      "unit": "whole",
+      "delivered": null,
+      "source": "line:photo:644253913327337729"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-12-09",
+      "item": "Watermelon",
+      "qty": 2,
+      "unit": "whole",
+      "delivered": null,
+      "source": "line:photo:644253913327337729"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-12-10",
+      "item": "Apple",
+      "qty": 1,
+      "unit": "whole",
+      "delivered": null,
+      "source": "line:photo:644400595520192649"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-12-10",
+      "item": "Guava",
+      "qty": 1,
+      "unit": "kg",
+      "delivered": null,
+      "source": "line:photo:644400595520192649"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-12-10",
+      "item": "Mango",
+      "qty": 1,
+      "unit": "Kg Bb",
+      "delivered": null,
+      "source": "line:photo:644400595520192649"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-12-10",
+      "item": "Pomegranate",
+      "qty": 6,
+      "unit": "whole",
+      "delivered": null,
+      "source": "line:photo:644400595520192649"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-12-10",
+      "item": "Watermelon",
+      "qty": 1,
+      "unit": "whole",
+      "delivered": null,
+      "source": "line:photo:644400595520192649"
     },
     {
       "branch": "B2",
@@ -2688,6 +2832,213 @@
       "unit": "whole",
       "delivered": null,
       "source": "line:photo:643676456953839719"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-09",
+      "item": "Apple",
+      "qty": 7,
+      "unit": "whole",
+      "delivered": null,
+      "source": "line:photo:644400611676651623"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-09",
+      "item": "Cup (95)",
+      "qty": 26,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:644400613455036621"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-09",
+      "item": "Cup (98)",
+      "qty": 60,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:644400613455036621"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-09",
+      "item": "Grapes",
+      "qty": 6,
+      "unit": "kg",
+      "delivered": null,
+      "source": "line:photo:644400611676651623"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-09",
+      "item": "Guava",
+      "qty": 4.5,
+      "unit": "kg",
+      "delivered": null,
+      "source": "line:photo:644400611676651623"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-09",
+      "item": "Lid (95)",
+      "qty": 21,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:644400613455036621"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-09",
+      "item": "Lid (98)",
+      "qty": 72,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:644400613455036621"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-09",
+      "item": "Mango",
+      "qty": 1,
+      "unit": "kg",
+      "delivered": null,
+      "source": "line:photo:644400611676651623"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-09",
+      "item": "Orange",
+      "qty": 0.5,
+      "unit": "basket",
+      "delivered": null,
+      "source": "line:photo:644400611676651623"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-09",
+      "item": "Pomegranate",
+      "qty": 12,
+      "unit": "whole",
+      "delivered": null,
+      "source": "line:photo:644400611676651623"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-09",
+      "item": "Watermelon",
+      "qty": 1.5,
+      "unit": "whole",
+      "delivered": null,
+      "source": "line:photo:644400611676651623"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-10",
+      "item": "Apple",
+      "qty": 8,
+      "unit": "whole",
+      "delivered": null,
+      "source": "line:photo:644400616021950499"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-10",
+      "item": "Cup (95)",
+      "qty": 24,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:644400615149535403"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-10",
+      "item": "Cup (98)",
+      "qty": 38,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:644400615149535403"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-10",
+      "item": "Guava",
+      "qty": 2.5,
+      "unit": "kg",
+      "delivered": null,
+      "source": "line:photo:644400616021950499"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-10",
+      "item": "Lid (95)",
+      "qty": 19,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:644400615149535403"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-10",
+      "item": "Lid (98)",
+      "qty": 50,
+      "unit": "pcs",
+      "delivered": null,
+      "source": "line:photo:644400615149535403"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-10",
+      "item": "Mango",
+      "qty": 1,
+      "unit": "kg",
+      "delivered": null,
+      "source": "line:photo:644400616021950499"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-10",
+      "item": "Mangosteen",
+      "qty": 0.5,
+      "unit": "kg",
+      "delivered": null,
+      "source": "line:photo:644400616021950499"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-10",
+      "item": "Orange",
+      "qty": 0.5,
+      "unit": "basket",
+      "delivered": null,
+      "source": "line:photo:644400616021950499"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-10",
+      "item": "Pear",
+      "qty": 9,
+      "unit": "kg",
+      "delivered": null,
+      "source": "line:photo:644400616021950499"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-10",
+      "item": "Pomegranate",
+      "qty": 9,
+      "unit": "whole",
+      "delivered": null,
+      "source": "line:photo:644400616021950499"
+    },
+    {
+      "branch": "B4",
+      "date": "2026-12-10",
+      "item": "Watermelon",
+      "qty": 0.5,
+      "unit": "whole",
+      "delivered": null,
+      "source": "line:photo:644400616021950499"
     }
   ]
 }
