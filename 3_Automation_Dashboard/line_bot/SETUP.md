@@ -232,3 +232,28 @@ announce: Closed on 25 Dec. See you on the 26th.
 The bot answers with a free reply: who it will go to, the LINE messages left this month, the exact text, and **Send to N staff** and **Cancel** buttons. Nothing is pushed until Send is tapped. Send works once per announcement (a second tap, by either approver, is told it was already sent) and the preview expires after 30 minutes. The result comes back as "Sent to N of M staff", with any failures. Anyone else typing `announce:` is treated as normal text.
 
 Staff are everyone in the sender log (the same list as `senders`: anyone who has messaged the bot 1:1), minus approvers. Each recipient costs one push from the monthly quota, so the preview shows the quota left and refuses to offer Send when it is not enough. Up to 1,000 characters and 100 staff per announcement.
+
+## 12. How an approval reaches the books, and `retry imports`
+
+Each approval reads the four workbooks and `stock_ledger.json` from the current head of `main`, imports the day, regenerates the dashboard files, and commits them with that head as the parent. The ref update is never forced. If another approval landed first, GitHub refuses the update ("not a fast forward") and the bot starts again from the new head: up to 5 attempts, waiting about 0.5, 1, 2 and 4 seconds between them. A stock approval does the same with the ledger. Before saying "Booked", the bot reads `data.json` back from its own commit and checks every approved row is in it.
+
+Re-importing is safe. The importer replaces a day that was booked from LINE and adds nothing new, and a commit whose files did not change is skipped.
+
+The bot never writes a month that is closed. `BOOKS_CLOSED_THROUGH` (`YYYY-MM`, default `2026-11`) is the last closed month. A card for that month or earlier is held. After Gemini closes December, set it to `2026-12` (or change the default in `lib/config.js`).
+
+If an approved day still did not reach the books (GitHub was down, or all 5 attempts lost), Parn or Ming types this in a private chat with the bot:
+
+```
+retry imports
+```
+
+The bot lists every approved day missing from `data.json` on `main`, with its revenue and who approved it, plus **Book N** and **Cancel** buttons. Nothing is booked until Book is tapped. A day is listed only when:
+
+- an approver approved it, and the approval still matches the reading and the photos;
+- it is the newest card for that branch and day (an older card for a re-sent sheet is skipped);
+- its month is open;
+- `data.json` on `main` has no row for it with the approved revenue and cash.
+
+The list comes from the books, not from a failure flag, so it also finds a day that was booked and later overwritten. Book imports every listed day in one commit ("Re-import approved LINE batches") and marks those cards booked. If the list changed after the preview, nothing is booked and the bot asks you to send `retry imports` again. Running it twice books nothing the second time.
+
+Retry is on demand, not on a timer, so an approver always sees the list before anything is written.

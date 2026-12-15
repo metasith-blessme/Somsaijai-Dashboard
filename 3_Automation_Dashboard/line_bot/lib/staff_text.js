@@ -108,6 +108,7 @@ function helpText(owner) {
       'stock · show stock lists waiting for you',
       'senders · who messaged the bot',
       'announce: text · message all staff (preview first, then tap Send)',
+      'retry imports · book approved days missing from the dashboard (preview first)',
       'id · this chat id',
       'order · draft supplier orders (sent in Thai)',
       'cost B1 Nov 12000 rent · add a month-end cost (Parn only)',

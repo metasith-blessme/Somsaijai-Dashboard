@@ -18,6 +18,9 @@ const { formatSummary, parsePostback } = require('./summary');
 const { alreadyText, shortDay } = require('./words');
 const { makeApproval, approvalMatchesReview } = require('./approval');
 const { publishApprovedBatch, publishStock, publishCosts } = require('./publish');
+const retry = require('./retry_imports');
+
+const { dayKey } = retry;
 const costs = require('./costs');
 const announce = require('./announce');
 const stock = require('./stock');
@@ -315,10 +318,6 @@ function salesDays(review) {
     }));
 }
 
-function dayKey(d) {
-  return `sales:day:${d.branch}:${d.date.replace(/\//g, '-')}`;
-}
-
 /** The batch that already carries exactly these sales photos, if every one matches. */
 async function sameSheetsAs(store, days) {
   if (!days.length) return null;
@@ -540,6 +539,11 @@ async function onPostback(event, ctx) {
     await answer({ ...ctx, pushTo: source.userId }, event.replyToken, decided.text);
     return { announce: decided.outcome };
   }
+  if (action === 'retry_imports' || action === 'retry_cancel') {
+    const outcome = await onRetryTap(action, batch, by, ctx);
+    await answer({ ...ctx, pushTo: source.userId }, event.replyToken, outcome.text);
+    return { retry: outcome.status };
+  }
   if (action === 'stock_approve' || action === 'stock_reject') {
     const decision = action === 'stock_approve' ? 'approve' : 'reject';
     const claim = await claimDecision(ctx.store, `stock:${batch}`, decision, by, ctx.now);
@@ -638,6 +642,22 @@ async function onPostback(event, ctx) {
   return { status: result.status, step: result.step || null };
 }
 
+/**
+ * Book or cancel the "retry imports" list. The list is worked out again; a tap on
+ * an out-of-date list books nothing. Re-running is safe: booked days drop off the
+ * list, and the importer replaces a LINE day instead of adding a second row.
+ */
+async function onRetryTap(action, id, by, ctx) {
+  if (action === 'retry_cancel') return { status: 'cancelled', text: 'Cancelled. Nothing booked.' };
+  const items = await retry.findUnbooked({ store: ctx.store, config: ctx.config, books: await ctx.deps.readBooks() });
+  if (!items.length) return { status: 'none', text: 'Every approved day is in the books. Nothing to retry.' };
+  if (retry.listId(items) !== id) {
+    return { status: 'changed', text: 'The list changed since that preview. Nothing booked. Send "retry imports" again.' };
+  }
+  const text = await retry.bookUnbooked({ items, store: ctx.store, config: ctx.config, deps: ctx.deps, by, now: ctx.now });
+  return { status: 'booked', text };
+}
+
 async function onText(event, ctx) {
   const text = event.message && event.message.text;
   const source = event.source || {};
@@ -674,6 +694,15 @@ async function onText(event, ctx) {
     const preview = await announce.previewAnnouncement({ text: announcement, by, ctx });
     await ctx.line.reply(event.replyToken, preview.messages);
     return { announce: 'preview', id: preview.id || null, recipients: preview.recipients || 0 };
+  }
+  if (retry.isRetryCommand(text) && isApprover(source.userId, ctx.config) && source.type === 'user') {
+    if (!ctx.deps || typeof ctx.deps.readBooks !== 'function') {
+      await reply(ctx.line, event.replyToken, 'Retry is not available here (no GitHub access).');
+      return { retry: 'unavailable' };
+    }
+    const items = await retry.findUnbooked({ store: ctx.store, config: ctx.config, books: await ctx.deps.readBooks() });
+    await ctx.line.reply(event.replyToken, retry.previewMessages(items, 'Nothing is booked until you tap Book.'));
+    return { retry: 'preview', days: items.length };
   }
   if (costs.isCostCommand(text) && source.type === 'user' && source.userId && source.userId === ctx.config.ownerUserId) {
     return onCost(event, ctx);
