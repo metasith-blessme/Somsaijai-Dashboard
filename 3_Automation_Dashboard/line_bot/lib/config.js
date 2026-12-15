@@ -30,6 +30,8 @@ function loadConfig(env = process.env) {
     vercelProjectId: env.VERCEL_PROJECT_ID || '',
     publicUrl: (env.LINE_BOT_PUBLIC_URL || 'https://somsaijailive.vercel.app').replace(/\/$/, ''),
     dashboardDir: env.SOMSAIJAI_DASHBOARD_DIR || path.join(__dirname, '..', '..'),
+    // Last month Gemini has closed and locked (YYYY-MM). The bot never writes it or earlier.
+    closedThrough: /^\d{4}-\d{2}$/.test(env.BOOKS_CLOSED_THROUGH || '') ? env.BOOKS_CLOSED_THROUGH : '2026-11',
   };
 }
 

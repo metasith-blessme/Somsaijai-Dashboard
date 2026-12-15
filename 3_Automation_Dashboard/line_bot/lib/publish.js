@@ -65,6 +65,155 @@ async function runStep(step, fn) {
 }
 
 /**
+ * GitHub refuses a ref update whose commit does not descend from the current head.
+ * That is the signal another import landed first; nothing was written.
+ */
+function isRefConflict(err) {
+  if (!err) return false;
+  if (err.code === 'ref_conflict') return true;
+  return (err.status === 422 || err.status === 409) && /not a fast.?forward|cannot be updated|update failed/i.test(err.message || '');
+}
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+/**
+ * Run one read-apply-commit attempt; on a ref conflict, start over from a fresh
+ * head with exponential backoff. Other errors end at once.
+ */
+async function withRefRetry(attempt, { attempts = 5, baseDelayMs = 500, wait = sleep } = {}) {
+  for (let n = 1; ; n++) {
+    try {
+      return await attempt(n);
+    } catch (err) {
+      if (!isRefConflict(err)) throw err;
+      if (n >= attempts) {
+        err.message = `${err.message} (gave up after ${n} attempts)`;
+        throw err;
+      }
+      await wait(baseDelayMs * 2 ** (n - 1) + Math.floor(Math.random() * baseDelayMs));
+    }
+  }
+}
+
+function retryOptions(config, deps) {
+  return {
+    attempts: (config && config.importAttempts) || 5,
+    baseDelayMs: config && config.importRetryDelayMs != null ? config.importRetryDelayMs : 500,
+    wait: (deps && deps.sleep) || sleep,
+  };
+}
+
+/** DD/MM/YYYY to "YYYY-MM", which sorts as text. */
+function monthOf(date) {
+  const [, m, y] = String(date).split('/');
+  return `${y}-${m}`;
+}
+
+/**
+ * Months Gemini has closed are never written by the bot, whatever an old card says.
+ * config.closedThrough is "YYYY-MM"; rows on or before it move to held.
+ */
+function lockClosedMonths(plan, closedThrough) {
+  if (!closedThrough) return plan;
+  const held = [...plan.held];
+  const salesLists = [];
+  for (const list of plan.salesLists) {
+    const open = [];
+    for (const row of list.rows) {
+      if (monthOf(row.date) <= closedThrough) held.push({ branch: row.branch, date: row.date, reasons: [`the books are closed through ${closedThrough}`] });
+      else open.push(row);
+    }
+    if (open.length) salesLists.push({ ...list, rows: open });
+  }
+  return { ...plan, salesLists, held };
+}
+
+function expectationsOf(plan) {
+  const out = [];
+  for (const list of plan.salesLists) {
+    for (const row of list.rows) out.push({ branch: row.branch, month: list.month, date: row.date, revenue: row.revenue, cash: row.cash });
+  }
+  return out;
+}
+
+function deployBlocked(config) {
+  if (!config || !config.allowDeploy) return 'LINE_BOT_ALLOW_DEPLOY is not 1';
+  if (!config.githubToken || !config.githubRepo) return 'GITHUB_TOKEN or GITHUB_REPO is not set';
+  return null;
+}
+
+/**
+ * Import a plan's rows into the workbooks and commit them on top of the head the
+ * workbooks were read from. A conflict re-reads and re-applies; the importer skips
+ * or replaces a day it already has, so a re-apply never duplicates a row. The
+ * commit is then read back from GitHub before anything is called booked.
+ */
+async function importPlan({ plan, label, config, deps, liveReadback = true }) {
+  const blocked = deployBlocked(config);
+  if (blocked) {
+    const result = { status: 'approved_not_deployed', reason: blocked, plan, deployed: false };
+    result.message = resultMessage(result);
+    return result;
+  }
+  const expectations = expectationsOf(plan);
+  try {
+    let tries = 0;
+    const { salesReceipts, expenseReceipt, commit } = await withRefRetry(async n => {
+      tries = n;
+      const work = await runStep('prepare', () => deps.prepareWorkdir());
+      const receipts = [];
+      for (const list of plan.salesLists) receipts.push(await runStep('import_sales', () => deps.importSales(work, list)));
+      let expense = null;
+      if (plan.expenseList) expense = await runStep('import_expenses', () => deps.importExpenses(work, plan.expenseList));
+      await runStep('regenerate', () => deps.regenerate(work));
+      const made = await runStep('commit', () => deps.commit(work, label));
+      return { salesReceipts: receipts, expenseReceipt: expense, commit: made };
+    }, retryOptions(config, deps));
+    if (deps.verifyCommit && expectations.length) {
+      const check = await runStep('verify', () => deps.verifyCommit(commit, expectations));
+      if (!check.ok) {
+        const err = new Error(`commit ${String(commit.sha).slice(0, 7)} is missing ${check.missing.length} row(s)`);
+        err.step = 'verify';
+        throw err;
+      }
+    }
+    const deployment = await runStep('deploy', () => deps.deploy(commit));
+    const base = {
+      plan, salesReceipts, expenseReceipt, commit, deployment, attempts: tries,
+      deployed: true,
+      url: (config.publicUrl || 'https://somsaijailive.vercel.app'),
+    };
+    let readback;
+    if (!liveReadback) readback = { ok: true, skipped: 'checked in the commit' };
+    else {
+      try {
+        readback = await deps.readback(expectations);
+      } catch (err) {
+        const reason = stepReason(err);
+        console.error(`[publish] readback: ${reason}`);
+        const failed = { ...base, status: 'deployed_readback_failed', step: 'readback', reason };
+        failed.message = resultMessage(failed);
+        return failed;
+      }
+    }
+    const published = { ...base, status: readback.ok ? 'published' : 'deployed_readback_failed', readback };
+    if (!readback.ok) {
+      published.step = 'readback';
+      published.reason = readback.error || 'live numbers did not match';
+    }
+    published.message = resultMessage(published);
+    return published;
+  } catch (err) {
+    const step = err.step || 'publish';
+    const reason = stepReason(err);
+    console.error(`[publish] ${step}: ${reason}`);
+    const failed = { status: 'error', step, reason, plan, deployed: false };
+    failed.message = resultMessage(failed);
+    return failed;
+  }
+}
+
+/**
  * Approved stock rows go into stock_ledger.json on main. Pushing main starts
  * the Vercel deploy. The same rows merged twice give the same file.
  */
@@ -89,10 +238,12 @@ async function publishCosts({ rows, config, deps }) {
   if (!config || !config.allowDeploy) return { status: 'approved_not_deployed', reason: 'LINE_BOT_ALLOW_DEPLOY is not 1' };
   if (!config.githubToken || !config.githubRepo) return { status: 'approved_not_deployed', reason: 'GITHUB_TOKEN or GITHUB_REPO is not set' };
   try {
-    const work = await runStep('prepare', () => deps.prepareWorkdir());
-    await runStep('import_expenses', () => deps.importExpenses(work, { batch_id: `cost-${rows[0].idx}`, rows }));
-    await runStep('regenerate', () => deps.regenerate(work));
-    const commit = await runStep('commit', () => deps.commit(work, `cost ${rows.map(r => r.idx).join(' ')}`));
+    const commit = await withRefRetry(async () => {
+      const work = await runStep('prepare', () => deps.prepareWorkdir());
+      await runStep('import_expenses', () => deps.importExpenses(work, { batch_id: `cost-${rows[0].idx}`, rows }));
+      await runStep('regenerate', () => deps.regenerate(work));
+      return runStep('commit', () => deps.commit(work, `cost ${rows.map(r => r.idx).join(' ')}`));
+    }, retryOptions(config, deps));
     return { status: 'published', commit: commit.sha };
   } catch (err) {
     return { status: 'error', step: err.step || 'publish', reason: stepReason(err) };
@@ -108,7 +259,7 @@ async function publishApprovedBatch({ review, approval, approverUserIds, config,
     return { ...approval.publish_receipt, duplicate: true, message: resultMessage(approval.publish_receipt) };
   }
   assertApproval({ review, approval, approverUserIds });
-  const plan = buildChangePlan(review);
+  const plan = lockClosedMonths(buildChangePlan(review), config && config.closedThrough);
   const salesCount = plan.salesLists.reduce((n, list) => n + list.rows.length, 0);
   const expenseCount = plan.expenseList ? plan.expenseList.rows.length : 0;
   if (!salesCount && !expenseCount) {
@@ -116,64 +267,7 @@ async function publishApprovedBatch({ review, approval, approverUserIds, config,
     held.message = resultMessage(held);
     return held;
   }
-  if (!config || !config.allowDeploy) {
-    const blocked = { status: 'approved_not_deployed', reason: 'LINE_BOT_ALLOW_DEPLOY is not 1', plan, deployed: false };
-    blocked.message = resultMessage(blocked);
-    return blocked;
-  }
-  if (!config.githubToken || !config.githubRepo) {
-    const blocked = { status: 'approved_not_deployed', reason: 'GITHUB_TOKEN or GITHUB_REPO is not set', plan, deployed: false };
-    blocked.message = resultMessage(blocked);
-    return blocked;
-  }
-  const expectations = [];
-  for (const list of plan.salesLists) {
-    for (const row of list.rows) expectations.push({ branch: row.branch, month: list.month, date: row.date, revenue: row.revenue, cash: row.cash });
-  }
-  try {
-    const work = await runStep('prepare', () => deps.prepareWorkdir());
-    const salesReceipts = [];
-    for (const list of plan.salesLists) salesReceipts.push(await runStep('import_sales', () => deps.importSales(work, list)));
-    let expenseReceipt = null;
-    if (plan.expenseList) expenseReceipt = await runStep('import_expenses', () => deps.importExpenses(work, plan.expenseList));
-    await runStep('regenerate', () => deps.regenerate(work));
-    const commit = await runStep('commit', () => deps.commit(work, review.batch_id));
-    const deployment = await runStep('deploy', () => deps.deploy(commit));
-    let readback;
-    try {
-      readback = await deps.readback(expectations);
-    } catch (err) {
-      const reason = stepReason(err);
-      console.error(`[publish] readback: ${reason}`);
-      const failed = {
-        status: 'deployed_readback_failed', step: 'readback', reason,
-        plan, salesReceipts, expenseReceipt, commit, deployment,
-        deployed: true,
-        url: (config.publicUrl || 'https://somsaijailive.vercel.app'),
-      };
-      failed.message = resultMessage(failed);
-      return failed;
-    }
-    const published = {
-      status: readback.ok ? 'published' : 'deployed_readback_failed',
-      plan, salesReceipts, expenseReceipt, commit, deployment, readback,
-      deployed: true,
-      url: (config.publicUrl || 'https://somsaijailive.vercel.app'),
-    };
-    if (!readback.ok) {
-      published.step = 'readback';
-      published.reason = readback.error || 'live numbers did not match';
-    }
-    published.message = resultMessage(published);
-    return published;
-  } catch (err) {
-    const step = err.step || 'publish';
-    const reason = stepReason(err);
-    console.error(`[publish] ${step}: ${reason}`);
-    const failed = { status: 'error', step, reason, plan, deployed: false };
-    failed.message = resultMessage(failed);
-    return failed;
-  }
+  return importPlan({ plan, label: review.batch_id, config, deps });
 }
 
 function publishWorkRoot() {
@@ -230,15 +324,25 @@ function createProductionDeps(config, opts = {}) {
   const dashboardDir = config.dashboardDir;
   const fetchImpl = opts.fetchImpl || fetch;
   const request = opts.githubRequest || ((pathname, options) => githubRequest(config, pathname, options, fetchImpl));
+  // Each work dir remembers the commit its files were read from; its commit goes on top of exactly that.
+  const bases = new Map();
+  async function readJson(filePath, ref) {
+    const bytes = await downloadRepoFile(request, config, filePath, ref);
+    return bytes ? JSON.parse(bytes.toString('utf8')) : null;
+  }
   return {
     async prepareWorkdir() {
       const dir = fs.mkdtempSync(path.join(publishWorkRoot(), 'ssj-publish-'));
-      const names = ['SomSaiJai_Dashboard_B1_2026.xlsx', 'SomSaiJai_Dashboard_B2_2026.xlsx', 'SomSaiJai_Dashboard_B3_2026.xlsx', 'SomSaiJai_Dashboard_B4_2026.xlsx'];
+      const baseSha = await headSha(request, config);
+      bases.set(dir, baseSha);
+      // stock_ledger.json changes every night; the bundled copy is as old as the deploy.
+      const names = ['SomSaiJai_Dashboard_B1_2026.xlsx', 'SomSaiJai_Dashboard_B2_2026.xlsx', 'SomSaiJai_Dashboard_B3_2026.xlsx', 'SomSaiJai_Dashboard_B4_2026.xlsx', 'stock_ledger.json'];
       for (const name of names) {
-        const bytes = await downloadRepoFile(request, config, `3_Automation_Dashboard/${name}`);
+        const bytes = await downloadRepoFile(request, config, `3_Automation_Dashboard/${name}`, baseSha);
         if (bytes) fs.writeFileSync(path.join(dir, name), bytes);
       }
       for (const name of ['index.html', 'stock_ledger.json', 'xlsx.full.min.js', 'chart.umd.min.js']) {
+        if (fs.existsSync(path.join(dir, name))) continue;
         const local = path.join(dashboardDir, name);
         if (fs.existsSync(local)) fs.copyFileSync(local, path.join(dir, name));
       }
@@ -271,15 +375,27 @@ function createProductionDeps(config, opts = {}) {
       return out.stdout;
     },
     commit(dir, batchId) {
-      const message = /^cost /.test(batchId) ? `Add Parn's month-end ${batchId}` : `Import approved LINE batch ${batchId}`;
-      return commitFiles(request, config, dir, DASHBOARD_FILES, message);
+      return commitFiles(request, config, dir, DASHBOARD_FILES, commitMessage(batchId), bases.get(dir));
     },
-    async commitStock(rows, digestId) {
-      const current = await downloadRepoFile(request, config, '3_Automation_Dashboard/stock_ledger.json');
-      const ledger = mergeLedger(current ? JSON.parse(current.toString('utf8')) : {}, rows);
-      const dir = fs.mkdtempSync(path.join(publishWorkRoot(), 'ssj-stock-'));
-      fs.writeFileSync(path.join(dir, 'stock_ledger.json'), `${JSON.stringify(ledger, null, 2)}\n`);
-      return commitFiles(request, config, dir, ['stock_ledger.json'], `Import approved LINE stock ${digestId}`);
+    /** Read data.json from the new commit itself: every approved row must be in it. */
+    async verifyCommit(commit, expectations) {
+      const data = await readJson('3_Automation_Dashboard/data.json', commit.sha);
+      const missing = expectations.filter(item => !rowMatches(data, item));
+      return { ok: missing.length === 0, missing };
+    },
+    /** The books as they are on main now (data.json is generated from the workbooks). */
+    async readBooks() {
+      return (await readJson('3_Automation_Dashboard/data.json', await headSha(request, config))) || {};
+    },
+    commitStock(rows, digestId) {
+      return withRefRetry(async () => {
+        const baseSha = await headSha(request, config);
+        const current = await readJson('3_Automation_Dashboard/stock_ledger.json', baseSha);
+        const ledger = mergeLedger(current || {}, rows);
+        const dir = fs.mkdtempSync(path.join(publishWorkRoot(), 'ssj-stock-'));
+        fs.writeFileSync(path.join(dir, 'stock_ledger.json'), `${JSON.stringify(ledger, null, 2)}\n`);
+        return commitFiles(request, config, dir, ['stock_ledger.json'], `Import approved LINE stock ${digestId}`, baseSha);
+      }, retryOptions(config, opts));
     },
     deploy(commit) {
       return deployProduction(config, commit, fetchImpl);
@@ -312,11 +428,23 @@ async function githubRequest(config, pathname, options = {}, fetchImpl = fetch) 
   return data;
 }
 
-async function downloadRepoFile(request, config, filePath) {
+function commitMessage(label) {
+  if (/^cost /.test(label)) return `Add Parn's month-end ${label}`;
+  if (/^retry /.test(label)) return `Re-import approved LINE batches\n\n${label.slice(6).split(' ').join('\n')}`;
+  return `Import approved LINE batch ${label}`;
+}
+
+async function headSha(request, config) {
+  const [owner, repo] = config.githubRepo.split('/');
+  const ref = await request(`/repos/${owner}/${repo}/git/ref/heads/${config.githubBranch}`);
+  return ref.object.sha;
+}
+
+async function downloadRepoFile(request, config, filePath, ref = config.githubBranch) {
   const [owner, repo] = config.githubRepo.split('/');
   let meta;
   try {
-    meta = await request(`/repos/${owner}/${repo}/contents/${filePath}?ref=${encodeURIComponent(config.githubBranch)}`);
+    meta = await request(`/repos/${owner}/${repo}/contents/${filePath}?ref=${encodeURIComponent(ref)}`);
   } catch (err) {
     if (err.status === 404) return null;
     throw err;
@@ -331,10 +459,15 @@ const DASHBOARD_FILES = [
   'SomSaiJai_Dashboard_B4_2026.xlsx', 'data.json', 'reports_data.json', 'SomSaiJai_Dashboard.html',
 ];
 
-async function commitFiles(request, config, dir, files, message) {
+/**
+ * One commit whose parent is parentSha, the head the files in dir were built from.
+ * The ref moves only if that is still a fast-forward (never forced); otherwise the
+ * error carries code 'ref_conflict' and the caller rebuilds from the new head.
+ * Files identical to the parent make no commit at all.
+ */
+async function commitFiles(request, config, dir, files, message, parentSha) {
   const [owner, repo] = config.githubRepo.split('/');
-  const ref = await request(`/repos/${owner}/${repo}/git/ref/heads/${config.githubBranch}`);
-  const baseSha = ref.object.sha;
+  const baseSha = parentSha || await headSha(request, config);
   const commit = await request(`/repos/${owner}/${repo}/git/commits/${baseSha}`);
   const tree = [];
   for (const name of files) {
@@ -350,15 +483,21 @@ async function commitFiles(request, config, dir, files, message) {
     method: 'POST',
     body: { base_tree: commit.tree.sha, tree },
   });
+  if (nextTree.sha === commit.tree.sha) return { sha: baseSha, branch: config.githubBranch, unchanged: true };
   const next = await request(`/repos/${owner}/${repo}/git/commits`, {
     method: 'POST',
     body: { message, tree: nextTree.sha, parents: [baseSha] },
   });
-  await request(`/repos/${owner}/${repo}/git/refs/heads/${config.githubBranch}`, {
-    method: 'PATCH',
-    body: { sha: next.sha },
-  });
-  return { sha: next.sha, branch: config.githubBranch };
+  try {
+    await request(`/repos/${owner}/${repo}/git/refs/heads/${config.githubBranch}`, {
+      method: 'PATCH',
+      body: { sha: next.sha, force: false },
+    });
+  } catch (err) {
+    if (isRefConflict(err)) err.code = 'ref_conflict';
+    throw err;
+  }
+  return { sha: next.sha, branch: config.githubBranch, parent: baseSha };
 }
 
 async function deployProduction(config, commit, fetchImpl) {
@@ -479,6 +618,6 @@ function publishBundleReport(opts = {}) {
 }
 
 module.exports = {
-  publishApprovedBatch, publishStock, publishCosts, createProductionDeps, resultMessage, readbackLive, rowMatches, GateError,
+  publishApprovedBatch, publishStock, publishCosts, importPlan, lockClosedMonths, createProductionDeps, resultMessage, readbackLive, rowMatches, GateError,
   publishWorkRoot, publishBundleReport, PUBLISH_FILES,
 };
