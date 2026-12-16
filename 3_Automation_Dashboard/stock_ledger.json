@@ -108,6 +108,69 @@
   "stock_counts": [
     {
       "branch": "B1",
+      "date": "2026-02-13",
+      "item": "Coconut meat",
+      "qty": 0.5,
+      "unit": "pack",
+      "delivered": null,
+      "source": "line:photo:645064827815329793"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-02-13",
+      "item": "Coconut water (1 liter)",
+      "qty": 0.5,
+      "unit": "bottle",
+      "delivered": null,
+      "source": "line:photo:645064827815329793"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-02-13",
+      "item": "Coconut water (400 ml)",
+      "qty": 0.5,
+      "unit": "bottle",
+      "delivered": null,
+      "source": "line:photo:645064827815329793"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-02-13",
+      "item": "Guava",
+      "qty": 1,
+      "unit": "kg",
+      "delivered": null,
+      "source": "line:photo:645064827815329793"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-02-13",
+      "item": "Mangosteen",
+      "qty": 7,
+      "unit": "kg",
+      "delivered": null,
+      "source": "line:photo:645064827815329793"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-02-13",
+      "item": "Pomegranate",
+      "qty": 2,
+      "unit": "whole",
+      "delivered": null,
+      "source": "line:photo:645064827815329793"
+    },
+    {
+      "branch": "B1",
+      "date": "2026-02-13",
+      "item": "Watermelon",
+      "qty": 0.1,
+      "unit": "whole",
+      "delivered": null,
+      "source": "line:photo:645064827815329793"
+    },
+    {
+      "branch": "B1",
       "date": "2026-11-02",
       "item": "Apple",
       "qty": 7,
