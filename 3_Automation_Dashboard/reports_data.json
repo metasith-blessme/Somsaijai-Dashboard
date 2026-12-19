@@ -7059,7 +7059,7 @@
     }
   },
   "Dec26": {
-    "total_rev": 49470,
+    "total_rev": 54101,
     "total_cogs": 0,
     "fruit_summary": {},
     "daily_cogs": [],
@@ -7157,19 +7157,19 @@
       }
     ],
     "b1": {
-      "rev": 17260,
+      "rev": 21891,
       "rental": 0,
       "opex": 0,
-      "daily_exp": 360,
+      "daily_exp": 420,
       "opex_list": [],
       "cogs": 0,
-      "net": 16900,
+      "net": 21471,
       "loss_carry_forward": 0,
       "closing_loss": 0,
       "loss_offset": 0,
-      "adjusted_net": 16900,
-      "share": 11830,
-      "ming_share": 5070.000000000001,
+      "adjusted_net": 21471,
+      "share": 15029.699999999999,
+      "ming_share": 6441.300000000001,
       "share_pct": 0.7
     },
     "b2": {
@@ -7222,7 +7222,7 @@
     }
   },
   "all": {
-    "total_rev": 4677545.92,
+    "total_rev": 4682176.92,
     "total_cogs": 1885486,
     "fruit_summary": {
       "Packaging": 283966,
@@ -10540,10 +10540,10 @@
       }
     ],
     "b1": {
-      "rev": 2604523.92,
+      "rev": 2609154.92,
       "opex": 480843.17,
       "rental": 451324,
-      "daily_exp": 42003,
+      "daily_exp": 42063,
       "opex_list": [
         {
           "date": "08/01/2026",
@@ -11528,14 +11528,14 @@
         }
       ],
       "cogs": 1064236.396691036,
-      "net": 566117.3533089642,
-      "share": 359397.93913456873,
-      "ming_share": 206719.41417439526,
+      "net": 570688.3533089642,
+      "share": 362597.63913456874,
+      "ming_share": 208090.71417439525,
       "loss_carry_forward": 0,
-      "adjusted_net": 566117.3533089642,
+      "adjusted_net": 570688.3533089642,
       "closing_loss": 0,
       "loss_offset": 12487.22201510481,
-      "share_pct": 0.6348470631290183
+      "share_pct": 0.6353689137550395
     },
     "b2": {
       "rev": 904352,
