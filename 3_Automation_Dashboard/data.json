@@ -35667,6 +35667,51 @@
               "rev_diff": 955,
               "is_flagged": true
             }
+          },
+          {
+            "d": "27/12/2026",
+            "day": "Sun",
+            "rev": 2325,
+            "cash": 1441,
+            "exp": 60,
+            "net": 1381,
+            "scan": 884,
+            "or": 7,
+            "or_100": 1,
+            "wm": 0,
+            "mg": 0,
+            "co": 6,
+            "ap": 0,
+            "yco": 0,
+            "guava": 5,
+            "pineapple": 0,
+            "pomegranate": 2,
+            "pear": 1,
+            "mangosteen": 0,
+            "mangosteen_lychee": 0,
+            "rambutan": 0,
+            "tot": 5,
+            "bb": 0,
+            "bs": 0,
+            "bottle_rev": 0,
+            "uo": 7,
+            "uw": 0,
+            "umg": 0,
+            "uco_meat": 0,
+            "uco_water": 0,
+            "uco_conden": 0,
+            "uco_raw": 6,
+            "uap": 0,
+            "uguava": 5,
+            "upine": 0,
+            "upome": 2,
+            "upear": 1,
+            "uyco": 0,
+            "audit": {
+              "theoretical_rev": 1480,
+              "rev_diff": 845,
+              "is_flagged": true
+            }
           }
         ]
       }

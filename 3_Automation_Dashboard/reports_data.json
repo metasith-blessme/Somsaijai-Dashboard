@@ -7059,16 +7059,16 @@
     }
   },
   "Dec26": {
-    "total_rev": 56636,
+    "total_rev": 58961,
     "total_cogs": 0,
     "fruit_summary": {},
     "daily_cogs": [],
     "fruit_performance": [
       {
         "name": "Orange",
-        "rev": 8820,
+        "rev": 9280,
         "cost": 0,
-        "cups": 144,
+        "cups": 151,
         "roi": "N/A"
       },
       {
@@ -7094,9 +7094,9 @@
       },
       {
         "name": "Coconut",
-        "rev": 1620,
+        "rev": 1980,
         "cost": 0,
-        "cups": 27,
+        "cups": 33,
         "roi": "N/A"
       },
       {
@@ -7108,9 +7108,9 @@
       },
       {
         "name": "Guava",
-        "rev": 4740,
+        "rev": 5040,
         "cost": 0,
-        "cups": 79,
+        "cups": 84,
         "roi": "N/A"
       },
       {
@@ -7122,16 +7122,16 @@
       },
       {
         "name": "Pomegranate",
-        "rev": 5850,
+        "rev": 6150,
         "cost": 0,
-        "cups": 39,
+        "cups": 41,
         "roi": "N/A"
       },
       {
         "name": "Pear",
-        "rev": 1860,
+        "rev": 1920,
         "cost": 0,
-        "cups": 31,
+        "cups": 32,
         "roi": "N/A"
       },
       {
@@ -7205,16 +7205,16 @@
       "share_pct": 0.7
     },
     "b4": {
-      "rev": 26891,
+      "rev": 29216,
       "rental": 0,
       "opex": 0,
-      "daily_exp": 540,
+      "daily_exp": 600,
       "opex_list": [],
       "cogs": 0,
-      "net": 26351,
+      "net": 28616,
       "loss_carry_forward": 79386.59962012272,
-      "closing_loss": 53035.599620122724,
-      "loss_offset": 26351,
+      "closing_loss": 50770.599620122724,
+      "loss_offset": 28616,
       "adjusted_net": 0,
       "share": 0,
       "ming_share": 0,
@@ -7222,7 +7222,7 @@
     }
   },
   "all": {
-    "total_rev": 4684711.92,
+    "total_rev": 4687036.92,
     "total_cogs": 1885486,
     "fruit_summary": {
       "Packaging": 283966,
@@ -10449,10 +10449,10 @@
     "fruit_performance": [
       {
         "name": "Orange",
-        "rev": 1256260,
+        "rev": 1256720,
         "cost": 499052,
-        "cups": 20321,
-        "roi": "151.7%"
+        "cups": 20328,
+        "roi": "151.8%"
       },
       {
         "name": "Watermelon",
@@ -10477,10 +10477,10 @@
       },
       {
         "name": "Coconut",
-        "rev": 495660,
+        "rev": 496020,
         "cost": 160319,
-        "cups": 8261,
-        "roi": "209.2%"
+        "cups": 8267,
+        "roi": "209.4%"
       },
       {
         "name": "Young Coco",
@@ -10491,10 +10491,10 @@
       },
       {
         "name": "Guava",
-        "rev": 152880,
+        "rev": 153180,
         "cost": 91275,
-        "cups": 2548,
-        "roi": "67.5%"
+        "cups": 2553,
+        "roi": "67.8%"
       },
       {
         "name": "Pineapple",
@@ -10505,17 +10505,17 @@
       },
       {
         "name": "Pomegranate",
-        "rev": 150600,
+        "rev": 150900,
         "cost": 33920,
-        "cups": 1004,
-        "roi": "344.0%"
+        "cups": 1006,
+        "roi": "344.9%"
       },
       {
         "name": "Pear",
-        "rev": 21900,
+        "rev": 21960,
         "cost": 12640,
-        "cups": 365,
-        "roi": "73.3%"
+        "cups": 366,
+        "roi": "73.7%"
       },
       {
         "name": "Mangosteen",
@@ -12328,10 +12328,10 @@
       "share_pct": 0.7
     },
     "b4": {
-      "rev": 180346,
+      "rev": 182671,
       "opex": 92694.6,
       "rental": 92885.67,
-      "daily_exp": 3360,
+      "daily_exp": 3420,
       "opex_list": [
         {
           "date": "01/09/2026",
@@ -12497,13 +12497,13 @@
         }
       ],
       "cogs": 44441.32962012272,
-      "net": -53035.599620122724,
+      "net": -50770.599620122724,
       "share": 0,
       "ming_share": 0,
-      "loss_carry_forward": 53035.599620122724,
+      "loss_carry_forward": 50770.599620122724,
       "adjusted_net": 0,
-      "closing_loss": 53035.599620122724,
-      "loss_offset": 26351,
+      "closing_loss": 50770.599620122724,
+      "loss_offset": 28616,
       "share_pct": 0.7
     }
   }
